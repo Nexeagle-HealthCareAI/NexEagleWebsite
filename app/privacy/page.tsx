@@ -31,7 +31,7 @@ const structuredData = {
     "@type": "Organization",
     "name": "NexEagle"
   },
-  "dateModified": "April 19, 2026"
+  "dateModified": "November 30, 2026"
 };
 
 export default function PrivacyPage() {

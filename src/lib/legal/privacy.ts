@@ -1,6 +1,6 @@
 import type { LegalSection } from "./types";
 
-export const PRIVACY_UPDATED = "April 19, 2026";
+export const PRIVACY_UPDATED = "November 30, 2026";
 
 export const PRIVACY: LegalSection[] = [
     {
@@ -67,7 +67,7 @@ export const PRIVACY: LegalSection[] = [
       content: [
         {
           subtitle: "Sub-processors & Vendors",
-          text: "We share necessary information only with vetted third-party vendors (such as AWS cloud hosting services). All vendors are bound by data processing and confidentiality agreements."
+          text: "We share necessary information only with vetted third-party vendors (such as AWS cloud hosting services, and Google for Google Analytics on Doctor Dekho, which runs only if you accept it). All vendors are bound by data processing and confidentiality agreements."
         },
         {
           subtitle: "Corporate Transactions",
@@ -100,6 +100,10 @@ export const PRIVACY: LegalSection[] = [
         {
           subtitle: "Cookie Preferences",
           text: "We use essential cookies to maintain user sessions and security context. You can configure your browser to block cookies; however, disabling them may impair the usability of certain portal dashboards."
+        },
+        {
+          subtitle: "Google Analytics Cookies",
+          text: "If you choose \"Accept\" for analytics on Doctor Dekho, Google Analytics also sets its own cookies (named _ga and _ga_ followed by an identifier) to tell visits apart. They are not set on nexeagle.com, and not on Doctor Dekho unless you accept. You can delete them in your browser settings at any time."
         }
       ]
     },
@@ -132,8 +136,19 @@ export const PRIVACY: LegalSection[] = [
           text: "Page-view and activity records are deleted 12 months after they are made. Records of interest in a hospital or doctor are deleted after 24 months."
         },
         {
+          subtitle: "Google Analytics (Doctor Dekho only)",
+          text: "In addition to the records above, Doctor Dekho uses Google Analytics, a service of Google, to count visits and bookings. It stays off until you choose \"Accept\" in the notice, and it is not used on nexeagle.com. Our legal basis is your consent.",
+          items: [
+            "What Google receives: the address of each page you open (the page path only, with no search words or other query details, and pages that hold a booking or invitation link are shown as one \"private\" page), the site you came from (the site name only), and counts of five actions: a search, a doctor profile opened, a booking started, a booking completed and the WhatsApp button tapped.",
+            "Google also works out your device, browser and approximate location. Google states that Google Analytics 4 does not log or store IP addresses.",
+            "What Google never receives: what you searched for, your name, mobile number, email, symptoms, any details of a booking, or the steps of signing in.",
+            "We do not use Google Analytics for advertising or for personalised ads.",
+            "Google processes this data on our behalf under its own terms and may store it outside India (see https://policies.google.com/privacy). It is kept for a limited period set in our Google Analytics account."
+          ]
+        },
+        {
           subtitle: "Your Choice",
-          text: "Website analytics is on by default. Choose \"Decline\" in the notice, or \"Tracking choices\" in the site footer, to switch it off for that website in that browser; this also deletes the visit identifier. nexeagle.com and Doctor Dekho each keep their own choice."
+          text: "Our own website analytics is on by default. Choose \"Decline\" in the notice, or \"Tracking choices\" in the site footer, to switch it off for that website in that browser; this also deletes the visit identifier. Google Analytics on Doctor Dekho works the other way round: it stays off until you choose \"Accept\", and \"Decline\" or \"Tracking choices\" switches it off again. nexeagle.com and Doctor Dekho each keep their own choice."
         }
       ]
     },
@@ -153,7 +168,7 @@ export const PRIVACY: LegalSection[] = [
       content: [
         {
           subtitle: "Cross-Border Protocols",
-          text: "Your information is primarily stored on secured servers located within India. In cases where cross-border transfers are necessary, we implement standard contractual clauses to guarantee equal protection."
+          text: "Your information is primarily stored on secured servers located within India. In cases where cross-border transfers are necessary, we implement standard contractual clauses to guarantee equal protection. Google Analytics on Doctor Dekho (only if you accept it) is run by Google, which may process that data outside India."
         }
       ]
     },
