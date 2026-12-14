@@ -4,12 +4,13 @@ import { AlertTriangle, BarChart3, ScanLine, ClipboardList, PackageSearch, Recei
 import ProductPage, { type ProductConfig } from "@/components/site/ProductPage";
 import { STEPS, type Step } from "@/lib/journeySteps";
 import { StockDemo } from "@/components/site/ProductDemos";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Pharmacy Management Software | 1Pharma by NexEagle";
 const DESCRIPTION =
   "1Pharma is pharmacy and inventory software for Indian hospitals: e-prescriptions from doctors, barcode dispensing, expiry alerts, stock and billing.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["pharmacy management software", "hospital pharmacy software India", "pharmacy inventory software", "medical store software", "expiry alert software", "barcode dispensing", "pharmacy billing software"],
@@ -17,6 +18,11 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/solutions/1pharma", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/solutions/1pharma", baseMetadata);
+}
 
 const RESTOCK: Step = {
   agent: "1Pharma Vita",

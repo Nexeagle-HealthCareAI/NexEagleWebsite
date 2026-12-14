@@ -4,8 +4,9 @@ import AnalyticsTracker from "@/components/AnalyticsTracker";
 import PageHero from "@/components/site/PageHero";
 import LegalPage from "@/components/site/LegalPage";
 import { TERMS, TERMS_INTRO, TERMS_UPDATED } from "@/lib/legal/terms";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Terms of Service",
   description: "NexEagle Terms of Service. Legal terms and conditions for using our healthcare products (1HMS, 1Rad PACS) and product engineering services.",
   keywords: [
@@ -19,6 +20,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
   ...shareMeta("/terms", "Terms of Service | NexEagle", "NexEagle Terms of Service. Legal terms and conditions for using our healthcare products (1HMS, 1Rad PACS) and product engineering services."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/terms", baseMetadata);
+}
 
 const structuredData = {
   "@context": "https://schema.org",

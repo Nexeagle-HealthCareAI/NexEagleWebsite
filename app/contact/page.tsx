@@ -3,8 +3,9 @@ import { shareMeta } from "@/lib/seo";
 import ContactClient from "./contact-client";
 import PageHero from "@/components/site/PageHero";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Book a Demo of NexEagle Hospital Software | NexEagle" },
   description: "Book a demo of 1HMS hospital software, 1Rad cloud PACS, 1Lab or 1Pharma. Call or WhatsApp +91 80749 06808, or email info@nexeagle.com.",
   alternates: { canonical: "/contact" },
@@ -17,6 +18,11 @@ export const metadata: Metadata = {
   ],
   ...shareMeta("/contact", "Book a Demo of NexEagle Hospital Software | NexEagle", "Book a demo of 1HMS hospital software, 1Rad cloud PACS, 1Lab or 1Pharma. Call or WhatsApp +91 80749 06808, or email info@nexeagle.com."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/contact", baseMetadata);
+}
 
 const structuredData = {
   "@context": "https://schema.org",

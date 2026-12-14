@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import AudiencePage, { type AudienceConfig } from "@/components/site/AudiencePage";
 import { LogList } from "@/components/home-v2/AgentsSection";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Software for Small and Mid-Sized Hospitals | NexEagle";
 const DESCRIPTION =
   "For hospitals and nursing homes in India: OPD, wards, lab, radiology, pharmacy and billing on one record. Set up and trained on site, in English or Hindi.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["hospital management software India", "HMS for small hospitals", "nursing home software", "hospital billing software", "IPD software", "hospital software Bihar", "NABH documentation software"],
@@ -14,6 +15,11 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/for/hospitals", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/for/hospitals", baseMetadata);
+}
 
 const LOG = [
   { t: "09:05", a: "Registered Sunita D. at reception, IPD admission opened" },

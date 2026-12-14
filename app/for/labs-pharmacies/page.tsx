@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import AudiencePage, { type AudienceConfig } from "@/components/site/AudiencePage";
 import { LabDemo } from "@/components/site/ProductDemos";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Lab and Pharmacy Software in India | NexEagle";
 const DESCRIPTION =
   "For pathology labs and hospital pharmacies in India: barcoded samples to approved results in 1Lab, and prescriptions plus expiry alerts in 1Pharma.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["lab information system India", "LIS software", "pathology lab software", "pharmacy software India", "hospital pharmacy software", "medicine expiry alerts", "barcode sample tracking"],
@@ -14,6 +15,11 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/for/labs-pharmacies", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/for/labs-pharmacies", baseMetadata);
+}
 
 const c: AudienceConfig = {
   slug: "labs-pharmacies",

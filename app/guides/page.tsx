@@ -7,18 +7,24 @@ import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "ABDM, NABH and DHIS Guides for Hospitals | NexEagle";
 const DESCRIPTION =
   "Dated, plain-language guides for hospital owners in India: ABDM milestones M1 to M3, NABH Digital Health Standards and the DHIS incentive scheme.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/guides" },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/guides", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/guides", baseMetadata);
+}
 
 const fmt = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 

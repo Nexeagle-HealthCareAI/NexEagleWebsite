@@ -7,13 +7,19 @@ import { Reveal } from "@/components/site/Motion";
 import BeforeAfter from "@/components/home-v2/BeforeAfter";
 import { ClientsStrip, ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Why NexEagle: Software for Indian Hospitals | NexEagle" },
   description: "One patient record across OPD, IPD, radiology, lab and pharmacy, Vita AI doing the paperwork, Hindi support, on-site setup and data hosted in India.",
   alternates: { canonical: "/why" },
   ...shareMeta("/why", "Why NexEagle: Software for Indian Hospitals | NexEagle", "One patient record across OPD, IPD, radiology, lab and pharmacy, Vita AI doing the paperwork, Hindi support, on-site setup and data hosted in India."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/why", baseMetadata);
+}
 
 const REASONS = [
   { Icon: Layers, title: "One patient record, everywhere", body: "OPD, wards, radiology, lab and pharmacy work on the same record. Nobody types a patient's details twice, and nothing gets lost between counters." },

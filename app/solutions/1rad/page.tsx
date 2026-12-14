@@ -4,12 +4,13 @@ import { Bot, Building2, Cable, Eye, FileText, Globe2, LayoutDashboard, Monitor,
 import ProductPage, { type ProductConfig } from "@/components/site/ProductPage";
 import { STEPS, type Step } from "@/lib/journeySteps";
 import { RadDemo } from "@/components/home-v2/AgentsSection";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Cloud PACS & AI Radiology Reporting | 1Rad by NexEagle";
 const DESCRIPTION =
   "1Rad is cloud PACS and RIS for Indian diagnostic centres: browser DICOM viewer, AI-drafted reports your radiologist signs, teleradiology and billing.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["cloud PACS India", "PACS software", "RIS PACS", "AI radiology reporting", "radiology reporting software", "AI radiology India", "teleradiology software", "DICOM viewer", "diagnostic centre software", "radiology referral management", "imaging centre billing software"],
@@ -17,6 +18,11 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/solutions/1rad", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/solutions/1rad", baseMetadata);
+}
 
 const CENTRE_DAY: Step = {
   agent: "1Rad Vita",

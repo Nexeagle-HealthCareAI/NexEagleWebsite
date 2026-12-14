@@ -9,12 +9,13 @@ import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { Reveal, Float } from "@/components/site/Motion";
 import { FlyingVita } from "@/components/home-v2/FlyingVita";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Vita AI Agents for Hospitals and Clinics | NexEagle";
 const DESCRIPTION =
   "Vita is NexEagle's healthcare AI: doctor matching for patients, an AI scribe in 1HMS and AI-drafted radiology reports in 1Rad. A clinician always signs.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["AI agents for hospitals", "healthcare AI India", "AI medical scribe", "AI voice scribe for doctors", "AI radiology report", "AI in hospital management", "symptom checker doctor booking", "Vita AI agent"],
@@ -22,6 +23,11 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/ai", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/ai", baseMetadata);
+}
 
 const RULES = [
   { Icon: PenLine, title: "A clinician signs", body: "Notes, prescriptions and reports drafted by Vita are never released until a doctor or radiologist approves them." },

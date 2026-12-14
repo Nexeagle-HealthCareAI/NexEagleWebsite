@@ -8,13 +8,19 @@ import HomeFAQ from "@/components/home-v2/HomeFAQ";
 import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "How NexEagle Goes Live in Your Hospital | NexEagle" },
   description: "How NexEagle goes live: we map your workflow, set up 1HMS and 1Rad, move your data, train every role on site in English or Hindi, and stay after go-live.",
   alternates: { canonical: "/how-it-works" },
   ...shareMeta("/how-it-works", "How NexEagle Goes Live in Your Hospital | NexEagle", "How NexEagle goes live: we map your workflow, set up 1HMS and 1Rad, move your data, train every role on site in English or Hindi, and stay after go-live."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/how-it-works", baseMetadata);
+}
 
 const STEPS = [
   {
@@ -57,7 +63,7 @@ export default function Page() {
       {
         "@type": "HowTo",
         name: "How NexEagle goes live in your hospital",
-        description: metadata.description,
+        description: baseMetadata.description,
         step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.body })),
       },
       { "@type": "FAQPage", "@id": `${SITE_URL}/how-it-works#faq`, mainEntity: FAQ_HOW.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },

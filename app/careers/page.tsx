@@ -3,8 +3,9 @@ import { shareMeta } from "@/lib/seo";
 import CareersClient from "./careers-client";
 import PageHero from "@/components/site/PageHero";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Careers at NexEagle: AI and Marketing Jobs | NexEagle" },
   description: "Build the clinical operating systems of tomorrow. Explore open positions for AI Engineers and Digital Marketing Specialists at NexEagle.",
   keywords: [
@@ -18,6 +19,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/careers" },
   ...shareMeta("/careers", "Careers at NexEagle: AI and Marketing Jobs | NexEagle", "Build the clinical operating systems of tomorrow. Explore open positions for AI Engineers and Digital Marketing Specialists at NexEagle."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/careers", baseMetadata);
+}
 
 const structuredData = {
   "@context": "https://schema.org",

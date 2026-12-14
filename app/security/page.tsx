@@ -5,8 +5,9 @@ import PageHero from "@/components/site/PageHero";
 import LegalPage from "@/components/site/LegalPage";
 import LegalCards from "@/components/site/LegalCards";
 import { CERTS, SECURITY } from "@/lib/legal/security";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Security and Compliance: DPDP, ABDM, NABH",
   description: "How NexEagle protects healthcare data: encryption, access controls, India-hosted data, and alignment with the DPDP Act 2023, ABDM and NABH documentation needs.",
   keywords: [
@@ -24,6 +25,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/security" },
   ...shareMeta("/security", "Security and Compliance: DPDP, ABDM, NABH | NexEagle", "How NexEagle protects healthcare data: encryption, access controls, India-hosted data, and alignment with the DPDP Act 2023, ABDM and NABH documentation needs."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/security", baseMetadata);
+}
 
 const structuredData = {
   "@context": "https://schema.org",

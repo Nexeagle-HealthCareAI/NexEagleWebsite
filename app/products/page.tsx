@@ -9,13 +9,19 @@ import AgentsSection from "@/components/home-v2/AgentsSection";
 import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { DOCTORDEKHO_URL, HMS_APP_URL, RAD_APP_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Products: 1HMS, 1Rad, 1Lab, 1Pharma and Vita | NexEagle" },
   description: "NexEagle's healthcare software for India: 1HMS hospital software and EMR, 1Rad cloud PACS, 1Lab LIS and 1Pharma, run by Vita AI on one patient record.",
   alternates: { canonical: "/products" },
   ...shareMeta("/products", "Products: 1HMS, 1Rad, 1Lab, 1Pharma and Vita | NexEagle", "NexEagle's healthcare software for India: 1HMS hospital software and EMR, 1Rad cloud PACS, 1Lab LIS and 1Pharma, run by Vita AI on one patient record."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/products", baseMetadata);
+}
 
 const PRODUCTS = [
   { name: "1HMS", cat: "Hospital management software & EMR", line: "OPD, IPD, e-prescriptions, AI scribe, orders and billing on one record.", href: "/solutions/1hms", dot: "bg-[#1ea99b]", for: "Hospitals, nursing homes, clinics", app: HMS_APP_URL },

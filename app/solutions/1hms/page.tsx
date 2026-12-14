@@ -4,12 +4,13 @@ import { BarChart3, BedDouble, CalendarClock, FileSignature, FlaskConical, Langu
 import ProductPage, { type ProductConfig } from "@/components/site/ProductPage";
 import { STEPS } from "@/lib/journeySteps";
 import { ScribeDemo } from "@/components/site/ProductDemos";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Hospital Management Software & EMR | 1HMS by NexEagle";
 const DESCRIPTION =
   "1HMS is hospital software and EMR for Indian hospitals and clinics: OPD, IPD, e-prescriptions, AI scribe, pharmacy and billing. English and Hindi.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["hospital management software", "hospital management system India", "HMS for small hospitals", "HMIS", "EMR software India", "OPD management software", "IPD management", "hospital billing software", "AI voice scribe", "e-prescription software", "nursing home software", "hospital software Bihar"],
@@ -17,6 +18,11 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/solutions/1hms", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/solutions/1hms", baseMetadata);
+}
 
 const c: ProductConfig = {
   slug: "1hms",
