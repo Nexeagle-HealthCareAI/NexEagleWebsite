@@ -8,18 +8,24 @@ import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { CUSTOMERS } from "@/lib/customers";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Customers: Hospitals and Diagnostic Centres | NexEagle";
 const DESCRIPTION =
   "Running daily at Sparsh Hospital, Kishanganj, Glisan Super Speciality Hospital, Purnea and AG Smart Scan. Ask to speak with a customer team first.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/customers" },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/customers", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/customers", baseMetadata);
+}
 
 const CHECKS = [
   { Icon: Users, title: "Talk to a customer team", body: "With their agreement, we put you in touch with the people who use NexEagle every day: owners, doctors and front-desk staff." },

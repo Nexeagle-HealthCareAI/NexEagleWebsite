@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import AudiencePage, { type AudienceConfig } from "@/components/site/AudiencePage";
 import { RadDemo } from "@/components/home-v2/AgentsSection";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Diagnostic Centre Software and Cloud PACS | NexEagle";
 const DESCRIPTION =
   "For diagnostic and imaging centres in India: 1Rad cloud PACS, a browser DICOM viewer, AI-drafted reports your radiologist signs, and referral tracking.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["diagnostic centre software India", "imaging centre software", "cloud PACS India", "AI radiology reporting", "radiology report drafting", "referral tracking software", "teleradiology software"],
@@ -14,6 +15,11 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/for/diagnostic-centres", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/for/diagnostic-centres", baseMetadata);
+}
 
 const c: AudienceConfig = {
   slug: "diagnostic-centres",

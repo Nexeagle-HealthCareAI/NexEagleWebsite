@@ -6,13 +6,19 @@ import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { FAQ } from "@/lib/homeContent";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "FAQs: Hospital Software, AI Reporting and Vita | NexEagle" },
   description: "Answers on 1HMS, 1Rad AI radiology reports, 1Lab, 1Pharma and Vita AI agents: pricing, setup, Hindi support and patient data security in India.",
   alternates: { canonical: "/faqs" },
   ...shareMeta("/faqs", "FAQs: Hospital Software, AI Reporting and Vita | NexEagle", "Answers on 1HMS, 1Rad AI radiology reports, 1Lab, 1Pharma and Vita AI agents: pricing, setup, Hindi support and patient data security in India."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/faqs", baseMetadata);
+}
 
 const GROUPS: { title: string; intro: string; items: { q: string; a: string }[] }[] = [
   { title: "About NexEagle", intro: "Who we are, where we work and how to start.", items: FAQ },

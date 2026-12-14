@@ -8,18 +8,24 @@ import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { CERTS } from "@/lib/legal/security";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Trust: Patient Data, Security and AI Oversight | NexEagle";
 const DESCRIPTION =
   "How NexEagle protects hospital and patient data: hosted in India, role-based access, audit trails, clinician sign-off on AI, and the DPDP Act 2023.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: "/trust" },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/trust", images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/trust", baseMetadata);
+}
 
 const PILLARS = [
   { Icon: MapPin, title: "Your data stays in India", body: "Clinical and billing data is hosted on servers in India." },

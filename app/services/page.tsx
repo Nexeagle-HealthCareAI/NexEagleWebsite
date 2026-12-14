@@ -7,8 +7,9 @@ import { Reveal } from "@/components/site/Motion";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
 import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: "Healthcare Software Engineering Services | NexEagle" },
   description: "Product engineering from the team behind 1HMS and 1Rad: strategy, UI/UX, web and mobile development, AI integration and cloud for healthcare products.",
   alternates: { canonical: "/services" },
@@ -26,6 +27,11 @@ export const metadata: Metadata = {
   ],
   ...shareMeta("/services", "Healthcare Software Engineering Services | NexEagle", "Product engineering from the team behind 1HMS and 1Rad: strategy, UI/UX, web and mobile development, AI integration and cloud for healthcare products."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/services", baseMetadata);
+}
 
 const structuredData = {
   "@context": "https://schema.org",

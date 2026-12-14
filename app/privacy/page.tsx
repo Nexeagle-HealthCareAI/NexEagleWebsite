@@ -5,8 +5,9 @@ import PageHero from "@/components/site/PageHero";
 import LegalPage from "@/components/site/LegalPage";
 import LegalCards from "@/components/site/LegalCards";
 import { PRIVACY, PRIVACY_UPDATED, RIGHTS } from "@/lib/legal/privacy";
+import { pageMetadata } from "@/lib/cmsPageText";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Privacy Policy",
   description: "NexEagle Privacy Policy. Learn how we collect, use, and protect your information in line with India's Digital Personal Data Protection Act, 2023.",
   keywords: [
@@ -21,6 +22,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
   ...shareMeta("/privacy", "Privacy Policy | NexEagle", "NexEagle Privacy Policy. Learn how we collect, use, and protect your information in line with India's Digital Personal Data Protection Act, 2023."),
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/privacy", baseMetadata);
+}
 
 const structuredData = {
   "@context": "https://schema.org",

@@ -8,6 +8,7 @@ import TeamStrip from "@/components/home-v2/TeamStrip";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL, DOCTORDEKHO_URL } from "@/lib/site";
 import { ENTITY_SUMMARY, FAQ } from "@/lib/homeContent";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 // Server component: every section is in the initial HTML for search engines and AI crawlers;
 // interactive parts (3D hero, tabs, AI demo) hydrate on the client.
@@ -15,7 +16,7 @@ const TITLE = "AI Hospital Management Software in India | NexEagle";
 const DESCRIPTION =
   "Vita AI agents run OPD, IPD, billing and radiology reports for Indian hospitals: HMS, EMR, cloud PACS, LIS and pharmacy. Live in Kishanganj and Purnea.";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: [
@@ -48,6 +49,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og/home.png"] },
 };
+
+// The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata("/", baseMetadata);
+}
 
 const ORG = { "@id": `${SITE_URL}/#organization` };
 
