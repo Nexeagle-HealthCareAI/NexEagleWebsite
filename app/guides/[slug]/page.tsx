@@ -6,22 +6,26 @@ import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/cmsPageText";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+// Read the CMS page text again every five minutes, like the other pages.
+export const revalidate = 300;
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const g = GUIDES.find((x) => x.slug === params.slug);
   if (!g) return {};
-  return {
+  return pageMetadata(`/guides/${g.slug}`, {
     title: { absolute: `${g.seoTitle} | NexEagle` },
     description: g.description,
     alternates: { canonical: `/guides/${g.slug}` },
     openGraph: { type: "article", title: g.seoTitle, description: g.description, url: `/guides/${g.slug}`, images: [{ url: "/og/home.png", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title: g.seoTitle, description: g.description, images: ["/og/home.png"] },
-  };
+  });
 }
 
 const fmt = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

@@ -19,6 +19,12 @@ Key facts:
 - [NexEagle AI](https://nexeagle.com/ai): how Vita AI agents work
 - [Doctor Dekho](https://doctordekho.nexeagle.com): find a doctor and book with Vita
 
+## How it works
+- [All products](https://nexeagle.com/products): every NexEagle product on one page
+- [How NexEagle goes live in a hospital](https://nexeagle.com/how-it-works): workflow mapping, set-up, data move, on-site training and support after go-live
+- [Why NexEagle](https://nexeagle.com/why): one patient record across departments, Vita AI for paperwork, Hindi support and data hosted in India
+- [Software engineering services](https://nexeagle.com/services): product engineering for healthcare products, from UI to AI and cloud
+
 ## Who it's for
 - [Doctors and clinics](https://nexeagle.com/for/doctors)
 - [Hospitals and nursing homes](https://nexeagle.com/for/hospitals)
@@ -36,4 +42,5 @@ Key facts:
 - [Security and data protection](https://nexeagle.com/security)
 - [FAQs](https://nexeagle.com/faqs)
 - [Team](https://nexeagle.com/team)
+- [Careers](https://nexeagle.com/careers)
 - [Contact and demo booking](https://nexeagle.com/contact)
