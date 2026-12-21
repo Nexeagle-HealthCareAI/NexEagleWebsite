@@ -103,7 +103,7 @@ export default function Page() {
                 )}
 
                 <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-semibold text-[#12857a] hover:text-[#0e2343]">
-                  Visit website
+                  {c.url.includes("facebook.com") ? "Facebook page" : "Visit website"}
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </article>

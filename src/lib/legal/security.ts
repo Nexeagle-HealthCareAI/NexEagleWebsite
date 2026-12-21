@@ -18,107 +18,86 @@ export const CERTS = [
     },
     {
       name: "ISO 27001",
-      description: "Our information-security practices are modelled on ISO 27001 controls. Formal certification is on our roadmap.",
+      description: "Security practices are modelled on ISO 27001 controls. Formal certification is planned.",
       status: "Roadmap"
     }
   ];
 
+// Plain-language rewrite (Dec 2026). Only claims that match the privacy policy and the rest of the
+// site are kept; add a specific control back here once it is confirmed in production.
 export const SECURITY: LegalSection[] = [
     {
-      id: "certifications",
-      title: "Certifications & Compliance",
-      description: "How our platform lines up with Indian healthcare data regulation and recognised security frameworks.",
+      id: "access",
+      title: "Who can see patient data",
+      description: "Every person gets their own login, and every action is recorded.",
       content: [
         {
-          subtitle: "Enterprise Auditing Standards",
-          text: "NexEagle is designed for Indian healthcare regulation first: the DPDP Act 2023, ABDM interoperability and NABH documentation needs. We sign data processing agreements with every hospital and clinic we serve, setting out exactly how patient data is handled, stored and returned. Detailed security documentation is available to customers on request."
+          subtitle: "A login for every role",
+          text: "Reception, doctors, nurses, lab, radiology, pharmacy and accounts each have their own login and see only the screens and records their role needs."
+        },
+        {
+          subtitle: "An audit trail",
+          text: "The system records who opened or changed a record, and when, so the hospital can always answer that question."
+        },
+        {
+          subtitle: "Access by the NexEagle team",
+          text: "Access to the production systems is limited to the people who run them and needs multi-factor authentication."
         }
       ]
     },
     {
-      id: "security-features",
-      title: "Technical Security Features",
-      description: "Multi-layered technical guardrails deployed across application logic and cloud networks.",
+      id: "encryption",
+      title: "How data is stored and sent",
+      description: "Encrypted on the server and on the way to it.",
       content: [
         {
-          subtitle: "Data Encryption & Transport",
-          text: "We secure data using AES-256 encryption at rest and TLS 1.3 in transit. Backup sets are encrypted using unique keys managed by cloud Hardware Security Modules (HSMs)."
+          subtitle: "Encryption",
+          text: "Data is encrypted at rest with AES-256 and in transit with TLS 1.3."
         },
         {
-          subtitle: "Identity & Access Isolation",
-          text: "Access to production clusters requires Multi-Factor Authentication (MFA). Systems enforce Role-Based Access Control (RBAC), Single Sign-On (SSO) links, and session lease management."
-        },
-        {
-          subtitle: "Network & Infrastructure Shielding",
-          text: "Our applications run on isolated Virtual Private Clouds (VPCs) hosted in Tier-III facilities. We route traffic through Web Application Firewalls (WAFs) and DDoS mitigation clusters."
-        }
-      ]
-    },
-    {
-      id: "data-safeguards",
-      title: "Patient Data Safeguards",
-      description: "Comprehensive administrative, physical, and technical measures guarding patient data registries.",
-      content: [
-        {
-          subtitle: "Administrative Protocol",
-          text: "Includes staff security training, periodic risk assessments, a designated point of contact for data protection, and documented security incident handling procedures."
-        },
-        {
-          subtitle: "Physical Shielding",
-          text: "Covers hosting in professionally managed data centres with physical access controls, secure hardware disposal and facility access logging."
-        },
-        {
-          subtitle: "Technical Controls",
-          text: "Comprises detailed audit log archiving, system login verification, database integrity controls, and SSL/TLS transmission encryption pipelines."
-        }
-      ]
-    },
-    {
-      id: "incident-response",
-      title: "Incident Response Protocols",
-      description: "Documented pathways to identify, isolate, resolve, and report security anomalies.",
-      content: [
-        {
-          subtitle: "Phase 1: Detection & Triage",
-          text: "Automated monitoring watches system logs and service health continuously. Anomalies raise alerts to our engineering team for immediate triage."
-        },
-        {
-          subtitle: "Phase 2: Isolation & Containment",
-          text: "Engineers apply containment parameters, isolating affected containers or disabling compromised API tokens, preserving data integrity and preventing threat propagation."
-        },
-        {
-          subtitle: "Phase 3: Remediation & Recovery",
-          text: "Vulnerable packages are updated and services restored. If a personal data breach is confirmed, we notify affected organisations promptly and support them in meeting their reporting duties under the DPDP Act."
-        }
-      ]
-    },
-    {
-      id: "security-practices",
-      title: "Ongoing Security Practices",
-      description: "Proactive development cycles designed to keep applications resilient against emerging threats.",
-      content: [
-        {
-          subtitle: "Penetration Testing & Security Audits",
-          text: "We regularly test our applications and Cloud PACS APIs for vulnerabilities, and plan independent third-party penetration testing as we scale."
-        },
-        {
-          subtitle: "OWASP Hardening & Vulnerability Management",
-          text: "Our build pipelines run automated static code analysis (SAST) and software composition analysis (SCA) to flag vulnerable code dependencies before deployment."
+          subtitle: "Separated systems",
+          text: "The applications run in their own private cloud network, kept apart from other systems."
         }
       ]
     },
     {
       id: "data-residency",
-      title: "Data Residency & Retention",
-      description: "Geographic database isolation and structured records maintenance compliance.",
+      title: "Where data lives and how long it is kept",
+      description: "Hosted in India, kept as the law requires.",
       content: [
         {
-          subtitle: "Local Data Sovereignty",
-          text: "To support regulatory requirements, all clinical and billing data is hosted on local servers inside India. Redundant clusters are placed in isolated geographic zones for disaster recovery."
+          subtitle: "Hosted in India",
+          text: "Clinical and billing data is hosted on servers in India."
         },
         {
-          subtitle: "Purging & Archival Policies",
-          text: "Patient records are preserved in accordance with statutory medical records retention timelines. Once contract terms expire, clinical data is securely wiped using DoD-standard purging methods."
+          subtitle: "Retention",
+          text: "Patient records are kept for as long as Indian medical records rules require. The hospital owns its records and can ask for a copy at any time."
+        }
+      ]
+    },
+    {
+      id: "incident-response",
+      title: "If something goes wrong",
+      description: "Watched continuously, and you are told if your data is affected.",
+      content: [
+        {
+          subtitle: "Monitoring",
+          text: "System logs and service health are watched continuously, and alerts go to the engineering team straight away."
+        },
+        {
+          subtitle: "Telling you",
+          text: "If a personal data breach is confirmed, the affected hospital is told and supported in meeting its reporting duties under the DPDP Act, as set out in the privacy policy."
+        }
+      ]
+    },
+    {
+      id: "security-practices",
+      title: "Keeping it secure over time",
+      description: "Checked regularly as the products change.",
+      content: [
+        {
+          subtitle: "Regular checks",
+          text: "The applications and their APIs are tested for vulnerabilities regularly, and security practices are modelled on ISO 27001 controls. Detailed security documentation is shared with hospitals on request."
         }
       ]
     }

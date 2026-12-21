@@ -7,7 +7,7 @@ export const ENTITY_SUMMARY =
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "What is NexEagle?",
-    a: "NexEagle builds AI software for hospitals, clinics and diagnostic centres in India. Its products are 1HMS (hospital management software and EMR), 1Rad (cloud PACS with AI radiology reporting), 1Lab (laboratory information system) and 1Pharma (pharmacy and inventory), all sharing one patient record and run by Vita AI agents.",
+    a: "NexEagle builds AI software for hospitals, clinics and diagnostic centres in India. Its products are 1HMS (hospital management software and EMR), 1Rad (cloud PACS with AI radiology reporting), 1Lab (laboratory information system) and 1Pharma (pharmacy and inventory), all sharing one patient record and run by Vita AI agents. Patients find and book its customers on Doctor Dekho.",
   },
   {
     q: "What are Vita AI agents?",
