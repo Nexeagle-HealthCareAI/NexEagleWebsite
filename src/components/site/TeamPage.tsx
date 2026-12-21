@@ -5,7 +5,6 @@ import PageHero, { btnPrimary, btnSecondary } from "./PageHero";
 import { Reveal } from "./Motion";
 import { TEAM, type Member } from "@/lib/team";
 import { ClientsStrip, ClosingCTA } from "@/components/home-v2/Sections";
-import BeforeAfter from "@/components/home-v2/BeforeAfter";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 
 // The reasons below came from the old /why page, folded into this one (redesign A, Dec 2026);
@@ -65,7 +64,7 @@ export default function TeamPage({ only, title, intro }: { only?: Member["group"
         crumb="Team"
         eyebrow="Team and why NexEagle"
         title={title ?? "Doctors and engineers, building hospital software together"}
-        intro={intro ?? "A surgeon on the founding team checks every clinical workflow. Engineers from NIT Warangal and IIT Bombay build it. Our deployment team sets it up in your hospital and stays close after go-live."}
+        intro={intro ?? "A surgeon on the founding team checks every clinical workflow. Engineers from NIT Warangal and IIT Bombay build it. The deployment team sets it up in your hospital and stays close after go-live."}
         actions={<><Link href="/contact" className={btnPrimary}>Book a demo</Link><Link href="/careers" className={btnSecondary}>Join the team</Link></>}
         pose={{ src: "/assets/vita/vita-happy.webp", w: 1006, h: 760, alt: "Vita with wings open" }}
       />
@@ -104,7 +103,6 @@ export default function TeamPage({ only, title, intro }: { only?: Member["group"
             </div>
           </section>
           <ClientsStrip />
-          <BeforeAfter />
         </>
       )}
 

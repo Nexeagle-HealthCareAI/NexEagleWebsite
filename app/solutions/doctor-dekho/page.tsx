@@ -68,7 +68,7 @@ const c: ProductConfig = {
     { name: "1HMS", href: "/solutions/1hms", line: "Bookings arrive in your OPD list and queue" },
     { name: "1Lab", href: "/solutions/1lab", line: "Patients find your lab and book a test" },
     { name: "1Rad", href: "/solutions/1rad", line: "Patients find your centre and book a scan" },
-    { name: "1Pharma", href: "/solutions/1pharma", line: "Patients book and arrive with their details" },
+    { name: "1Pharma", href: "/solutions/1pharma", line: "Medicines from the visit ready at the counter" },
   ],
   faq: [
     { q: "How does my clinic get on Doctor Dekho?", a: "Contact us and we will set up your clinic's page with your doctors, specialties, timings and fees." },

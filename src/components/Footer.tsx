@@ -12,6 +12,7 @@ const COLS = [
       { name: "1Rad radiology & PACS", href: "/solutions/1rad" },
       { name: "1Lab laboratory", href: "/solutions/1lab" },
       { name: "1Pharma pharmacy", href: "/solutions/1pharma" },
+      { name: "Doctor Dekho patient booking", href: "/solutions/doctor-dekho" },
       { name: "NexEagle AI", href: "/ai" },
     ],
   },

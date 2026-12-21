@@ -12,10 +12,10 @@ import { HMS_APP_URL, RAD_APP_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/cmsPageText";
 
 const baseMetadata: Metadata = {
-  title: { absolute: "Products: 1HMS, 1Rad, 1Lab, 1Pharma and Vita | NexEagle" },
-  description: "NexEagle's healthcare software for India: 1HMS hospital software and EMR, 1Rad cloud PACS, 1Lab LIS and 1Pharma, run by Vita AI on one patient record.",
+  title: { absolute: "Products: 1HMS, 1Rad, 1Lab, 1Pharma and Doctor Dekho | NexEagle" },
+  description: "Healthcare software for India: 1HMS hospital software, 1Rad cloud PACS, 1Lab, 1Pharma and Doctor Dekho patient booking, on one patient record.",
   alternates: { canonical: "/products" },
-  ...shareMeta("/products", "Products: 1HMS, 1Rad, 1Lab, 1Pharma and Vita | NexEagle", "NexEagle's healthcare software for India: 1HMS hospital software and EMR, 1Rad cloud PACS, 1Lab LIS and 1Pharma, run by Vita AI on one patient record."),
+  ...shareMeta("/products", "Products: 1HMS, 1Rad, 1Lab, 1Pharma and Doctor Dekho | NexEagle", "Healthcare software for India: 1HMS hospital software, 1Rad cloud PACS, 1Lab, 1Pharma and Doctor Dekho patient booking, on one patient record."),
 };
 
 // The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
@@ -37,7 +37,7 @@ export default function Page() {
       <PageHero
         crumb="Products"
         eyebrow="Products"
-        title="Four products, one patient record, run by Vita"
+        title="From the booking to the bill, one patient record, run by Vita"
         intro="Start with the product that solves your biggest problem today. Each one works on its own, and they share the same patient record when you add the next."
         actions={<><Link href="/contact" className={btnPrimary}>Book a demo</Link><Link href="/ai" className={btnSecondary}>Meet Vita</Link></>}
         pose={{ src: "/assets/vita/vita-happy.webp", w: 1006, h: 760, alt: "Vita with wings open" }}

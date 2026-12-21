@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/cmsPageText";
 
 const baseMetadata: Metadata = {
   title: { absolute: "Careers at NexEagle: AI and Marketing Jobs | NexEagle" },
-  description: "Build the clinical operating systems of tomorrow. Explore open positions for AI Engineers and Digital Marketing Specialists at NexEagle.",
+  description: "Open roles at NexEagle: AI Engineer and Digital Marketing Specialist, in Kolkata or remote. Build software used every day in hospitals in Bihar.",
   keywords: [
     "careers at nexeagle",
     "software development jobs",
@@ -17,7 +17,7 @@ const baseMetadata: Metadata = {
     "medical software developer jobs"
   ],
   alternates: { canonical: "/careers" },
-  ...shareMeta("/careers", "Careers at NexEagle: AI and Marketing Jobs | NexEagle", "Build the clinical operating systems of tomorrow. Explore open positions for AI Engineers and Digital Marketing Specialists at NexEagle."),
+  ...shareMeta("/careers", "Careers at NexEagle: AI and Marketing Jobs | NexEagle", "Open roles at NexEagle: AI Engineer and Digital Marketing Specialist, in Kolkata or remote. Build software used every day in hospitals in Bihar."),
 };
 
 // The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
@@ -47,7 +47,7 @@ const structuredData = {
       "@id": "https://nexeagle.com/careers#webpage",
       "url": "https://nexeagle.com/careers",
       "name": "Careers at NexEagle - Join the NexEaglians",
-      "description": "Build the future of clinical operating systems. Explore open job positions for AI Engineers and Digital Marketing Specialists at NexEagle.",
+      "description": "Open roles at NexEagle: AI Engineer and Digital Marketing Specialist, in Kolkata or remote. Build software used every day in hospitals in Bihar.",
       "isPartOf": {
         "@id": "https://nexeagle.com/#website"
       }
