@@ -6,22 +6,24 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/instrument-sans";
 import LayoutWrapper from "./layout-wrapper";
 import { SITE_URL, DOCTORDEKHO_URL, IS_PRODUCTION_SITE } from "@/lib/site";
+import { TEAM } from "@/lib/team";
 import "./globals.css";
 
 
 const DESCRIPTION =
-  "NexEagle builds modern, AI-powered healthcare software for hospitals & clinics: 1HMS EMR, 1Rad Cloud PACS, 1Lab LIS diagnostics, and 1Pharma inventory systems.";
+  "Hospital software for India with Vita AI agents: 1HMS hospital management and EMR, 1Rad cloud PACS, 1Lab, 1Pharma and Doctor Dekho patient booking.";
+const DEFAULT_TITLE = "NexEagle: AI Hospital Software for India";
 
 export const metadata: Metadata = {
   title: {
-    default: "NexEagle — AI-Powered Healthcare Operating System",
+    default: DEFAULT_TITLE,
     template: "%s | NexEagle"
   },
   description: DESCRIPTION,
-  keywords: ["NexEagle", "1HMS", "1Rad", "1Lab", "1Pharma", "Healthcare software", "EMR", "Cloud PACS", "LIS diagnostics"],
+  keywords: ["NexEagle", "1HMS", "1Rad", "1Lab", "1Pharma", "Doctor Dekho", "hospital management software", "EMR", "cloud PACS", "LIS"],
   metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: "NexEagle — AI-Powered Healthcare Operating System",
+    title: DEFAULT_TITLE,
     description: DESCRIPTION,
     url: SITE_URL,
     siteName: "NexEagle",
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexEagle — AI-Powered Healthcare Operating System",
+    title: DEFAULT_TITLE,
     description: DESCRIPTION,
     images: ["/og/home.png"],
     creator: "@nexeagle",
@@ -93,6 +95,8 @@ const organizationSchema = {
     "Pharmacy management software",
   ],
   areaServed: { "@type": "Country", name: "India" },
+  address: { "@type": "PostalAddress", addressLocality: "Kolkata", addressRegion: "West Bengal", addressCountry: "IN" },
+  founder: TEAM.filter((m) => m.group === "Founding team").map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role, ...(m.linkedin ? { sameAs: [m.linkedin] } : {}) })),
   subOrganization: {
     "@type": "Organization",
     "@id": `${DOCTORDEKHO_URL}/#organization`,
@@ -121,6 +125,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+
       </head>
       <body className="min-h-screen bg-white">
         <Providers>

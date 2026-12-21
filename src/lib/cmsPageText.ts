@@ -65,5 +65,16 @@ export function withPageText(meta: Metadata, text: CmsPageText | null): Metadata
 
 /** For a page whose metadata is written in its code: the same, with any CMS title and description for its address. */
 export async function pageMetadata(path: string, meta: Metadata): Promise<Metadata> {
-  return withPageText(meta, await getPageText(path));
+  return withMarkdown(path, withPageText(meta, await getPageText(path)));
+}
+
+/** The address of a page's Markdown copy, made at build time by scripts/build-markdown.mjs. */
+export function markdownPath(path: string): string {
+  const p = normalizePath(path);
+  return p === "/" ? "/index.md" : `${p}.md`;
+}
+
+/** Adds <link rel="alternate" type="text/markdown"> so readers and AI tools can find the page's plain-text copy. */
+export function withMarkdown(path: string, meta: Metadata): Metadata {
+  return { ...meta, alternates: { ...(meta.alternates ?? {}), types: { ...(meta.alternates?.types ?? {}), "text/markdown": markdownPath(path) } } };
 }

@@ -120,7 +120,7 @@ function Card({ s, i, n, progress }: { s: Step; i: number; n: number; progress: 
       >
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#0e2343] font-display text-sm font-semibold text-white">{i + 1}</span>
+            <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[#0e2343] font-display text-sm font-semibold text-white">{i + 1}</span>
             <span className="rounded-full bg-[#1ea99b]/10 px-3 py-1 text-sm font-medium text-[#12857a]">{s.agent}</span>
           </div>
           <h3 className="mt-5 font-display text-[1.6rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0e2343] sm:text-[2rem]">{s.title}</h3>

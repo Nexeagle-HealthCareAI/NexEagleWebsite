@@ -40,7 +40,7 @@ export function HeroA() {
           </p>
         </div>
 
-        <div className={`${card} flex flex-col gap-3.5 p-5 shadow-[0_24px_60px_-30px_rgba(14,35,67,0.35)] sm:p-6`} aria-label="Example: a 1HMS OPD screen">
+        <div className={`${card} flex flex-col gap-3.5 p-5 shadow-[0_24px_60px_-30px_rgba(14,35,67,0.35)] sm:p-6`} aria-label="Example: a 1HMS OPD screen" data-md="skip">
           <div className="flex items-center justify-between">
             <strong className="text-[15px] text-[#0e2343]">1HMS · OPD today</strong>
             <span className="text-xs text-slate-500">example</span>

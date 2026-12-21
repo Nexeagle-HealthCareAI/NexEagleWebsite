@@ -69,7 +69,7 @@ const TONE = {
 
 export function AgentCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-[1.5rem] border border-slate-200/90 bg-white shadow-[0_40px_80px_-40px_rgba(14,35,67,0.5)]">
+    <div data-md="skip" className="overflow-hidden rounded-[1.5rem] border border-slate-200/90 bg-white shadow-[0_40px_80px_-40px_rgba(14,35,67,0.5)]">
       <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-3.5">
         <Image src={avatarFor(title)} alt="" width={40} height={40} className="h-10 w-10 rounded-full" />
         <div className="flex-1 leading-tight">

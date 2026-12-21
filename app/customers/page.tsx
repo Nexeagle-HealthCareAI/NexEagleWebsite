@@ -46,7 +46,7 @@ export default function Page() {
       itemListElement: CUSTOMERS.map((c, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        item: { "@type": c.type.toLowerCase().includes("diagnos") ? "MedicalBusiness" : "Hospital", name: c.name, ...(c.url ? { url: c.url } : {}), ...(c.place ? { address: { "@type": "PostalAddress", addressLocality: c.place, addressRegion: c.state, addressCountry: "IN" } } : {}) },
+        item: { "@type": !c.place ? "Organization" : c.type.toLowerCase().includes("diagnos") ? "MedicalBusiness" : "Hospital", name: c.name, ...(c.url ? { url: c.url } : {}), ...(c.place ? { address: { "@type": "PostalAddress", addressLocality: c.place, addressRegion: c.state, addressCountry: "IN" } } : {}) },
       })),
     },
   };
