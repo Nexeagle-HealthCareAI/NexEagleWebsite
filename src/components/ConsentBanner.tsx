@@ -27,7 +27,7 @@ export default function ConsentBanner() {
     <div
       role="region"
       aria-label="Tracking choices"
-      className="fixed inset-x-3 bottom-4 z-[60] rounded-2xl border border-slate-200 bg-white p-4 text-[13px] leading-relaxed text-slate-700 shadow-lg sm:left-4 sm:right-auto sm:max-w-md"
+      className="fixed inset-x-3 bottom-[6rem] z-[60] lg:bottom-4 rounded-2xl border border-slate-200 bg-white p-4 text-[13px] leading-relaxed text-slate-700 shadow-lg sm:left-4 sm:right-auto sm:max-w-md"
     >
       <p>We record how this site is used (pages visited, the page that sent you and your approximate
         location) to improve it. IP addresses are shortened before storage and visit data is deleted

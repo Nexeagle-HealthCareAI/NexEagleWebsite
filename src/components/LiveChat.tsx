@@ -367,7 +367,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
       <button
         ref={launcherRef}
         onClick={open}
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex h-14 items-center gap-2 rounded-full bg-[#0e2343] pl-4 pr-5 text-white shadow-xl transition hover:bg-[#13305c] hover:shadow-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1ea99b]/40"
+        className="fixed bottom-[6rem] right-4 sm:right-6 lg:bottom-6 z-50 flex h-14 items-center gap-2 rounded-full bg-[#0e2343] pl-4 pr-5 text-white shadow-xl transition hover:bg-[#13305c] hover:shadow-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1ea99b]/40"
         aria-label={unread > 0 ? `Chat with us, ${unread} new message${unread === 1 ? "" : "s"}` : "Chat with us"}
       >
         <MessageCircle className="h-6 w-6" aria-hidden="true" />

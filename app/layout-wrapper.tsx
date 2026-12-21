@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ConsentBanner from "@/components/ConsentBanner";
+import MobileCtaBar from "@/components/MobileCtaBar";
 import VitaSupport from "@/components/VitaSupport";
 import Spotlight from "@/components/site/Spotlight";
 import ClickTracker from "@/components/site/ClickTracker";
@@ -17,6 +18,7 @@ export default function LayoutWrapper({
       <Navbar />
       {children}
       <Footer />
+      <MobileCtaBar />
       <ConsentBanner />
       <VitaSupport />
       <Spotlight />
