@@ -117,7 +117,7 @@ export function DataTrust() {
           <p className="mt-4 text-lg leading-relaxed text-slate-600">
             Patients trust you with their records. These are the protections every NexEagle hospital gets.
           </p>
-          <Link href="/trust" className="mt-8 inline-flex h-12 items-center rounded-full border border-slate-300 bg-white px-6 font-semibold text-[#0e2343] transition-[border-color,transform] hover:border-[#1ea99b] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]">
+          <Link href="/security" className="mt-8 inline-flex h-12 items-center rounded-full border border-slate-300 bg-white px-6 font-semibold text-[#0e2343] transition-[border-color,transform] hover:border-[#1ea99b] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]">
             How we protect data
           </Link>
         </div>

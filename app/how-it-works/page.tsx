@@ -78,7 +78,7 @@ export default function Page() {
         eyebrow="How it works"
         title="Going live is our job, not your staff's"
         intro="Software only helps once people use it. Here's exactly how we set NexEagle up in your hospital and stay with you after."
-        actions={<><Link href="/contact" className={btnPrimary}>Plan my go-live</Link><Link href="/why" className={btnSecondary}>Why NexEagle</Link></>}
+        actions={<><Link href="/contact" className={btnPrimary}>Plan my go-live</Link><Link href="/team#why" className={btnSecondary}>Why NexEagle</Link></>}
         pose={{ src: "/assets/vita/vita-coffee.webp", w: 538, h: 640, alt: "Vita with a cup of coffee" }}
       />
       <section className="bg-white pb-20 pt-6 sm:pb-28" aria-label="Steps">

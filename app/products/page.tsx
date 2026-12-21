@@ -8,7 +8,7 @@ import { Reveal } from "@/components/site/Motion";
 import AgentsSection from "@/components/home-v2/AgentsSection";
 import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
-import { DOCTORDEKHO_URL, HMS_APP_URL, RAD_APP_URL } from "@/lib/site";
+import { HMS_APP_URL, RAD_APP_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/cmsPageText";
 
 const baseMetadata: Metadata = {
@@ -66,15 +66,15 @@ export default function Page() {
             </Reveal>
           ))}
           <Reveal className="sm:col-span-2">
-            <a href={DOCTORDEKHO_URL} className="group flex flex-col items-start gap-6 rounded-[1.75rem] bg-[linear-gradient(120deg,#0e2343,#12857a)] p-7 text-white sm:flex-row sm:items-center sm:p-9">
+            <Link href="/solutions/doctor-dekho" className="group flex flex-col items-start gap-6 rounded-[1.75rem] bg-[linear-gradient(120deg,#0e2343,#12857a)] p-7 text-white sm:flex-row sm:items-center sm:p-9">
               <Image src="/assets/vita/avatar-present.webp" alt="" width={72} height={72} className="h-16 w-16 rounded-full ring-2 ring-white/40" />
               <span className="flex-1">
-                <span className="block text-sm text-white/70">For patients</span>
+                <span className="block text-sm text-white/70">Patient booking for clinics and hospitals</span>
                 <span className="block font-display text-2xl font-semibold text-white">Doctor Dekho, with Vita for patients</span>
                 <span className="mt-1 block text-white/80">Patients describe their symptoms, find the right doctor nearby, book and get directions to your door.</span>
               </span>
-              <span className="inline-flex items-center gap-1 font-semibold text-white">Open Doctor Dekho<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
-            </a>
+              <span className="inline-flex items-center gap-1 font-semibold text-white">Explore Doctor Dekho<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+            </Link>
           </Reveal>
         </div>
       </section>

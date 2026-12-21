@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import AudiencePage, { type AudienceConfig } from "@/components/site/AudiencePage";
 import { ScribeDemo } from "@/components/site/ProductDemos";
-import { DOCTORDEKHO_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Clinic Software for Doctors in India | NexEagle";
@@ -41,7 +40,7 @@ const c: AudienceConfig = {
   ],
   products: [
     { name: "1HMS", href: "/solutions/1hms", line: "OPD, appointments, e-prescriptions, AI scribe and billing", when: "Start with" },
-    { name: "Doctor Dekho", href: DOCTORDEKHO_URL, line: "Patients find you by symptom, book and get directions to your clinic", when: "Start with" },
+    { name: "Doctor Dekho", href: "/solutions/doctor-dekho", line: "Patients find you by symptom, book and get directions to your clinic", when: "Start with" },
     { name: "1Lab", href: "/solutions/1lab", line: "If you run a collection centre or in-house lab", when: "Add when ready" },
     { name: "1Pharma", href: "/solutions/1pharma", line: "If you run a pharmacy counter at the clinic", when: "Add when ready" },
   ],

@@ -28,7 +28,7 @@ const COLS = [
   {
     title: "Company",
     links: [
-      { name: "Why NexEagle", href: "/why" },
+      { name: "Why NexEagle", href: "/team#why" },
       { name: "How it works", href: "/how-it-works" },
       { name: "Team", href: "/team" },
       { name: "Engineering services", href: "/services" },
@@ -40,8 +40,7 @@ const COLS = [
   {
     title: "Trust",
     links: [
-      { name: "Trust overview", href: "/trust" },
-      { name: "Security", href: "/security" },
+      { name: "Security and trust", href: "/security" },
       { name: "Privacy policy", href: "/privacy" },
       { name: "Terms of service", href: "/terms" },
     ],

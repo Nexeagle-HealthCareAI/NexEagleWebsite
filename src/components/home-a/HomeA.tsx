@@ -211,7 +211,7 @@ export function GoLiveAndData() {
               </div>
             ))}
           </dl>
-          <Link href="/trust" className={`mt-6 inline-flex items-center gap-1 font-semibold text-[#1278b5] ${ring}`}>
+          <Link href="/security" className={`mt-6 inline-flex items-center gap-1 font-semibold text-[#1278b5] ${ring}`}>
             How we protect data <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
         </div>
