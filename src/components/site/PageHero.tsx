@@ -20,8 +20,7 @@ export default function PageHero({
   pose?: { src: string; w: number; h: number; alt: string };
 }) {
   return (
-    <section className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]" aria-labelledby="page-title">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_80%_40%,hsl(var(--brand-teal)/0.11),transparent_70%)]" />
+    <section className="relative -mt-[4.5rem] overflow-hidden border-b border-slate-200 bg-[#f6f8fb] pt-[4.5rem]" aria-labelledby="page-title">
       <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-5 pb-14 pt-8 sm:px-8 lg:grid-cols-12 lg:px-12 lg:pb-20 lg:pt-14">
         <Reveal className="lg:col-span-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500">
@@ -30,7 +29,7 @@ export default function PageHero({
             <span className="text-[#0e2343]">{crumb}</span>
           </nav>
           {eyebrow && <p className="mt-6 text-[0.95rem] font-medium text-[#12857a]">{eyebrow}</p>}
-          <h1 id="page-title" className="mt-4 max-w-[48rem] font-display text-[2.4rem] font-semibold leading-[1.03] tracking-[-0.035em] text-[#0e2343] sm:text-[3.2rem] xl:text-[3.7rem]">
+          <h1 id="page-title" className="mt-4 max-w-[48rem] font-display text-[2.4rem] font-bold leading-[1.03] tracking-[-0.03em] text-[#0e2343] sm:text-[3.2rem] xl:text-[3.7rem]">
             {title}
           </h1>
           <p className="mt-5 max-w-[40rem] text-[1.05rem] leading-relaxed text-slate-600 sm:text-lg">{intro}</p>
@@ -48,6 +47,6 @@ export default function PageHero({
   );
 }
 
-export const btnPrimary = "inline-flex h-[3.25rem] items-center justify-center whitespace-nowrap rounded-full bg-[#0e2343] px-7 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(14,35,67,0.6)] transition-[background-color,transform] hover:bg-[#13305c] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
-export const btnSecondary = "inline-flex h-[3.25rem] items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white/70 px-7 font-semibold text-[#0e2343] transition-[border-color,transform] hover:border-[#0e2343] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
+export const btnPrimary = "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-xl bg-[#0e2343] px-6 font-semibold text-white transition-[background-color,transform] hover:bg-[#13305c] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
+export const btnSecondary = "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-xl border border-slate-300 bg-white px-6 font-semibold text-[#0e2343] transition-[border-color,transform] hover:border-[#0e2343] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
 export const WHATSAPP = (msg: string) => `https://wa.me/918074906808?text=${encodeURIComponent(msg)}`;

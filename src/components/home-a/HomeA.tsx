@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, ScanLine, ShieldCheck, Stethoscope, User } from "lucide-react";
+import { ArrowRight, BookOpen, Building2, Milestone, ScanLine, ShieldCheck, Stethoscope, User, Users } from "lucide-react";
 import { DOCTORDEKHO_URL } from "@/lib/site";
 import { CUSTOMERS } from "@/lib/customers";
 import { WHATSAPP_DEFAULT, WHATSAPP_URL } from "@/lib/nav";
@@ -243,6 +243,23 @@ export function ClosingA() {
           >
             WhatsApp +91 80749 06808
           </a>
+        </div>
+        <div className="border-t border-white/15 pt-6 lg:col-span-2">
+          <p className="text-sm font-medium text-[#c9d4e3]">Not ready for a demo yet?</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {[
+              { key: "guide", label: "Read a 5-minute guide", href: "/guides", Icon: BookOpen },
+              { key: "golive", label: "See how going live works", href: "/how-it-works", Icon: Milestone },
+              { key: "reference", label: "Talk to a hospital that uses it", href: "/customers", Icon: Users },
+            ].map((st) => (
+              <li key={st.key}>
+                <Link href={st.href} data-track={`cta_step_${st.key}`} className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 px-4 text-sm font-medium text-white transition-colors hover:border-white/50 ${ring}`}>
+                  <st.Icon aria-hidden className="h-4 w-4 text-[#5fd6c9]" />
+                  <span className="text-white">{st.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

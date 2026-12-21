@@ -161,6 +161,7 @@ export function StockDemo() {
           <span className="text-slate-600">Added to the patient&apos;s bill</span>
           <span className="font-display font-semibold text-[#12857a]">₹486</span>
         </motion.div>
+        <p className="text-center text-xs text-slate-500">Sample prescription. The pharmacist checks every item before dispensing.</p>
         <button type="button" onClick={() => setDispensed((v) => !v)} className="h-11 w-full rounded-full bg-[#0e2343] text-sm font-semibold text-white hover:bg-[#13305c]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={String(dispensed)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="inline-block text-white">
