@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DOCTORDEKHO_URL } from "@/lib/site";
-import { BarChart3, BellRing, Building2, CalendarCheck, ClipboardList, MapPin, MessageSquare, Smartphone, User } from "lucide-react";
+import { BarChart3, BellRing, BookOpenCheck, Building2, CalendarCheck, ClipboardList, MapPin, MessageSquare, User } from "lucide-react";
 import ProductPage, { type ProductConfig } from "@/components/site/ProductPage";
 import { STEPS, type Step } from "@/lib/journeySteps";
 import { BookingDemo } from "@/components/site/ProductDemos";
@@ -59,7 +59,7 @@ const c: ProductConfig = {
     { Icon: ClipboardList, title: "Check-in from the booking", body: "With 1HMS, the booking arrives in your OPD list and reception checks the patient in with a click." },
     { Icon: BarChart3, title: "See how patients find you", body: "See how often your page was searched for or opened, and what patients searched. No names or phone numbers are attached." },
     { Icon: Building2, title: "Hospitals, labs and scan centres too", body: "Hospitals, labs and diagnostic centres can be listed as well, so patients can book a test or a scan." },
-    { Icon: Smartphone, title: "Easy for patients", body: "Patients sign in with their mobile number. Nothing to install." },
+    { Icon: BookOpenCheck, title: "Health articles that lead to you", body: "Articles on common conditions, written with sources and approved before they go live. Each one links to doctors on Doctor Dekho, so a reader can book." },
   ],
   stepsTitle: "How a booking reaches your OPD",
   stepsIntro: "The patient books once, and the details follow them to your reception desk.",
