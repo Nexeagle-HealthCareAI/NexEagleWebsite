@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/cmsPageText";
 
 const TITLE = "Customers: Hospitals and Diagnostic Centres | NexEagle";
 const DESCRIPTION =
-  "Running daily at Sparsh Hospital, Kishanganj, Glisan Super Speciality Hospital, Purnea and AG Smart Scan. Ask to speak with a customer team first.";
+  "Running daily at four hospitals in Kishanganj and Purnea, Bihar, and AG Smart Scan Diagnostic Centre. Ask to speak with a customer team first.";
 
 const baseMetadata: Metadata = {
   title: { absolute: TITLE },
@@ -46,7 +46,7 @@ export default function Page() {
       itemListElement: CUSTOMERS.map((c, i) => ({
         "@type": "ListItem",
         position: i + 1,
-        item: { "@type": c.type.toLowerCase().includes("diagnos") ? "MedicalBusiness" : "Hospital", name: c.name, url: c.url, ...(c.place ? { address: { "@type": "PostalAddress", addressLocality: c.place, addressRegion: c.state, addressCountry: "IN" } } : {}) },
+        item: { "@type": c.type.toLowerCase().includes("diagnos") ? "MedicalBusiness" : "Hospital", name: c.name, ...(c.url ? { url: c.url } : {}), ...(c.place ? { address: { "@type": "PostalAddress", addressLocality: c.place, addressRegion: c.state, addressCountry: "IN" } } : {}) },
       })),
     },
   };
@@ -102,10 +102,12 @@ export default function Page() {
                   </blockquote>
                 )}
 
-                <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-semibold text-[#12857a] hover:text-[#0e2343]">
-                  {c.url.includes("facebook.com") ? "Facebook page" : "Visit website"}
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                {c.url && (
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-semibold text-[#12857a] hover:text-[#0e2343]">
+                    {c.url.includes("facebook.com") ? "Facebook page" : "Visit website"}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </article>
             </Reveal>
           ))}

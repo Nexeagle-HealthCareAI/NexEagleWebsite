@@ -8,7 +8,7 @@ Key facts:
 - A qualified clinician always reviews and signs anything the AI drafts.
 - Built for small and mid-sized hospitals, clinics and diagnostic centres in India; English and Hindi; on-site setup and staff training.
 - Data hosted in India, aligned with the Digital Personal Data Protection Act, 2023; role-based access, encryption, audit trail.
-- Live at Sparsh Hospital (Kishanganj, Bihar), Glisan Super Speciality Hospital (Purnea, Bihar) and AG Smart Scan Diagnostic Centre.
+- Live at Sparsh Hospital (Kishanganj, Bihar), Glisan Super Speciality Hospital, RK Multispeciality Hospital and Savitri Nursing Home (Purnea, Bihar), and AG Smart Scan Diagnostic Centre.
 - Contact: info@nexeagle.com, +91 80749 06808.
 
 ## Products

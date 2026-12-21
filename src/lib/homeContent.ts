@@ -35,7 +35,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Where is NexEagle used today?",
-    a: "NexEagle runs at Sparsh Hospital in Kishanganj and Glisan Super Speciality Hospital in Purnea (Bihar), and at AG Smart Scan Diagnostic Centre. It is available to hospitals and diagnostic centres across India.",
+    a: "NexEagle runs at Sparsh Hospital in Kishanganj, and at Glisan Super Speciality Hospital, RK Multispeciality Hospital and Savitri Nursing Home in Purnea (Bihar), and at AG Smart Scan Diagnostic Centre. It is available to hospitals and diagnostic centres across India.",
   },
   {
     q: "How do we get started?",

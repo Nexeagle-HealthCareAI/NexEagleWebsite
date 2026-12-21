@@ -15,7 +15,6 @@ const btnDark = `inline-flex min-h-12 items-center justify-center rounded-xl bg-
 const btnLight = `inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-300 bg-white px-6 font-semibold text-[#0e2343] transition-colors hover:border-slate-400 ${ring}`;
 const card = "rounded-[20px] border border-slate-200 bg-white";
 
-const liveIn = CUSTOMERS.filter((c) => c.id === "sparsh" || c.id === "glisan").map((c) => `${c.name}${c.place ? `, ${c.place}` : ""}`);
 
 export function HeroA() {
   return (
@@ -37,7 +36,7 @@ export function HeroA() {
             <a href={WHATSAPP_DEFAULT} target="_blank" rel="noopener noreferrer" data-track="hero_whatsapp" className={btnLight}>Ask on WhatsApp</a>
           </div>
           <p className="text-sm text-slate-600">
-            Running every day at {liveIn.join(" and ")}. Data hosted in India.
+            Running every day in four hospitals in Kishanganj and Purnea, and a diagnostic centre. Data hosted in India.
           </p>
         </div>
 
@@ -77,7 +76,7 @@ export function StatsBand() {
   const stats = [
     ["10,000+", "patients served on 1HMS"],
     ["15,000+", "patients served on 1Rad"],
-    ["2 + 1", "hospitals and a diagnostic centre live in Bihar"],
+    ["4 + 1", "hospitals and a diagnostic centre live in Bihar"],
   ];
   return (
     <section aria-label="NexEagle in numbers" className="border-y border-slate-200 bg-white">
