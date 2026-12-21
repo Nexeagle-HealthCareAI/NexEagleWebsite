@@ -78,7 +78,7 @@ export const SECURITY: LegalSection[] = [
     {
       id: "incident-response",
       title: "If something goes wrong",
-      description: "Watched continuously, and you are told if your data is affected.",
+      description: "Watched continuously, and you are told within 72 hours if your data is affected.",
       content: [
         {
           subtitle: "Monitoring",
@@ -86,7 +86,7 @@ export const SECURITY: LegalSection[] = [
         },
         {
           subtitle: "Telling you",
-          text: "If a personal data breach is confirmed, the affected hospital is told and supported in meeting its reporting duties under the DPDP Act, as set out in the privacy policy."
+          text: "If a personal data breach is confirmed, the affected hospital and the regulator are told within 72 hours, and the hospital is supported in meeting its own reporting duties under the DPDP Act."
         }
       ]
     },

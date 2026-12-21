@@ -74,7 +74,7 @@ const c: ProductConfig = {
     { q: "How does my clinic get on Doctor Dekho?", a: "Contact us and we will set up your clinic's page with your doctors, specialties, timings and fees." },
     { q: "Does Vita diagnose the patient?", a: "No. Vita suggests which specialty fits the symptoms and helps the patient book. Diagnosis and treatment are always the doctor's." },
     { q: "What does the patient get after booking?", a: "A confirmation on WhatsApp, a reminder before the visit and directions to your clinic." },
-    { q: "Do I need 1HMS to use Doctor Dekho?", a: "With 1HMS, bookings arrive straight in your OPD list and patients are checked in from the booking. Ask us in the demo how it would work for your clinic." },
+    { q: "Do I need 1HMS to use Doctor Dekho?", a: "No. Doctor Dekho is linked to 1HMS, so with 1HMS bookings arrive straight in your OPD list and patients are checked in from the booking. Without 1HMS, your clinic can still be listed on Doctor Dekho so patients can find you." },
     { q: "Can I see how patients find my clinic?", a: "Yes. You can see how often your page was searched for or opened, and the search text, with no names or phone numbers attached." },
     { q: "I'm a patient. Where do I book?", a: "Open Doctor Dekho, describe how you feel and book a doctor near you. For an emergency, call 112 or go to the nearest hospital." },
   ],

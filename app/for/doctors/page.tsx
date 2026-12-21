@@ -45,7 +45,7 @@ const c: AudienceConfig = {
     { name: "1Pharma", href: "/solutions/1pharma", line: "If you run a pharmacy counter at the clinic", when: "Add when ready" },
   ],
   proofTitle: "Doctors use it every day in Bihar",
-  proof: ["sparsh", "glisan"],
+  proof: ["sparsh", "glisan", "rk", "savitri"],
   faq: [
     { q: "Can I change what Vita writes?", a: "Every line. Vita's note and prescription are drafts; you edit anything you like, and nothing reaches the patient until you sign." },
     { q: "Can I use NexEagle in a single-doctor clinic?", a: "Yes. Start with OPD, prescriptions and billing in 1HMS. You can add a lab or pharmacy counter later." },

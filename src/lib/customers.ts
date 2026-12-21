@@ -2,7 +2,7 @@
 // When a site gives us numbers or a quote (with written permission), fill `story` and the
 // Customers page shows it automatically. Never invent or estimate these.
 
-export type CustomerId = "sparsh" | "glisan" | "agsmart";
+export type CustomerId = "sparsh" | "glisan" | "rk" | "savitri" | "agsmart";
 
 export type Customer = {
   id: CustomerId;
@@ -10,7 +10,7 @@ export type Customer = {
   place?: string; // town; leave out if not confirmed
   state?: string;
   type: string;
-  url: string;
+  url?: string; // leave out if the site has no website or page to link to
   logo?: string;
   initials: string;
   story?: {
@@ -43,6 +43,22 @@ export const CUSTOMERS: Customer[] = [
     type: "Super speciality hospital",
     url: "https://www.facebook.com/p/Glisan-Super-Speciality-Hospital-Purnea-61576274793889/",
     initials: "GS",
+  },
+  {
+    id: "rk",
+    name: "RK Multispeciality Hospital",
+    place: "Purnea",
+    state: "Bihar",
+    type: "Multispeciality hospital",
+    initials: "RK",
+  },
+  {
+    id: "savitri",
+    name: "Savitri Nursing Home",
+    place: "Purnea",
+    state: "Bihar",
+    type: "Nursing home",
+    initials: "SN",
   },
   {
     id: "agsmart",

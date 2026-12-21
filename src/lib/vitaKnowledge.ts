@@ -117,7 +117,7 @@ export const TOPICS: Topic[] = [
     id: "where",
     label: "Who uses NexEagle?",
     keywords: ["who uses", "customers", "clients", "reference", "where", "bihar", "kishanganj", "purnea", "available in", "my city"],
-    answer: "NexEagle runs today at Sparsh Hospital in Kishanganj and Glisan Super Speciality Hospital in Purnea (Bihar), and at AG Smart Scan Diagnostic Centre. Our office is in Kolkata, and we work on site with hospitals across India.",
+    answer: "NexEagle runs today at Sparsh Hospital in Kishanganj, and at Glisan Super Speciality Hospital, RK Multispeciality Hospital and Savitri Nursing Home in Purnea (Bihar), and at AG Smart Scan Diagnostic Centre. Our office is in Kolkata, and we work on site with hospitals across India.",
     next: ["demo", "team"],
   },
   {

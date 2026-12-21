@@ -15,24 +15,33 @@ const CLIENTS = CUSTOMERS.map((c) => ({ name: c.name, place: c.place ?? c.type, 
 export function ClientsStrip() {
   return (
     <section aria-label="Hospitals using NexEagle" className="border-y border-slate-200/70 bg-white/60">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-5 py-6 sm:px-8 md:flex-row md:items-center md:gap-10 lg:px-12">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-5 py-6 sm:px-8 lg:px-12">
         <p className="shrink-0 text-sm text-slate-500">Running today in Kishanganj and Purnea, Bihar</p>
-        <ul className="grid gap-3 sm:grid-cols-3 md:flex md:flex-1 md:justify-between md:gap-8">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
           {CLIENTS.map((c) => (
             <li key={c.name}>
-              <a href={c.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1ea99b]">
+              {(() => {
+                const body = (
+                  <>
                 <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-slate-200 bg-white">
-                  {c.logo ? (
-                    <Image src={c.logo} alt="" width={40} height={40} className="h-8 w-8 object-contain" />
-                  ) : (
-                    <span className="font-display text-sm font-bold text-[#0e2343]">{c.initials}</span>
-                  )}
-                </span>
-                <span className="leading-tight">
-                  <span className="block font-semibold text-[#0e2343] group-hover:text-[#12857a]">{c.name}</span>
-                  <span className="block text-sm text-slate-500">{c.place}</span>
-                </span>
-              </a>
+                      {c.logo ? (
+                        <Image src={c.logo} alt="" width={40} height={40} className="h-8 w-8 object-contain" />
+                      ) : (
+                        <span className="font-display text-sm font-bold text-[#0e2343]">{c.initials}</span>
+                      )}
+                    </span>
+                    <span className="leading-tight">
+                      <span className="block font-semibold text-[#0e2343] group-hover:text-[#12857a]">{c.name}</span>
+                      <span className="block text-sm text-slate-500">{c.place}</span>
+                    </span>
+                  </>
+                );
+                return c.url ? (
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1ea99b]">{body}</a>
+                ) : (
+                  <div className="group flex items-center gap-3">{body}</div>
+                );
+              })()}
             </li>
           ))}
         </ul>
