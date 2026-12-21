@@ -108,7 +108,7 @@ export default function VitaSupport() {
       {/* Launcher */}
       <AnimatePresence>
         {!open && (
-          <motion.div initial={{ opacity: 0, y: 20, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ type: "spring", stiffness: 300, damping: 22, delay: 0.4 }} className="fixed bottom-4 right-4 z-50 flex items-end gap-2 sm:bottom-6 sm:right-6">
+          <motion.div initial={{ opacity: 0, y: 20, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ type: "spring", stiffness: 300, damping: 22, delay: 0.4 }} className="fixed bottom-[6rem] right-4 z-50 flex items-end gap-2 sm:right-6 lg:bottom-6">
             <AnimatePresence>
               {nudge && (
                 <motion.button

@@ -10,6 +10,7 @@ import { ClosingCTA } from "@/components/home-v2/Sections";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL } from "@/lib/site";
 import { Reveal, Float } from "./Motion";
+import { btnPrimary, btnSecondary } from "./PageHero";
 
 export type ProductConfig = {
   slug: string;
@@ -77,8 +78,7 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
       <AnalyticsTracker title={c.analyticsTitle} />
 
       {/* ── Hero ── */}
-      <section className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]" aria-labelledby="p-title">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_75%_45%,hsl(var(--brand-teal)/0.12),transparent_70%)]" />
+      <section className="relative -mt-[4.5rem] overflow-hidden border-b border-slate-200 bg-[#f6f8fb] pt-[4.5rem]" aria-labelledby="p-title">
         <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-16 pt-8 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pb-24 lg:pt-14">
           <div className="lg:col-span-6">
             <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500">
@@ -93,15 +93,15 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
                 <span className={`h-2.5 w-2.5 rounded-full ${c.dot}`} />
                 {c.name} <span className="font-normal text-slate-500">{c.category}</span>
               </p>
-              <h1 id="p-title" className="mt-4 font-display text-[2.4rem] font-semibold leading-[1.03] tracking-[-0.035em] text-[#0e2343] sm:text-[3.2rem] xl:text-[3.6rem]">
+              <h1 id="p-title" className="mt-4 font-display text-[2.4rem] font-bold leading-[1.03] tracking-[-0.03em] text-[#0e2343] sm:text-[3.2rem] xl:text-[3.6rem]">
                 {c.h1}
               </h1>
               <p className="mt-5 max-w-[36rem] text-[1.05rem] leading-relaxed text-slate-600 sm:text-lg">{c.sub}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact" className="inline-flex h-[3.25rem] items-center justify-center whitespace-nowrap rounded-full bg-[#0e2343] px-7 font-semibold text-white shadow-[0_10px_30px_-10px_rgba(14,35,67,0.6)] transition-colors hover:bg-[#13305c]">
+                <Link href="/contact" className={btnPrimary}>
                   Book a {c.name} demo
                 </Link>
-                <a href={WHATSAPP + encodeURIComponent(`Hi NexEagle, I'd like to know more about ${c.name}.`)} target="_blank" rel="noopener noreferrer" className="inline-flex h-[3.25rem] items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white/70 px-7 font-semibold text-[#0e2343] transition-colors hover:border-[#25d366]">
+                <a href={WHATSAPP + encodeURIComponent(`Hi NexEagle, I'd like to know more about ${c.name}.`)} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
                   Ask on WhatsApp
                 </a>
               </div>
@@ -136,15 +136,15 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
       </section>
 
       {/* ── What it covers ── */}
-      <section className="border-t border-slate-200/70 bg-white py-20 sm:py-24" aria-labelledby="mods-title">
+      <section className="bg-[#f6f8fb] py-20 sm:py-24" aria-labelledby="mods-title">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="grid gap-6 lg:grid-cols-12">
-            <h2 id="mods-title" className="font-display text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0e2343] sm:text-[2.8rem] lg:col-span-6">{c.modulesTitle}</h2>
+            <h2 id="mods-title" className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-[-0.025em] text-[#0e2343] sm:text-[2.6rem] lg:col-span-6">{c.modulesTitle}</h2>
             <p className="text-lg leading-relaxed text-slate-600 lg:col-span-5 lg:col-start-8 lg:self-end">{c.modulesIntro}</p>
           </div>
-          <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {c.modules.map(({ Icon, title, body }, i) => (
-              <Reveal as="li" key={title} delay={(i % 3) * 0.06} className="border-t border-slate-200 pt-6">
+              <Reveal as="li" key={title} delay={(i % 3) * 0.06} className="rounded-[20px] border border-slate-200 bg-white p-6">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#1ea99b]/10 text-[#12857a]">
                   <Icon className="h-5 w-5" />
                 </span>
@@ -158,10 +158,10 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
 
       {/* ── How a day runs (stacking animated pipelines) ── */}
       <section className="relative isolate py-20 sm:py-28" aria-labelledby="steps-title">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#eaf7f5_0%,#f1f5fb_50%,#ffffff_100%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-white" />
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 id="steps-title" className="font-display text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0e2343] sm:text-[2.8rem]">{c.stepsTitle}</h2>
+            <h2 id="steps-title" className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-[-0.025em] text-[#0e2343] sm:text-[2.6rem]">{c.stepsTitle}</h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-600">{c.stepsIntro}</p>
           </div>
           <div className="mt-14">
@@ -171,13 +171,13 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
       </section>
 
       {/* ── Works with ── */}
-      <section className="bg-white py-16 sm:py-20" aria-labelledby="ww-title">
+      <section className="border-t border-slate-200 bg-[#f6f8fb] py-16 sm:py-20" aria-labelledby="ww-title">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <h2 id="ww-title" className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#0e2343] sm:text-3xl">Works on the same patient record as</h2>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {c.worksWith.map((w) => (
               <li key={w.name}>
-                <Link href={w.href} data-spot className="group flex h-full flex-col rounded-2xl border border-slate-200 p-5 transition-colors hover:border-[#1ea99b]">
+                <Link href={w.href} data-spot className="group flex h-full flex-col rounded-[20px] border border-slate-200 bg-white p-6 transition-colors hover:border-slate-300">
                   <span className="font-display text-lg font-semibold text-[#0e2343]">{w.name}</span>
                   <span className="mt-1 text-sm leading-snug text-slate-600">{w.line}</span>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#12857a]">

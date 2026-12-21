@@ -17,12 +17,13 @@ Key facts:
 - [1Lab laboratory information system](https://nexeagle.com/solutions/1lab): samples from collection to approved result
 - [1Pharma pharmacy software](https://nexeagle.com/solutions/1pharma): prescriptions, stock, expiry and billing
 - [NexEagle AI](https://nexeagle.com/ai): how Vita AI agents work
-- [Doctor Dekho](https://doctordekho.nexeagle.com): find a doctor and book with Vita
+- [Doctor Dekho for clinics](https://nexeagle.com/solutions/doctor-dekho): patients describe symptoms, see fees and open slots, book, and get WhatsApp confirmation and directions
+- [Doctor Dekho app for patients](https://doctordekho.nexeagle.com): find a doctor and book with Vita
 
 ## How it works
 - [All products](https://nexeagle.com/products): every NexEagle product on one page
 - [How NexEagle goes live in a hospital](https://nexeagle.com/how-it-works): workflow mapping, set-up, data move, on-site training and support after go-live
-- [Why NexEagle](https://nexeagle.com/why): one patient record across departments, Vita AI for paperwork, Hindi support and data hosted in India
+- [Why NexEagle](https://nexeagle.com/team#why): one patient record across departments, Vita AI for paperwork, Hindi support and data hosted in India
 - [Software engineering services](https://nexeagle.com/services): product engineering for healthcare products, from UI to AI and cloud
 
 ## Who it's for
@@ -38,9 +39,8 @@ Key facts:
 - [Digital Health Incentive Scheme (DHIS)](https://nexeagle.com/guides/dhis-incentive)
 
 ## Company
-- [Trust overview](https://nexeagle.com/trust)
-- [Security and data protection](https://nexeagle.com/security)
+- [Security and trust](https://nexeagle.com/security): where data is hosted, who can see it, audit trails, AI sign-off and the DPDP Act 2023
 - [FAQs](https://nexeagle.com/faqs)
-- [Team](https://nexeagle.com/team)
+- [Team](https://nexeagle.com/team): the doctors and engineers behind NexEagle
 - [Careers](https://nexeagle.com/careers)
 - [Contact and demo booking](https://nexeagle.com/contact)

@@ -1,0 +1,54 @@
+import { DOCTORDEKHO_URL } from "@/lib/site";
+
+// The site menu, grouped by what visitors look for (redesign A, Dec 2026).
+// External links (Doctor Dekho) open in the same tab, like the rest of the menu.
+export type NavLink = { name: string; href: string; line?: string; dot?: string; external?: boolean };
+export type NavGroup = { name: string; href?: string; links?: NavLink[] };
+
+export const NAV: NavGroup[] = [
+  {
+    name: "Products",
+    links: [
+      { name: "Vita AI agents", line: "The AI agent across every product", href: "/ai", dot: "bg-[#0e2343]" },
+      { name: "1HMS", line: "Hospital management and EMR", href: "/solutions/1hms", dot: "bg-[#1ea99b]" },
+      { name: "1Rad", line: "Cloud PACS and AI reporting", href: "/solutions/1rad", dot: "bg-[#1599db]" },
+      { name: "Doctor Dekho", line: "Patients find and book your clinic", href: "/solutions/doctor-dekho", dot: "bg-[#e8774f]" },
+      { name: "1Lab", line: "Lab information system", href: "/solutions/1lab", dot: "bg-[#8a6fe0]" },
+      { name: "1Pharma", line: "Pharmacy and inventory", href: "/solutions/1pharma", dot: "bg-[#22a559]" },
+      { name: "All products", line: "See how they fit together", href: "/products" },
+    ],
+  },
+  {
+    name: "Who it's for",
+    links: [
+      { name: "Hospitals", line: "1HMS with Vita, one record for every counter", href: "/for/hospitals" },
+      { name: "Doctors and clinics", line: "Your clinic on Doctor Dekho, bookings in 1HMS", href: "/for/doctors" },
+      { name: "Diagnostic centres", line: "1Rad cloud PACS and AI report drafts", href: "/for/diagnostic-centres" },
+      { name: "Labs and pharmacies", line: "1Lab and 1Pharma on the same record", href: "/for/labs-pharmacies" },
+      { name: "Patients", line: "Find and book a doctor on Doctor Dekho", href: DOCTORDEKHO_URL, external: true },
+    ],
+  },
+  { name: "Customers", href: "/customers" },
+  {
+    name: "Resources",
+    links: [
+      { name: "Guides", line: "Short reads for hospital owners", href: "/guides" },
+      { name: "How going live works", line: "From first visit to go-live", href: "/how-it-works" },
+      { name: "FAQs", line: "Questions hospitals ask us", href: "/faqs" },
+      { name: "Security and trust", line: "How patient data is protected", href: "/security" },
+    ],
+  },
+  {
+    name: "Company",
+    links: [
+      { name: "Team", line: "Doctors and engineers, together", href: "/team" },
+      { name: "Why NexEagle", line: "What we believe and why", href: "/team#why" },
+      { name: "Engineering services", line: "Custom software for healthcare", href: "/services" },
+      { name: "Careers", line: "Work with us", href: "/careers" },
+      { name: "Contact", line: "Book a demo or ask a question", href: "/contact" },
+    ],
+  },
+];
+
+export const WHATSAPP_URL = (msg: string) => `https://wa.me/918074906808?text=${encodeURIComponent(msg)}`;
+export const WHATSAPP_DEFAULT = WHATSAPP_URL("Hi NexEagle, I have a question about your hospital software.");

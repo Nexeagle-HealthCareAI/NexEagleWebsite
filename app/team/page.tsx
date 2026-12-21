@@ -6,10 +6,10 @@ import { SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/cmsPageText";
 
 const baseMetadata: Metadata = {
-  title: { absolute: "NexEagle Team: Doctors and Engineers | NexEagle" },
-  description: "A urologist (MCh, SSKM) checking every clinical workflow, engineers from NIT Warangal and IIT Bombay, and the team that sets up 1HMS and 1Rad on site.",
+  title: { absolute: "NexEagle Team and Why Hospitals Choose Us | NexEagle" },
+  description: "A urologist (MCh, SSKM) checking every clinical workflow, engineers from NIT Warangal and IIT Bombay, one patient record, Hindi support, on-site setup and data hosted in India.",
   alternates: { canonical: "/team" },
-  ...shareMeta("/team", "NexEagle Team: Doctors and Engineers | NexEagle", "A urologist (MCh, SSKM) checking every clinical workflow, engineers from NIT Warangal and IIT Bombay, and the team that sets up 1HMS and 1Rad on site."),
+  ...shareMeta("/team", "NexEagle Team and Why Hospitals Choose Us | NexEagle", "A urologist (MCh, SSKM) checking every clinical workflow, engineers from NIT Warangal and IIT Bombay, one patient record, Hindi support, on-site setup and data hosted in India."),
 };
 
 // The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.

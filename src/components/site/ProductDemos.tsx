@@ -161,6 +161,7 @@ export function StockDemo() {
           <span className="text-slate-600">Added to the patient&apos;s bill</span>
           <span className="font-display font-semibold text-[#12857a]">₹486</span>
         </motion.div>
+        <p className="text-center text-xs text-slate-500">Sample prescription. The pharmacist checks every item before dispensing.</p>
         <button type="button" onClick={() => setDispensed((v) => !v)} className="h-11 w-full rounded-full bg-[#0e2343] text-sm font-semibold text-white hover:bg-[#13305c]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={String(dispensed)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="inline-block text-white">
@@ -168,6 +169,68 @@ export function StockDemo() {
             </motion.span>
           </AnimatePresence>
         </button>
+      </div>
+    </MotionConfig>
+  );
+}
+
+/* Doctor Dekho: the patient describes symptoms, Vita suggests the specialty, the patient books a slot */
+const SYMPTOMS = "Fever and cough for 3 days, chest hurts when I breathe";
+const DOCS = [
+  { name: "Dr. A. Kumar", spec: "General physician", fee: "₹400", slots: ["11:30", "12:00", "4:30"] },
+  { name: "Dr. S. Rahman", spec: "General physician", fee: "₹350", slots: ["5:00", "5:30"] },
+];
+
+export function BookingDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, { once: true, margin: "-15% 0px" });
+  const n = useTyped(SYMPTOMS, seen, 600, 2, 30);
+  const typed = n >= SYMPTOMS.length;
+  const [booked, setBooked] = useState(false);
+  return (
+    <MotionConfig reducedMotion="user">
+      <div ref={ref} className="space-y-4 p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3">
+          <p className="text-xs text-slate-500">Patient, on Doctor Dekho</p>
+          <p className="mt-1 min-h-[2.75rem] text-[0.95rem] leading-snug text-[#0e2343]" aria-live="polite">
+            {SYMPTOMS.slice(0, n)}
+            {n > 0 && !typed && <span className="ml-0.5 inline-block h-4 w-[2px] translate-y-0.5 animate-pulse bg-[#1278b5]" />}
+          </p>
+        </div>
+        <motion.p initial={{ opacity: 0, y: 6 }} animate={typed ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.3, ease }} className="rounded-xl bg-[#1278b5]/8 px-3 py-2 text-sm text-[#0e4f7a]">
+          Vita suggests a <span className="font-semibold">general physician</span>, to be seen today.
+        </motion.p>
+        <div className="space-y-2">
+          {DOCS.map((d, i) => (
+            <motion.div key={d.name} initial={{ opacity: 0, x: 10 }} animate={typed ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.8 + i * 0.3, ease }} className="rounded-2xl border border-slate-200 bg-white p-3.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="font-display font-semibold text-[#0e2343]">{d.name}</p>
+                <span className="text-sm text-slate-600">{d.fee}</span>
+              </div>
+              <p className="text-xs text-slate-500">{d.spec}, open today</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {d.slots.map((s, k) => {
+                  const chosen = booked && i === 0 && k === 0;
+                  return (
+                    <span key={s} className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${chosen ? "border-[#1ea99b] bg-[#1ea99b] text-white" : "border-slate-200 text-slate-600"}`}>{s}</span>
+                  );
+                })}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        <AnimatePresence>
+          {booked && (
+            <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="flex items-center gap-2 overflow-hidden rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+              <Check className="h-4 w-4 shrink-0" strokeWidth={3} />
+              Booked at 11:30. Confirmation and directions sent on WhatsApp, and the clinic sees it in its OPD list.
+            </motion.p>
+          )}
+        </AnimatePresence>
+        <button type="button" disabled={!typed} onClick={() => setBooked((v) => !v)} className="h-11 w-full rounded-full bg-[#0e2343] text-sm font-semibold text-white transition-[opacity,background-color] hover:bg-[#13305c] disabled:opacity-40">
+          {booked ? "Undo" : "Book Dr. Kumar at 11:30"}
+        </button>
+        <p className="text-center text-xs text-slate-500">Sample booking. Doctors, fees and timings are examples.</p>
       </div>
     </MotionConfig>
   );

@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import Hero from "@/components/home-v2/Hero";
-import AgentsSection from "@/components/home-v2/AgentsSection";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClientsStrip, ClosingCTA, DataTrust, GoLive } from "@/components/home-v2/Sections";
-import BeforeAfter from "@/components/home-v2/BeforeAfter";
-import TeamStrip from "@/components/home-v2/TeamStrip";
+import { ClosingA, GoLiveAndData, HeroA, StartWhereYouWork, StatsBand, VitaAgentsA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL, DOCTORDEKHO_URL } from "@/lib/site";
 import { ENTITY_SUMMARY, FAQ } from "@/lib/homeContent";
 import { pageMetadata } from "@/lib/cmsPageText";
 
 // Server component: every section is in the initial HTML for search engines and AI crawlers;
-// interactive parts (3D hero, tabs, AI demo) hydrate on the client.
+// interactive parts (the FAQ accordion) hydrate on the client.
 const TITLE = "AI Hospital Management Software in India | NexEagle";
 const DESCRIPTION =
   "Vita AI agents run OPD, IPD, billing and radiology reports for Indian hospitals: HMS, EMR, cloud PACS, LIS and pharmacy. Live in Kishanganj and Purnea.";
@@ -128,15 +124,13 @@ export default function HomePage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AnalyticsTracker title="NexEagle - AI-Powered Healthcare Operating System" />
-      <Hero />
-      <ClientsStrip />
-      <AgentsSection />
-      <BeforeAfter />
-      <GoLive />
-      <TeamStrip />
-      <DataTrust />
+      <HeroA />
+      <StatsBand />
+      <StartWhereYouWork />
+      <VitaAgentsA />
+      <GoLiveAndData />
       <HomeFAQ />
-      <ClosingCTA />
+      <ClosingA />
     </main>
   );
 }
