@@ -118,10 +118,10 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
         {showHeader && (
           <div className="text-center space-y-6 mb-16">
             <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Meet the <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-sky">NexEaglians.</span>
+              Meet the <span className="text-transparent bg-clip-text bg-[#ECE8DF]">NexEaglians.</span>
             </h2>
             
-            <p className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-light">
+            <p className="text-lg md:text-xl text-[#3D4A5F] max-w-3xl mx-auto leading-relaxed font-light">
               We are a dedicated group of clinicians, engineers, and product builders working together to design the future of digital healthcare.
             </p>
           </div>
@@ -129,15 +129,15 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
 
         {/* Filters bar */}
         {showHeader && (
-          <div className="flex flex-wrap justify-center gap-2.5 mb-16 max-w-2xl mx-auto bg-slate-50 p-1.5 rounded-full border border-slate-200/80">
+          <div className="flex flex-wrap justify-center gap-2.5 mb-16 max-w-2xl mx-auto bg-[#ECE8DF] p-1.5 rounded-full border border-[#D9D4CA]">
             {filters.map((filter) => (
               <button
                 key={filter.value}
                 onClick={() => setActiveFilter(filter.value)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
                   activeFilter === filter.value
-                    ? "bg-white text-slate-900 shadow-md border border-slate-200/50"
-                    : "text-slate-500 hover:text-slate-900"
+                    ? "bg-white text-slate-900 border border-[#D9D4CA]"
+                    : "text-[#5A6578] hover:text-slate-900"
                 }`}
               >
                 {filter.label}
@@ -151,11 +151,11 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
           {filteredMembers.map((person, index) => (
             <div 
               key={index}
-              className="group relative p-8 rounded-3xl bg-white border border-slate-200/80 hover:border-brand-teal/40 hover:shadow-[0_12px_30px_rgba(20,184,166,0.06)] transition-all duration-300 flex flex-col justify-between"
+              className="group relative p-8 rounded-3xl bg-white border border-[#D9D4CA] hover:border-brand-teal/40 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Image / Initial Avatar */}
-                <div className="relative w-28 h-28 rounded-2xl overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 mb-6 mx-auto border border-slate-200/60 shadow-xs flex items-center justify-center">
+                <div className="relative w-28 h-28 rounded-lg overflow-hidden bg-[#ECE8DF] mb-6 mx-auto border border-[#D9D4CA] shadow-xs flex items-center justify-center">
                   {person.image ? (
                     <img
                       src={person.image}
@@ -166,8 +166,8 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
                       decoding="async"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-brand-teal/5 to-brand-sky/10 flex items-center justify-center text-3xl font-extrabold text-brand-teal relative group-hover:scale-105 transition-transform duration-500">
-                      <div className="absolute inset-0.5 rounded-2xl bg-white flex items-center justify-center">
+                    <div className="w-full h-full bg-[#ECE8DF] flex items-center justify-center text-3xl font-extrabold text-brand-teal relative group-hover:scale-105 transition-transform duration-500">
+                      <div className="absolute inset-0.5 rounded-lg bg-white flex items-center justify-center">
                         {getInitials(person.name)}
                       </div>
                     </div>
@@ -180,7 +180,7 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
                     <h4 className="text-xl font-bold text-slate-900 group-hover:text-brand-teal transition-colors duration-200">
                       {person.name}
                     </h4>
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#8A93A3]">
                       {person.role}
                     </p>
                   </div>
@@ -192,7 +192,7 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-light px-2">
+                  <p className="text-xs sm:text-sm text-[#5A6578] leading-relaxed font-light px-2">
                     {person.focus}
                   </p>
                 </div>
@@ -200,12 +200,12 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
 
               {/* Card Footer: Social Actions */}
               {person.linkedin && (
-                <div className="mt-6 pt-5 border-t border-slate-100 flex items-center justify-center">
+                <div className="mt-6 pt-5 border-t border-[#E4DFD5] flex items-center justify-center">
                   <a 
                     href={person.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-brand-teal transition-colors duration-200"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8A93A3] hover:text-brand-teal transition-colors duration-200"
                   >
                     <Linkedin className="w-4 h-4" />
                     <span>Professional Bio</span>

@@ -71,11 +71,11 @@ const WorkflowAnimation = () => {
       <div className="absolute top-[80px] left-[10%] right-[10%] h-1.5 bg-slate-200 rounded-full hidden lg:block z-0">
         {/* Animated Progress Line */}
         <div 
-          className="absolute top-0 left-0 h-full bg-gradient-to-r from-brand-sky via-brand-teal to-brand-iris transition-all duration-1000 ease-in-out rounded-full"
+          className="absolute top-0 left-0 h-full bg-[#ECE8DF] transition-all duration-1000 ease-in-out rounded-full"
           style={{ width: `${((activeStep - 1) / (steps.length - 1)) * 100}%` }}
         >
           {/* Glowing head of the line */}
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_15px_rgba(20,184,166,0.8)] animate-pulse border-2 border-brand-teal"></div>
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full animate-pulse border-2 border-brand-teal"></div>
         </div>
       </div>
 
@@ -91,12 +91,12 @@ const WorkflowAnimation = () => {
               {/* Icon Node */}
               <div 
                 className={cn(
-                  "w-20 h-20 rounded-2xl flex items-center justify-center transition-all duration-500 relative cursor-pointer",
+                  "w-20 h-20 rounded-lg flex items-center justify-center transition-all duration-500 relative cursor-pointer",
                   isActive 
-                    ? `${step.bg} text-white shadow-[0_10px_30px_rgba(20,184,166,0.3)] scale-110 -translate-y-2` 
+                    ? `${step.bg} text-white scale-110 -translate-y-2` 
                     : isPast 
-                      ? "bg-white border-2 border-slate-200 text-slate-400" 
-                      : "bg-white border-2 border-slate-100 text-slate-300 scale-95"
+                      ? "bg-white border-2 border-[#D9D4CA] text-[#8A93A3]" 
+                      : "bg-white border-2 border-[#E4DFD5] text-slate-300 scale-95"
                 )}
                 onClick={() => setActiveStep(step.id)}
               >
@@ -117,18 +117,18 @@ const WorkflowAnimation = () => {
               )}>
                 <h4 className={cn(
                   "font-bold text-lg mb-2 transition-colors",
-                  isActive ? step.color : "text-slate-500 lg:text-slate-600"
+                  isActive ? step.color : "text-[#5A6578] lg:text-[#3D4A5F]"
                 )}>
                   {step.title}
                 </h4>
                 
                 {/* Detailed Description Card (Visible only when active on desktop, or always visible on mobile if active) */}
                 <div className={cn(
-                  "bg-white p-4 rounded-xl shadow-lg border border-slate-100 text-sm text-slate-600 transition-all duration-500 relative",
+                  "bg-white p-4 rounded-md border border-[#E4DFD5] text-sm text-[#3D4A5F] transition-all duration-500 relative",
                   isActive ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none lg:h-0 lg:overflow-hidden lg:p-0 lg:border-none lg:shadow-none lg:mt-0"
                 )}>
                   {/* Speech bubble pointer */}
-                  <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-t border-l border-slate-100 rotate-45 hidden lg:block"></div>
+                  <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-t border-l border-[#E4DFD5] rotate-45 hidden lg:block"></div>
                   {step.desc}
                 </div>
               </div>

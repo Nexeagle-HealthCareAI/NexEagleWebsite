@@ -4,14 +4,14 @@ import Link from "next/link";
 
 const ProductsCTA = () => {
   return (
-    <section className="py-24 md:py-32 bg-gradient-to-b from-white to-slate-50">
+    <section className="py-24 md:py-32 bg-[#ECE8DF]">
       <div className="container px-6 md:px-8 lg:px-12">
         <div className="max-w-5xl mx-auto">
           
-          <div className="p-12 md:p-16 rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white text-center relative overflow-hidden shadow-2xl shadow-blue-900/20">
+          <div className="p-12 md:p-16 rounded-3xl bg-[#ECE8DF] text-white text-center relative overflow-hidden shadow-blue-900/20">
             
             {/* Background Pattern */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff15_1px,transparent_1px),linear-gradient(to_bottom,#ffffff15_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+            <div className="absolute inset-0 bg-transparent bg-[size:32px_32px]"></div>
             
             {/* Content */}
             <div className="relative z-10 space-y-8">
@@ -30,7 +30,7 @@ const ProductsCTA = () => {
                 <Button
                   asChild
                   size="lg"
-                  className="px-8 py-6 h-auto text-base font-semibold bg-white text-blue-700 hover:bg-blue-50 shadow-xl shadow-blue-900/20"
+                  className="px-8 py-6 h-auto text-base font-semibold bg-white text-blue-700 hover:bg-[#ECE8DF] shadow-blue-900/20"
                 >
                   <Link href="/contact" className="flex items-center gap-2">
                     <Calendar className="w-5 h-5" />
@@ -53,7 +53,7 @@ const ProductsCTA = () => {
 
               {/* Features List */}
               <div className="pt-8 grid sm:grid-cols-3 gap-6 text-left max-w-3xl mx-auto">
-                <div className="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                <div className="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-md p-4 border border-white/20">
                   <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center flex-shrink-0">
                     <CheckCircle className="w-5 h-5 text-blue-600" />
                   </div>
@@ -63,7 +63,7 @@ const ProductsCTA = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                <div className="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-md p-4 border border-white/20">
                   <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center flex-shrink-0">
                     <CheckCircle className="w-5 h-5 text-blue-600" />
                   </div>
@@ -73,7 +73,7 @@ const ProductsCTA = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
+                <div className="flex items-start gap-3 bg-white/10 backdrop-blur-sm rounded-md p-4 border border-white/20">
                   <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center flex-shrink-0">
                     <CheckCircle className="w-5 h-5 text-blue-600" />
                   </div>
@@ -86,26 +86,26 @@ const ProductsCTA = () => {
             </div>
 
             {/* Decorative Elements */}
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-blue-400/30 rounded-full blur-3xl"></div>
-            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-400/30 rounded-full blur-3xl"></div>
+            <div className="absolute -top-24 -right-24 w-64 h-64 bg-blue-400/30 rounded-full hidden"></div>
+            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-[#ECE8DF]/30 rounded-full hidden"></div>
             
           </div>
 
           {/* Trust Indicators */}
           <div className="mt-12 text-center">
-            <p className="text-sm text-slate-600 font-medium mb-6">Trusted by healthcare providers across India</p>
-            <div className="flex flex-wrap justify-center gap-12 text-slate-700">
+            <p className="text-sm text-[#3D4A5F] font-medium mb-6">Trusted by healthcare providers across India</p>
+            <div className="flex flex-wrap justify-center gap-12 text-[#2B3850]">
               <div className="flex flex-col items-center">
                 <span className="text-4xl font-bold text-slate-900 mb-1">50+</span>
-                <span className="text-sm font-medium text-slate-600">Hospitals</span>
+                <span className="text-sm font-medium text-[#3D4A5F]">Hospitals</span>
               </div>
               <div className="flex flex-col items-center">
                 <span className="text-4xl font-bold text-slate-900 mb-1">100K+</span>
-                <span className="text-sm font-medium text-slate-600">Patients</span>
+                <span className="text-sm font-medium text-[#3D4A5F]">Patients</span>
               </div>
               <div className="flex flex-col items-center">
                 <span className="text-4xl font-bold text-slate-900 mb-1">99.9%</span>
-                <span className="text-sm font-medium text-slate-600">Uptime</span>
+                <span className="text-sm font-medium text-[#3D4A5F]">Uptime</span>
               </div>
             </div>
           </div>

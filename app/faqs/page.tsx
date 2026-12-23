@@ -71,7 +71,7 @@ export default async function Page() {
         pose={{ src: "/assets/vita/vita-think.webp", w: 466, h: 640, alt: "Vita thinking" }}
       />
       {GROUPS.map((g) => (
-        <div key={g.title} className="border-t border-slate-200/70">
+        <div key={g.title} className="border-t border-[#D9D4CA]">
           <HomeFAQ items={g.items} title={g.title} intro={g.intro} vita={false} />
         </div>
       ))}

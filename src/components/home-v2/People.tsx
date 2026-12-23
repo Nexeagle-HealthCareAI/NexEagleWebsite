@@ -113,7 +113,7 @@ export function Person({ look, walk, phase = 0, scale = 1 }: { look: Look; walk:
         {look.bag && (
           <mesh position={[0.1, -0.02, 0.02]}>
             <boxGeometry args={[0.03, 0.09, 0.07]} />
-            <meshStandardMaterial color="#8a6fe0" roughness={0.8} />
+            <meshStandardMaterial color="#0E7A70" roughness={0.8} />
           </mesh>
         )}
       </group>
@@ -210,11 +210,11 @@ function Patient({ stage, animate }: { stage: Stage; animate: boolean }) {
 
   return (
     <group ref={g}>
-      <Person look={{ shirt: "#8a6fe0", skin: "#c98a62", bag: true }} walk={walk} scale={1.15} />
+      <Person look={{ shirt: "#0E7A70", skin: "#D99A14", bag: true }} walk={walk} scale={1.15} />
       {/* the phone Vita is talking on */}
       <mesh ref={glow} position={[0.09, 0.4, 0.07]}>
         <boxGeometry args={[0.03, 0.05, 0.008]} />
-        <meshStandardMaterial color="#ffffff" emissive="#8a6fe0" emissiveIntensity={1.2} transparent opacity={0} toneMapped={false} />
+        <meshStandardMaterial color="#ffffff" emissive="#0E7A70" emissiveIntensity={1.2} transparent opacity={0} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -319,7 +319,7 @@ export default function People({ stage, animate }: { stage: Stage; animate: bool
       <RingRoad />
       <Patient stage={stage} animate={animate} />
       <Walker path={paths.nurse} look={{ shirt: C.glass, skin: "#e4b08a", hair: "#3b2a22" }} speed={0.42} offset={0.1} />
-      <Walker path={paths.doctor} look={{ shirt: "#1ea99b", coat: true, skin: "#b8784f" }} speed={0.36} offset={0.55} pause={2} />
+      <Walker path={paths.doctor} look={{ shirt: "#0E7A70", coat: true, skin: "#b8784f" }} speed={0.36} offset={0.55} pause={2} />
       <Walker path={paths.pharmacist} look={{ shirt: C.green, skin: "#d4a07a", hair: "#4a3326" }} speed={0.3} offset={0.3} pause={2.4} />
       <Walker path={paths.porter} look={{ shirt: "#f0b454", skin: "#c58a5e" }} speed={0.4} offset={0.8} />
       <Walker path={paths.visitor} look={{ shirt: "#e07a9a", skin: "#d9a37a", hair: "#1f1a17" }} speed={0.28} offset={0.2} pause={1.8} />

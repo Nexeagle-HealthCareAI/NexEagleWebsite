@@ -119,20 +119,20 @@ export default function VitaSupport() {
                   animate={{ opacity: 1, x: 0, scale: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => { setNudge(false); setOpen(true); }}
-                  className="mb-2 hidden max-w-[220px] rounded-2xl rounded-br-md bg-white px-4 py-3 text-left text-sm text-[#0e2343] shadow-[0_12px_40px_-12px_rgba(14,35,67,0.45)] ring-1 ring-slate-200 sm:block"
+                  className="mb-2 hidden max-w-[220px] rounded-lg rounded-br-md bg-white px-4 py-3 text-left text-sm text-[#12203A] ring-1 ring-slate-200 sm:block"
                 >
-                  <span className="text-[#0e2343]">Questions about NexEagle? I can help in a few seconds.</span>
+                  <span className="text-[#12203A]">Questions about NexEagle? I can help in a few seconds.</span>
                 </motion.button>
               )}
             </AnimatePresence>
             <button
               onClick={() => { setNudge(false); if (teamUnread > 0) setTeam(true); setOpen(true); }}
               aria-label={teamUnread > 0 ? `Our team replied: ${teamUnread} new message${teamUnread === 1 ? "" : "s"}. Open the chat` : "Vita Customer Support: ask a question"}
-              className="group flex h-16 items-center gap-2.5 rounded-full bg-[#0e2343] p-1.5 text-white sm:pr-5 shadow-[0_16px_40px_-12px_rgba(14,35,67,0.7)] transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1ea99b]/50"
+              className="group flex h-16 items-center gap-2.5 rounded-full bg-[#12203A] p-1.5 text-white sm:pr-5 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0E7A70]/50"
             >
               <motion.span animate={reduce ? undefined : { rotate: [0, -8, 8, -4, 0] }} transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 5 }} className="relative block">
                 <Image src="/assets/vita/avatar-present.webp" alt="" width={52} height={52} className="h-[52px] w-[52px] rounded-full ring-2 ring-white/30" />
-                <span className="absolute bottom-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-[#0e2343] bg-emerald-400" />
+                <span className="absolute bottom-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-[#12203A] bg-emerald-400" />
               </motion.span>
               <span className="hidden leading-tight sm:block"><span className="block text-[11px] font-medium text-white/70">{teamUnread > 0 ? "NexEagle team" : "Vita Customer Support"}</span><span className="block font-semibold text-white">{teamUnread > 0 ? "New reply" : "Ask Vita"}</span></span>
               {teamUnread > 0 && (
@@ -153,14 +153,14 @@ export default function VitaSupport() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[620px] sm:max-h-[calc(100vh-3rem)] sm:w-[390px] sm:rounded-[1.5rem] sm:border sm:border-slate-200 sm:shadow-[0_30px_80px_-20px_rgba(14,35,67,0.45)]"
+            className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[620px] sm:max-h-[calc(100vh-3rem)] sm:w-[390px] sm:rounded-lg sm:border sm:border-[#D9D4CA] sm:shadow-[0_30px_80px_-20px_rgba(14,35,67,0.45)]"
           >
             {/* Header */}
-            <div className="relative overflow-hidden bg-[linear-gradient(135deg,#0e2343,#12857a)] px-4 pb-4 pt-3 text-white">
+            <div className="relative overflow-hidden bg-transparent px-4 pb-4 pt-3 text-white">
               <div className="flex items-center gap-3">
                 <span className="relative">
                   <Image src="/assets/vita/avatar-present.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full ring-2 ring-white/40" />
-                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#0e2343] bg-emerald-400" />
+                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#12203A] bg-emerald-400" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="font-display text-lg font-semibold leading-tight text-white">Vita Customer Support</p>
@@ -173,31 +173,31 @@ export default function VitaSupport() {
             </div>
 
             {teamUnread > 0 && (
-              <button onClick={() => setTeam(true)} className="flex items-center justify-between gap-3 bg-[#1ea99b]/15 px-4 py-2.5 text-left text-sm font-semibold text-[#0e2343] hover:bg-[#1ea99b]/25">
-                <span className="text-[#0e2343]">Our team replied ({teamUnread > 9 ? "9+" : teamUnread} new)</span>
-                <span className="inline-flex items-center gap-1.5 text-[#12857a]"><MessageCircle className="h-4 w-4" />Open chat</span>
+              <button onClick={() => setTeam(true)} className="flex items-center justify-between gap-3 border border-[#D9D4CA] px-4 py-2.5 text-left text-sm font-semibold text-[#12203A] hover:bg-[#0E7A70]/25">
+                <span className="text-[#12203A]">Our team replied ({teamUnread > 9 ? "9+" : teamUnread} new)</span>
+                <span className="inline-flex items-center gap-1.5 text-[#0E7A70]"><MessageCircle className="h-4 w-4" />Open chat</span>
               </button>
             )}
 
             {/* Conversation */}
-            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-slate-50 px-4 py-4" aria-live="polite">
+            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-[#ECE8DF] px-4 py-4" aria-live="polite">
               {msgs.map((m) => (
                 <motion.div key={m.id} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={m.from === "me" ? "flex justify-end" : "flex items-end gap-2"}>
                   {m.from === "vita" && <Image src="/assets/vita/avatar-present.webp" alt="" width={28} height={28} className="h-7 w-7 shrink-0 rounded-full" />}
-                  <div className={m.from === "me" ? "max-w-[80%] rounded-2xl rounded-br-md bg-[#0e2343] px-3.5 py-2.5 text-[0.92rem] text-white" : "max-w-[85%] rounded-2xl rounded-bl-md bg-white px-3.5 py-2.5 text-[0.92rem] text-[#0e2343] shadow-sm ring-1 ring-slate-200/70"}>
-                    <p className={m.from === "me" ? "text-white" : "text-[#0e2343]"}>{m.text}</p>
+                  <div className={m.from === "me" ? "max-w-[80%] rounded-lg rounded-br-md bg-[#12203A] px-3.5 py-2.5 text-[0.92rem] text-white" : "max-w-[85%] rounded-lg rounded-bl-md bg-white px-3.5 py-2.5 text-[0.92rem] text-[#12203A] ring-1 ring-slate-200/70"}>
+                    <p className={m.from === "me" ? "text-white" : "text-[#12203A]"}>{m.text}</p>
                     {m.topic?.link && (
                       m.topic.link.href.startsWith("http") ? (
-                        <a href={m.topic.link.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex rounded-full bg-[#1ea99b]/10 px-3 py-1.5 text-sm font-semibold text-[#12857a] hover:bg-[#1ea99b]/20">{m.topic.link.text}</a>
+                        <a href={m.topic.link.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex rounded-[4px] border border-[#D9D4CA] px-3 py-1.5 text-sm font-semibold text-[#0E7A70] hover:bg-[#0E7A70]/20">{m.topic.link.text}</a>
                       ) : (
-                        <Link href={m.topic.link.href} onClick={() => setOpen(false)} className="mt-2 inline-flex rounded-full bg-[#1ea99b]/10 px-3 py-1.5 text-sm font-semibold text-[#12857a] hover:bg-[#1ea99b]/20">{m.topic.link.text}</Link>
+                        <Link href={m.topic.link.href} onClick={() => setOpen(false)} className="mt-2 inline-flex rounded-full border border-[#D9D4CA] px-3 py-1.5 text-sm font-semibold text-[#0E7A70] hover:bg-[#0E7A70]/20">{m.topic.link.text}</Link>
                       )
                     )}
                     {m.handoff && (
                       <div className="mt-2.5 flex flex-wrap gap-2">
-                        <button onClick={toTeam} className="inline-flex items-center gap-1.5 rounded-full bg-[#0e2343] px-3 py-1.5 text-sm font-semibold text-white"><MessageCircle className="h-4 w-4" /><span className="text-white">Chat with the team</span></button>
-                        <a href={WA("Hi NexEagle, I have a question.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-[#25d366] px-3 py-1.5 text-sm font-semibold text-[#073b1f]">WhatsApp</a>
-                        <a href={telHref(content.contact.phone)} className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 text-sm font-semibold text-[#0e2343]"><Phone className="h-3.5 w-3.5" />Call</a>
+                        <button onClick={toTeam} className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#12203A] px-3 py-1.5 text-sm font-semibold text-white"><MessageCircle className="h-4 w-4" /><span className="text-white">Chat with the team</span></button>
+                        <a href={WA("Hi NexEagle, I have a question.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-[4px] bg-[#25d366] px-3 py-1.5 text-sm font-semibold text-[#073b1f]">WhatsApp</a>
+                        <a href={telHref(content.contact.phone)} className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C9C2B4] px-3 py-1.5 text-sm font-semibold text-[#12203A]"><Phone className="h-3.5 w-3.5" />Call</a>
                       </div>
                     )}
                   </div>
@@ -206,7 +206,7 @@ export default function VitaSupport() {
               {typing && (
                 <div className="flex items-end gap-2">
                   <Image src="/assets/vita/avatar-present.webp" alt="" width={28} height={28} className="h-7 w-7 rounded-full" />
-                  <div className="flex gap-1 rounded-2xl rounded-bl-md bg-white px-3.5 py-3 shadow-sm ring-1 ring-slate-200/70">
+                  <div className="flex gap-1 rounded-lg rounded-bl-md bg-white px-3.5 py-3 ring-1 ring-slate-200/70">
                     {[0, 1, 2].map((k) => (
                       <motion.span key={k} className="h-1.5 w-1.5 rounded-full bg-slate-400" animate={{ y: [0, -4, 0] }} transition={{ duration: 0.6, repeat: Infinity, delay: k * 0.12 }} />
                     ))}
@@ -216,7 +216,7 @@ export default function VitaSupport() {
               {!typing && chips.length > 0 && (
                 <div className="flex flex-wrap gap-2 pl-9 pt-1">
                   {chips.map((t) => (
-                    <button key={t.id} onClick={() => ask(t.label, t)} className="rounded-full border border-[#1ea99b]/40 bg-white px-3 py-1.5 text-sm font-medium text-[#12857a] transition-colors hover:bg-[#1ea99b]/10">
+                    <button key={t.id} onClick={() => ask(t.label, t)} className="rounded-full border border-[#0E7A70]/40 bg-white px-3 py-1.5 text-sm font-medium text-[#0E7A70] transition-colors hover:border border-[#D9D4CA]">
                       {t.label}
                     </button>
                   ))}
@@ -225,22 +225,22 @@ export default function VitaSupport() {
             </div>
 
             {/* Composer */}
-            <form onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex items-center gap-2 border-t border-slate-200 bg-white p-3">
+            <form onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex items-center gap-2 border-t border-[#D9D4CA] bg-white p-3">
               <input
                 ref={inputRef}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder="Ask Vita anything about NexEagle…"
                 maxLength={300}
-                className="h-11 flex-1 rounded-full border border-slate-300 px-4 text-[0.95rem] text-[#0e2343] outline-none focus:border-[#1ea99b] focus:ring-4 focus:ring-[#1ea99b]/15"
+                className="h-11 flex-1 rounded-full border border-[#C9C2B4] px-4 text-[0.95rem] text-[#12203A] outline-none focus:border-[#0E7A70] focus:ring-4 focus:ring-[#0E7A70]/15"
               />
-              <button type="submit" disabled={!draft.trim()} aria-label="Send" className="grid h-11 w-11 place-items-center rounded-full bg-[#0e2343] text-white disabled:opacity-40">
+              <button type="submit" disabled={!draft.trim()} aria-label="Send" className="grid h-11 w-11 place-items-center rounded-[4px] bg-[#12203A] text-white disabled:opacity-40">
                 <ArrowUp className="h-5 w-5" />
               </button>
             </form>
-            <div className="flex items-center justify-between bg-white px-4 pb-3 text-[11px] text-slate-400">
+            <div className="flex items-center justify-between bg-white px-4 pb-3 text-[11px] text-[#8A93A3]">
               <span>Vita gives general information, not medical advice.</span>
-              <button onClick={toTeam} className="font-semibold text-[#12857a] hover:underline">Talk to a person</button>
+              <button onClick={toTeam} className="font-semibold text-[#0E7A70] hover:underline">Talk to a person</button>
             </div>
           </motion.div>
         )}

@@ -20,7 +20,7 @@ const testimonials: Testimonial[] = [];
 export const Testimonials = () => {
   if (testimonials.length === 0) return null;
   return (
-    <section id="testimonials" className="py-20 lg:py-28 bg-gradient-to-b from-white to-slate-50 overflow-hidden relative select-none">
+    <section id="testimonials" className="py-20 lg:py-28 bg-[#ECE8DF] overflow-hidden relative select-none">
       {/* Decorative Background Accents */}
       <div className="absolute top-1/4 left-1/10 w-96 h-96 bg-brand-teal/5 rounded-full blur-[100px] pointer-events-none -z-10" />
       <div className="absolute bottom-1/4 right-1/10 w-96 h-96 bg-brand-sky/5 rounded-full blur-[100px] pointer-events-none -z-10" />
@@ -30,7 +30,7 @@ export const Testimonials = () => {
           What Doctors Say About Us
         </h2>
         
-        <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 font-light leading-relaxed">
+        <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#3D4A5F] font-light leading-relaxed">
           See how leading clinicians and healthcare professionals across India utilize NEXEAGLE to digitize operations and elevate patient care.
         </p>
       </div>
@@ -44,7 +44,7 @@ export const Testimonials = () => {
             {[...testimonials, ...testimonials].map((item, idx) => (
               <div
                 key={`${item.id}-${idx}`}
-                className="w-[26rem] bg-white/90 backdrop-blur-md border border-slate-200/50 shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 rounded-3xl p-7 flex flex-col justify-between whitespace-normal relative overflow-hidden group"
+                className="w-[26rem] bg-white/90 backdrop-blur-md border border-[#D9D4CA] shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 rounded-3xl p-7 flex flex-col justify-between whitespace-normal relative overflow-hidden group"
               >
                 {/* Subtle Health Sector Watermark Background */}
                 {item.watermark}
@@ -52,21 +52,21 @@ export const Testimonials = () => {
                 {/* Card Top / Quote Icon */}
                 <div className="relative z-10">
                   <div className="flex items-center mb-5">
-                    <div className="p-2 bg-brand-teal/5 rounded-xl text-brand-teal">
+                    <div className="p-2 bg-brand-teal/5 rounded-md text-brand-teal">
                       <Quote className="w-5 h-5 fill-brand-teal/10" />
                     </div>
                   </div>
                   
                   {/* Testimonial Quote */}
-                  <p className="text-slate-700 font-light leading-relaxed mb-6 text-[15px] sm:text-base pr-4">
+                  <p className="text-[#2B3850] font-light leading-relaxed mb-6 text-[15px] sm:text-base pr-4">
                     &quot;{item.text}&quot;
                   </p>
                 </div>
 
                 {/* Doctor details */}
-                <div className="border-t border-slate-100 pt-4 flex items-center gap-4 relative z-10">
+                <div className="border-t border-[#E4DFD5] pt-4 flex items-center gap-4 relative z-10">
                   {/* Doctor Avatar */}
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-sky/20 to-brand-teal/20 border border-brand-teal/15 flex items-center justify-center text-brand-teal font-extrabold text-sm tracking-wide shrink-0">
+                  <div className="w-12 h-12 rounded-lg bg-[#ECE8DF] border border-brand-teal/15 flex items-center justify-center text-brand-teal font-extrabold text-sm tracking-wide shrink-0">
                     {item.initials}
                   </div>
                   {/* Doctor Info */}
@@ -77,7 +77,7 @@ export const Testimonials = () => {
                     <span className="text-xs text-brand-teal font-semibold truncate">
                       {item.degree}
                     </span>
-                    <span className="text-[10px] text-slate-500 font-medium leading-relaxed truncate">
+                    <span className="text-[10px] text-[#5A6578] font-medium leading-relaxed truncate">
                       {item.specialty} — {item.hospital}
                     </span>
                   </div>

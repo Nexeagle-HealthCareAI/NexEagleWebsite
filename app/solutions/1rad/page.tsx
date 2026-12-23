@@ -48,7 +48,7 @@ const c: ProductConfig = {
   slug: "1rad",
   name: "1Rad",
   category: "Cloud PACS & AI radiology reporting",
-  dot: "bg-[#1599db]",
+  dot: "bg-[#2F5D8A]",
   pose: { src: "/assets/vita/vita-think.webp", w: 466, h: 640, alt: "1Rad Vita thinking" },
   h1: "Cloud PACS where AI drafts the report and your radiologist signs",
   sub: "Every study from every machine in one browser viewer. 1Rad Vita runs AI vision analysis, marks what needs a closer look and drafts a structured report, so radiologists report faster, at the centre or from home.",

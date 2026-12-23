@@ -17,30 +17,30 @@ export function ClientsStrip() {
   const towns = Array.from(new Set(customers.map((c) => c.place).filter(Boolean)));
   const where = towns.length === 0 ? "Bihar" : `${towns.length === 1 ? towns[0] : `${towns.slice(0, -1).join(", ")} and ${towns[towns.length - 1]}`}, Bihar`;
   return (
-    <section aria-label="Hospitals using NexEagle" className="border-y border-slate-200/70 bg-white/60">
-      <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-5 py-6 sm:px-8 lg:px-12">
-        <p className="shrink-0 text-sm text-slate-500">Running today in {where}</p>
+    <section aria-label="Hospitals using NexEagle" className="border-y border-[#D9D4CA] bg-white/60">
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 py-6 sm:px-8 lg:px-10">
+        <p className="shrink-0 text-sm text-[#5A6578]">Running today in {where}</p>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
           {CLIENTS.map((c) => (
             <li key={c.name}>
               {(() => {
                 const body = (
                   <>
-                <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-md border border-[#D9D4CA] bg-white">
                       {c.logo ? (
                         <Image src={c.logo} alt="" width={40} height={40} className="h-8 w-8 object-contain" />
                       ) : (
-                        <span className="font-display text-sm font-bold text-[#0e2343]">{c.initials}</span>
+                        <span className="font-display text-sm font-bold text-[#12203A]">{c.initials}</span>
                       )}
                     </span>
                     <span className="leading-tight">
-                      <span className="block font-semibold text-[#0e2343] group-hover:text-[#12857a]">{c.name}</span>
-                      <span className="block text-sm text-slate-500">{c.place}</span>
+                      <span className="block font-semibold text-[#12203A] group-hover:text-[#0E7A70]">{c.name}</span>
+                      <span className="block text-sm text-[#5A6578]">{c.place}</span>
                     </span>
                   </>
                 );
                 return c.url ? (
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1ea99b]">{body}</a>
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E7A70]">{body}</a>
                 ) : (
                   <div className="group flex items-center gap-3">{body}</div>
                 );
@@ -64,14 +64,14 @@ const GO_LIVE = [
 export function GoLive() {
   const reduce = useReducedMotion();
   return (
-    <section className="bg-[#f4f8f8] py-20 sm:py-28" aria-labelledby="golive-title">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+    <section className="bg-[#ECE8DF] py-20 sm:py-28" aria-labelledby="golive-title">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-6 lg:grid-cols-12">
-          <h2 id="golive-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0e2343] sm:text-5xl lg:col-span-6">
+          <h2 id="golive-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#12203A] sm:text-5xl lg:col-span-6">
             Going live is our job, not your staff&apos;s
           </h2>
           <div className="flex items-end gap-5 lg:col-span-5 lg:col-start-8">
-            <p className="text-lg leading-relaxed text-slate-600">
+            <p className="text-lg leading-relaxed text-[#3D4A5F]">
               Software only helps once people use it. We do the setup and the training in your hospital, so day one feels normal.
             </p>
             <Image src="/assets/vita/vita-coffee.webp" alt="Vita with a cup of coffee, ready to help" width={538} height={640} sizes="130px" className="hidden h-auto w-[110px] shrink-0 sm:block lg:w-[130px]" />
@@ -87,7 +87,7 @@ export function GoLive() {
           <motion.span
             aria-hidden
             variants={{ hidden: { scaleX: reduce ? 1 : 0 }, show: { scaleX: 1, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } } }}
-            className="absolute left-0 right-0 top-[1.15rem] hidden h-px origin-left bg-[#1ea99b]/50 lg:block"
+            className="absolute left-0 right-0 top-[1.15rem] hidden h-px origin-left bg-[#0E7A70]/50 lg:block"
           />
           {GO_LIVE.map((s, i) => (
             <motion.li
@@ -95,11 +95,11 @@ export function GoLive() {
               variants={{ hidden: reduce ? {} : { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
               className="relative"
             >
-              <span className="relative grid h-9 w-9 place-items-center rounded-full bg-[#0e2343] font-display text-sm font-semibold text-white ring-8 ring-[#f4f8f8]">
+              <span className="relative grid h-9 w-9 place-items-center rounded-full bg-[#12203A] font-display text-sm font-semibold text-white ring-8 ring-[#ECE8DF]">
                 {i + 1}
               </span>
-              <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-[#0e2343]">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-slate-600">{s.body}</p>
+              <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-[#12203A]">{s.title}</h3>
+              <p className="mt-2 leading-relaxed text-[#3D4A5F]">{s.body}</p>
             </motion.li>
           ))}
         </motion.ol>
@@ -120,26 +120,26 @@ const TRUST = [
 
 export function DataTrust() {
   return (
-    <section className="bg-[#f4f8f8] py-20 sm:py-28" aria-labelledby="trust-title">
-      <div className="mx-auto grid max-w-[1320px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+    <section className="bg-[#ECE8DF] py-20 sm:py-28" aria-labelledby="trust-title">
+      <div className="mx-auto grid max-w-[1280px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-4">
-          <h2 id="trust-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0e2343] sm:text-5xl">
+          <h2 id="trust-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#12203A] sm:text-5xl">
             Your patients&apos; data stays in India
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-slate-600">
+          <p className="mt-4 text-lg leading-relaxed text-[#3D4A5F]">
             Patients trust you with their records. These are the protections every NexEagle hospital gets.
           </p>
-          <Link href="/security" className="mt-8 inline-flex h-12 items-center rounded-full border border-slate-300 bg-white px-6 font-semibold text-[#0e2343] transition-[border-color,transform] hover:border-[#1ea99b] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]">
+          <Link href="/security" className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#C9C2B4] bg-white px-6 font-medium text-[#12203A] transition-[border-color,transform] hover:border-[#0E7A70] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]">
             How we protect data
           </Link>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
           {TRUST.map(({ Icon, title, body }) => (
-            <li key={title} data-spot className="flex gap-4 rounded-2xl border border-slate-200/80 bg-white p-5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#1ea99b]/10 text-[#12857a]"><Icon className="h-5 w-5" /></span>
+            <li key={title} data-spot className="flex gap-4 rounded-lg border border-[#D9D4CA] bg-white p-5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-[#D9D4CA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
               <span>
-                <span className="block font-display text-lg font-semibold text-[#0e2343]">{title}</span>
-                <span className="mt-1 block leading-relaxed text-slate-600">{body}</span>
+                <span className="block font-display text-lg font-semibold text-[#12203A]">{title}</span>
+                <span className="mt-1 block leading-relaxed text-[#3D4A5F]">{body}</span>
               </span>
             </li>
           ))}

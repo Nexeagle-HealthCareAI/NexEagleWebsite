@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClosingA, GoLiveAndData, HeroA, StartWhereYouWork, StatsBand, VitaAgentsA } from "@/components/home-a/HomeA";
+import { ClosingA, GoLiveAndData, HeroA, LiveSites, StartWhereYouWork, StatsBand, VitaAgentsA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL, DOCTORDEKHO_URL } from "@/lib/site";
 import { ENTITY_SUMMARY } from "@/lib/homeContent";
@@ -133,7 +133,8 @@ export default async function HomePage() {
       <StartWhereYouWork />
       <VitaAgentsA />
       <GoLiveAndData />
-      <HomeFAQ items={faqs} />
+      <LiveSites />
+      <HomeFAQ items={faqs} n="06" />
       <ClosingA />
     </main>
   );

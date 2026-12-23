@@ -21,7 +21,7 @@ const MissionVision = () => {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-slate-50 relative overflow-hidden select-none border-y border-slate-200/50">
+    <section className="py-24 md:py-32 bg-[#ECE8DF] relative overflow-hidden select-none border-y border-[#D9D4CA]">
       
       {/* Glow Effects */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-teal/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
@@ -42,7 +42,7 @@ const MissionVision = () => {
                 <div className="font-extrabold text-slate-900 text-lg md:text-xl">
                   Our Vision
                 </div>
-                <p className="text-sm md:text-base text-slate-600 leading-relaxed font-normal">
+                <p className="text-sm md:text-base text-[#3D4A5F] leading-relaxed font-normal">
                   To build the clinical OS that connects medical providers, diagnostic networks, and AI assistants—eliminating clinician fatigue and maximizing patient outcomes.
                 </p>
               </div>
@@ -51,7 +51,7 @@ const MissionVision = () => {
                 <div className="font-extrabold text-slate-900 text-lg md:text-xl">
                   Our Mission
                 </div>
-                <p className="text-sm md:text-base text-slate-600 leading-relaxed font-normal">
+                <p className="text-sm md:text-base text-[#3D4A5F] leading-relaxed font-normal">
                   Empowering clinicians with real-time dictation reports, unified records, and intelligent checklists to deliver high-quality, mistake-free care.
                 </p>
               </div>
@@ -63,7 +63,7 @@ const MissionVision = () => {
             {values.map((val, idx) => (
               <div key={idx} className="space-y-2.5">
                 <h3 className="text-lg md:text-xl font-extrabold text-slate-900">{val.title}</h3>
-                <p className="text-sm md:text-base text-slate-600 leading-relaxed font-normal">
+                <p className="text-sm md:text-base text-[#3D4A5F] leading-relaxed font-normal">
                   {val.desc}
                 </p>
               </div>

@@ -369,7 +369,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
       <button
         ref={launcherRef}
         onClick={open}
-        className="fixed bottom-[6rem] right-4 sm:right-6 lg:bottom-6 z-50 flex h-14 items-center gap-2 rounded-full bg-[#0e2343] pl-4 pr-5 text-white shadow-xl transition hover:bg-[#13305c] hover:shadow-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1ea99b]/40"
+        className="fixed bottom-[6rem] right-4 sm:right-6 lg:bottom-6 z-50 flex h-14 items-center gap-2 rounded-[4px] bg-[#12203A] pl-4 pr-5 text-white transition hover:bg-[#1D3050] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0E7A70]/40"
         aria-label={unread > 0 ? `Chat with us, ${unread} new message${unread === 1 ? "" : "s"}` : "Chat with us"}
       >
         <MessageCircle className="h-6 w-6" aria-hidden="true" />
@@ -397,14 +397,14 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
     <div
       role="dialog"
       aria-label="Chat with NexEagle Support"
-      className="fixed inset-0 z-50 flex flex-col bg-white sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[600px] sm:max-h-[calc(100vh-3rem)] sm:w-[380px] sm:rounded-2xl sm:border sm:border-slate-200 sm:shadow-2xl"
+      className="fixed inset-0 z-50 flex flex-col bg-white sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[600px] sm:max-h-[calc(100vh-3rem)] sm:w-[380px] sm:rounded-lg sm:border sm:border-[#D9D4CA] sm:shadow-2xl"
     >
       {/* Header */}
-      <div className="flex items-center gap-3 bg-[#0e2343] px-4 py-3 text-white sm:rounded-t-2xl">
+      <div className="flex items-center gap-3 bg-[#12203A] px-4 py-3 text-white sm:rounded-t-2xl">
         <div className="relative">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-base font-bold text-[#0e2343]">N</div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-base font-bold text-[#12203A]">N</div>
           <span
-            className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#0e2343] ${agentOnline ? "bg-green-400" : "bg-slate-300"}`}
+            className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#12203A] ${agentOnline ? "bg-green-400" : "bg-slate-300"}`}
             aria-hidden="true"
           />
         </div>
@@ -424,7 +424,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
       {!registered ? (
         // ── First visit: who are you? ─────────────────────────────────────────────────────────────
         <form
-          className="flex flex-1 flex-col justify-center gap-4 overflow-y-auto bg-slate-50 p-6"
+          className="flex flex-1 flex-col justify-center gap-4 overflow-y-auto bg-[#ECE8DF] p-6"
           onSubmit={(e) => {
             e.preventDefault();
             register();
@@ -432,9 +432,9 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
         >
           <div className="space-y-1 text-center">
             <p className="text-lg font-semibold text-slate-900">Hi there 👋</p>
-            <p className="text-sm text-slate-600">Tell us your name and we&apos;ll connect you with our team.</p>
+            <p className="text-sm text-[#3D4A5F]">Tell us your name and we&apos;ll connect you with our team.</p>
           </div>
-          <label className="space-y-1 text-sm font-medium text-slate-700">
+          <label className="space-y-1 text-sm font-medium text-[#2B3850]">
             <span>Your name</span>
             <input
               value={name}
@@ -443,12 +443,12 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
               required
               autoFocus
               autoComplete="name"
-              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 outline-none focus:border-[#1ea99b] focus:ring-2 focus:ring-[#1ea99b]/15"
+              className="h-11 w-full rounded-md border border-[#C9C2B4] bg-white px-3 text-base text-slate-900 outline-none focus:border-[#0E7A70] focus:ring-2 focus:ring-[#0E7A70]/15"
             />
           </label>
-          <label className="space-y-1 text-sm font-medium text-slate-700">
+          <label className="space-y-1 text-sm font-medium text-[#2B3850]">
             <span>
-              Email <span className="font-normal text-slate-500">(optional, so we can reply if you leave)</span>
+              Email <span className="font-normal text-[#5A6578]">(optional, so we can reply if you leave)</span>
             </span>
             <input
               type="email"
@@ -456,17 +456,17 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
               onChange={(e) => setEmail(e.target.value)}
               maxLength={150}
               autoComplete="email"
-              className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-slate-900 outline-none focus:border-[#1ea99b] focus:ring-2 focus:ring-[#1ea99b]/15"
+              className="h-11 w-full rounded-md border border-[#C9C2B4] bg-white px-3 text-base text-slate-900 outline-none focus:border-[#0E7A70] focus:ring-2 focus:ring-[#0E7A70]/15"
             />
           </label>
           <button
             type="submit"
             disabled={!name.trim()}
-            className="h-11 rounded-xl bg-[#0e2343] font-semibold text-white transition hover:bg-[#13305c] disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-11 rounded-[4px] bg-[#12203A] font-medium text-white transition hover:bg-[#1D3050] disabled:cursor-not-allowed disabled:opacity-50"
           >
             Start chat
           </button>
-          <p className="text-center text-xs text-slate-500">
+          <p className="text-center text-xs text-[#5A6578]">
             Your messages are saved so our team can reply. See our{" "}
             <a href="/privacy" className="underline">privacy policy</a>.
           </p>
@@ -477,7 +477,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
           {connState !== "connected" && connState !== "idle" && (
             <div
               className={`flex items-center gap-2 px-4 py-2 text-xs ${
-                connState === "failed" ? "bg-red-50 text-red-700" : "bg-amber-50 text-amber-800"
+                connState === "failed" ? "bg-red-50 text-red-700" : "bg-[#ECE8DF] text-amber-800"
               }`}
               role="status"
             >
@@ -504,9 +504,9 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
           )}
 
           {/* Messages */}
-          <div ref={scrollRef} className="flex-1 space-y-2 overflow-y-auto bg-slate-50 px-4 py-4" aria-live="polite">
+          <div ref={scrollRef} className="flex-1 space-y-2 overflow-y-auto bg-[#ECE8DF] px-4 py-4" aria-live="polite">
             {historyLoaded && messages.length === 0 && !sessionEnded && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+              <div className="rounded-lg border border-[#D9D4CA] bg-white p-4 text-sm text-[#2B3850]">
                 <p className="font-semibold text-slate-900">Hi {name.trim().split(" ")[0] || "there"} 👋</p>
                 <p className="mt-1">
                   {agentOnline
@@ -519,7 +519,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
                       key={q}
                       onClick={() => send(q)}
                       disabled={!canSend}
-                      className="rounded-full border border-[#1ea99b]/30 bg-[#1ea99b]/10 px-3 py-1.5 text-xs font-medium text-[#12857a] transition hover:bg-[#1ea99b]/20 disabled:opacity-50"
+                      className="rounded-full border border-[#0E7A70]/30 border border-[#D9D4CA] px-3 py-1.5 text-xs font-medium text-[#0E7A70] transition hover:bg-[#0E7A70]/20 disabled:opacity-50"
                     >
                       {q}
                     </button>
@@ -533,15 +533,15 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
               const firstOfRun = i === 0 || messages[i - 1].senderType !== m.senderType;
               return (
                 <div key={m.messageId ?? m.localId ?? `m-${i}`} className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
-                  {!mine && firstOfRun && <span className="mb-0.5 ml-1 text-[11px] font-medium text-slate-500">{m.senderType === "Vita" ? "Vita · AI assistant" : "NexEagle Support"}</span>}
+                  {!mine && firstOfRun && <span className="mb-0.5 ml-1 text-[11px] font-medium text-[#5A6578]">{m.senderType === "Vita" ? "Vita · AI assistant" : "NexEagle Support"}</span>}
                   <div
-                    className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
-                      mine ? "rounded-br-md bg-[#0e2343] text-white" : "rounded-bl-md border border-slate-200 bg-white text-slate-800"
+                    className={`max-w-[85%] whitespace-pre-wrap break-words rounded-lg px-3.5 py-2 text-sm leading-relaxed ${
+                      mine ? "rounded-br-md bg-[#12203A] text-white" : "rounded-bl-md border border-[#D9D4CA] bg-white text-[#12203A]"
                     } ${m.status === "failed" ? "opacity-60" : ""}`}
                   >
                     {m.messageText}
                   </div>
-                  <span className="mx-1 mt-0.5 text-[10px] text-slate-400">
+                  <span className="mx-1 mt-0.5 text-[10px] text-[#8A93A3]">
                     {m.status === "sending" ? "Sending…" : m.status === "failed" ? (
                       <button onClick={() => retry(m)} className="inline-flex items-center gap-1 font-medium text-red-600">
                         <RotateCcw className="h-3 w-3" aria-hidden="true" /> Not sent · tap to retry
@@ -553,8 +553,8 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
             })}
 
             {agentTyping && (
-              <div className="flex items-center gap-2 text-xs text-slate-500" aria-label="Support is typing">
-                <span className="flex gap-1 rounded-2xl border border-slate-200 bg-white px-3 py-2">
+              <div className="flex items-center gap-2 text-xs text-[#5A6578]" aria-label="Support is typing">
+                <span className="flex gap-1 rounded-lg border border-[#12203A] bg-transparent px-3 py-2">
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:150ms]" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:300ms]" />
@@ -563,12 +563,12 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
             )}
 
             {sessionEnded && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center text-sm text-slate-700">
+              <div className="rounded-lg border border-[#D9D4CA] bg-white p-4 text-center text-sm text-[#2B3850]">
                 <p>This chat has ended. Thanks for talking to us!</p>
                 <button
                   onClick={startNewChat}
                   disabled={connState !== "connected"}
-                  className="mt-3 rounded-full bg-[#0e2343] px-4 py-2 text-sm font-semibold text-white hover:bg-[#13305c] disabled:opacity-50"
+                  className="mt-3 rounded-[4px] bg-[#12203A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1D3050] disabled:opacity-50"
                 >
                   Start a new chat
                 </button>
@@ -579,7 +579,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
           {/* Composer */}
           {!sessionEnded && (
             <form
-              className="border-t border-slate-200 bg-white p-3 sm:rounded-b-2xl"
+              className="border-t border-[#D9D4CA] bg-white p-3 sm:rounded-b-2xl"
               onSubmit={(e) => {
                 e.preventDefault();
                 send(draft);
@@ -600,18 +600,18 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
                   placeholder={canSend ? "Write a message…" : connState === "failed" ? "Chat is not connected" : "Connecting…"}
                   disabled={!canSend}
                   aria-label="Message"
-                  className="max-h-[120px] min-h-[44px] flex-1 resize-none rounded-xl border border-slate-300 px-3 py-2.5 text-base text-slate-900 outline-none focus:border-[#1ea99b] focus:ring-2 focus:ring-[#1ea99b]/15 disabled:bg-slate-50 sm:text-sm"
+                  className="max-h-[120px] min-h-[44px] flex-1 resize-none rounded-md border border-[#C9C2B4] px-3 py-2.5 text-base text-slate-900 outline-none focus:border-[#0E7A70] focus:ring-2 focus:ring-[#0E7A70]/15 disabled:bg-[#ECE8DF] sm:text-sm"
                 />
                 <button
                   type="submit"
                   disabled={!canSend || !draft.trim()}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0e2343] text-white transition hover:bg-[#13305c] disabled:opacity-40"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#12203A] text-white transition hover:bg-[#1D3050] disabled:opacity-40"
                   aria-label="Send message"
                 >
                   <Send className="h-5 w-5" />
                 </button>
               </div>
-              <p className="mt-1.5 text-center text-[10px] text-slate-400">
+              <p className="mt-1.5 text-center text-[10px] text-[#8A93A3]">
                 {draft.length > MAX_LENGTH - 200 ? `${MAX_LENGTH - draft.length} characters left` : "Enter to send · Shift + Enter for a new line"}
               </p>
             </form>

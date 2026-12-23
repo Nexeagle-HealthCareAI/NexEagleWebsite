@@ -1,14 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, ChevronRight, MapPin } from "lucide-react";
-import { AgentCard } from "@/components/home-v2/AgentsSection";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
 import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL } from "@/lib/site";
 import { type CustomerId } from "@/lib/customers";
 import { getSiteContent } from "@/lib/siteContent";
-import { Reveal, Float } from "./Motion";
 import { btnPrimary, btnSecondary, WHATSAPP } from "./PageHero";
 
 // One page per type of buyer (doctors, hospitals, diagnostic centres, labs and pharmacies).
@@ -61,109 +58,111 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
   };
   const sites = c.proof.map((id) => CUSTOMERS.find((x) => x.id === id)).filter((x): x is (typeof CUSTOMERS)[number] => Boolean(x));
 
+  const mono = "font-mono text-[0.8rem] tracking-[0.02em]";
+  const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AnalyticsTracker title={c.analyticsTitle} />
 
       {/* Hero */}
-      <section className="relative -mt-[4.5rem] overflow-hidden border-b border-slate-200 bg-[#f6f8fb] pt-[4.5rem]" aria-labelledby="a-title">
-        <div className="relative mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-16 pt-8 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:pb-24 lg:pt-14">
-          <div className="lg:col-span-6">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-slate-500">
-              <Link href="/" className="-my-2 inline-block py-2 hover:text-[#0e2343]">Home</Link>
-              <ChevronRight className="h-3.5 w-3.5" />
-              <span className="text-[#0e2343]">{c.crumb}</span>
+      <section aria-labelledby="a-title">
+        <div className="mx-auto grid max-w-[1280px] gap-x-6 gap-y-8 px-5 pb-12 pt-10 sm:px-8 lg:grid-cols-12 lg:px-10 lg:pt-16">
+          <div className="lg:col-span-7">
+            <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-2 uppercase text-[#5A6578] ${mono}`}>
+              <Link href="/" className="-my-2 inline-block py-2 hover:text-[#12203A]">Home</Link><span aria-hidden="true">/</span>
+              <span className="text-[#12203A]">{c.crumb}</span><span aria-hidden="true">·</span><span className="text-[#0E7A70]">{c.eyebrow}</span>
             </nav>
-            <Reveal>
-              <p className="mt-6 text-[0.95rem] font-medium text-[#12857a]">{c.eyebrow}</p>
-              <h1 id="a-title" className="mt-4 font-display text-[2.4rem] font-bold leading-[1.03] tracking-[-0.03em] text-[#0e2343] sm:text-[3.2rem] xl:text-[3.5rem]">{c.h1}</h1>
-              <p className="mt-5 max-w-[36rem] text-[1.05rem] leading-relaxed text-slate-600 sm:text-lg">{c.sub}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/contact" className={btnPrimary}>Book a demo</Link>
-                <a href={WHATSAPP(`Hi NexEagle, I'm interested in NexEagle for ${c.schema.audience.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" className={btnSecondary}>Ask on WhatsApp</a>
-              </div>
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
-                {c.points.map((p) => (
-                  <li key={p} className="flex items-center gap-2 text-sm text-slate-600">
-                    <Check className="h-4 w-4 text-[#1ea99b]" strokeWidth={3} />
-                    <span className="text-slate-600">{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+            <h1 id="a-title" className="mt-6 font-display text-[2.5rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#12203A] sm:text-[3.3rem] xl:text-[3.8rem]">{c.h1}</h1>
           </div>
-          <div className="relative lg:col-span-6">
-            <Reveal delay={0.15} className="xl:pl-24">
-              <AgentCard title={c.agentTitle}>{c.demo}</AgentCard>
-            </Reveal>
-            <Float className="pointer-events-none absolute -left-4 bottom-0 hidden w-[120px] xl:block">
-              <Image src={c.pose.src} alt={c.pose.alt} width={c.pose.w} height={c.pose.h} sizes="150px" className="h-auto w-full drop-shadow-[0_18px_22px_rgba(14,35,67,0.25)]" />
-            </Float>
+          <div className="flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
+            <p className="text-[1.05rem] leading-relaxed text-[#3D4A5F] sm:text-lg">{c.sub}</p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact" className={btnPrimary}>Book a demo</Link>
+              <a href={WHATSAPP(`Hi NexEagle, I'm interested in NexEagle for ${c.schema.audience.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" className={btnSecondary}>Ask on WhatsApp</a>
+            </div>
+            <ul className={`border-t border-[#D9D4CA] ${mono} text-[#3D4A5F]`}>
+              {c.points.map((p) => <li key={p} className="border-b border-[#D9D4CA] py-2.5">{p}</li>)}
+            </ul>
           </div>
         </div>
+        <figure className="mx-auto m-0 grid max-w-[1280px] gap-6 px-5 pb-20 sm:px-8 lg:grid-cols-12 lg:px-10" data-md="skip">
+          <figcaption className="order-2 flex flex-col justify-between gap-6 lg:order-1 lg:col-span-4">
+            <span className="font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]">Fig. 1 · {c.agentTitle} at work. An example screen, not a real patient.</span>
+            <Image src={c.pose.src} alt={c.pose.alt} width={c.pose.w} height={c.pose.h} sizes="120px" className="hidden h-auto w-[112px] lg:block" />
+          </figcaption>
+          <div className="order-1 border border-[#D9D4CA] bg-white p-4 sm:p-6 lg:order-2 lg:col-span-7 lg:col-start-6">
+            <p className="mb-4 flex items-baseline justify-between font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]"><span className="text-[#12203A]">{c.agentTitle}</span><span>EXAMPLE</span></p>
+            {c.demo}
+          </div>
+        </figure>
       </section>
 
-      {/* Before and after */}
-      <section className="border-t border-slate-200/70 bg-white py-20 sm:py-24" aria-labelledby="chg-title">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12">
-          <h2 id="chg-title" className="max-w-3xl font-display text-[2.1rem] font-bold leading-[1.05] tracking-[-0.025em] text-[#0e2343] sm:text-[2.6rem]">{c.changesTitle}</h2>
-          <div className="mt-12 hidden grid-cols-2 gap-6 px-6 text-sm font-semibold uppercase tracking-[0.12em] sm:grid">
-            <span className="text-slate-400">Today</span>
-            <span className="text-[#12857a]">With NexEagle</span>
-          </div>
-          <ul className="mt-4 space-y-3">
-            {c.changes.map((x, i) => (
-              <Reveal as="li" key={x.before} delay={i * 0.05} className="grid overflow-hidden rounded-2xl border border-slate-200 sm:grid-cols-2">
-                <p className="bg-slate-50 p-5 text-slate-500 sm:p-6"><span className="mb-1 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-400 sm:hidden">Today</span>{x.before}</p>
-                <p className="flex gap-3 bg-white p-5 font-medium text-[#0e2343] sm:p-6">
-                  <ArrowRight className="mt-1 hidden h-4 w-4 shrink-0 text-[#1ea99b] sm:block" />
-                  <span className="text-[#0e2343]"><span className="mb-1 block text-xs font-semibold uppercase tracking-[0.12em] text-[#12857a] sm:hidden">With NexEagle</span>{x.after}</span>
-                </p>
-              </Reveal>
-            ))}
-          </ul>
+      {/* Before and after, as a two-column ledger */}
+      <section className="border-t border-[#D9D4CA] py-20 sm:py-24" aria-labelledby="chg-title">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <p className={`${mono} uppercase text-[#0E7A70]`}>01 · What changes</p>
+          <h2 id="chg-title" className="mt-3 max-w-3xl font-display text-[2.1rem] font-medium leading-[1.08] tracking-[-0.015em] text-[#12203A] sm:text-[2.75rem]">{c.changesTitle}</h2>
+          <table className="mt-10 w-full border-collapse text-left">
+            <thead className="hidden sm:table-header-group">
+              <tr className={`${mono} border-y border-[#12203A] uppercase`}>
+                <th scope="col" className="w-1/2 px-2 py-2.5 font-normal text-[#5A6578]">Today</th>
+                <th scope="col" className="px-2 py-2.5 font-normal text-[#0E7A70]">With NexEagle</th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.changes.map((x) => (
+                <tr key={x.before} className="grid border-b border-[#D9D4CA] sm:table-row">
+                  <td className="px-2 pb-1 pt-4 text-[#5A6578] sm:py-5">{x.before}</td>
+                  <td className="px-2 pb-4 pt-1 font-medium text-[#12203A] sm:py-5">{x.after}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
       {/* Products */}
-      <section className="bg-[#f6f8fb] py-20 sm:py-24" aria-labelledby="prod-title">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12">
-          <h2 id="prod-title" className="font-display text-[2.1rem] font-bold leading-[1.05] tracking-[-0.025em] text-[#0e2343] sm:text-[2.6rem]">What you would use</h2>
-          <p className="mt-3 max-w-2xl text-lg text-slate-600">Start with one product and add the rest later. They all share the same patient record.</p>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-            {c.products.map((p, i) => (
-              <Reveal as="li" key={p.name} delay={(i % 2) * 0.06}>
-                <Link href={p.href} data-spot className="group flex h-full flex-col rounded-[20px] border border-slate-200 bg-white p-6 transition-colors hover:border-slate-300">
-                  <span className={`self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.when === "Start with" ? "bg-[#1ea99b]/10 text-[#12857a]" : "bg-slate-100 text-slate-600"}`}>{p.when}</span>
-                  <span className="mt-3 font-display text-2xl font-semibold text-[#0e2343]">{p.name}</span>
-                  <span className="mt-1 text-slate-600">{p.line}</span>
-                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-[#12857a]">See {p.name}<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+      <section className="border-y border-[#D9D4CA] bg-[#ECE8DF] py-20 sm:py-24" aria-labelledby="prod-title">
+        <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
+          <div className="lg:col-span-4">
+            <p className={`${mono} uppercase text-[#0E7A70]`}>02 · Products</p>
+            <h2 id="prod-title" className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] text-[#12203A] sm:text-[2.75rem]">What you would use</h2>
+            <p className="mt-4 text-[1.05rem] leading-relaxed text-[#3D4A5F]">Start with one product and add the rest later. They all share the same patient record.</p>
+          </div>
+          <ul className="border-t border-[#12203A] lg:col-span-7 lg:col-start-6">
+            {c.products.map((p) => (
+              <li key={p.name} className="border-b border-[#C9C2B4]">
+                <Link href={p.href} className={`group grid gap-1 px-1 py-5 hover:bg-[#E4DFD5] sm:grid-cols-[8.5rem_10rem_1fr_2rem] sm:items-baseline sm:gap-4 sm:px-2 ${ring}`}>
+                  <span className={`${mono} uppercase ${p.when === "Start with" ? "text-[#0E7A70]" : "text-[#5A6578]"}`}>{p.when}</span>
+                  <span className="font-display text-[1.5rem] text-[#12203A]">{p.name}</span>
+                  <span className="text-[#3D4A5F]">{p.line}</span>
+                  <span aria-hidden="true" className="hidden text-right text-[#12203A] group-hover:text-[#0E7A70] sm:block">→</span>
                 </Link>
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
       {/* Proof */}
-      <section className="bg-[#0e2343] py-20 text-white sm:py-24" aria-labelledby="proof-title">
-        <div className="mx-auto grid max-w-[1180px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+      <section className="py-20 sm:py-24" aria-labelledby="proof-title">
+        <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
           <div className="lg:col-span-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#5fd6c9]">In use today</p>
-            <h2 id="proof-title" className="mt-3 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-[2.6rem]">{c.proofTitle}</h2>
-            <p className="mt-4 max-w-md text-white/75">Ask us to put you in touch with a team that uses NexEagle every day, and judge it from them.</p>
-            <Link href="/customers" className="mt-6 inline-flex items-center gap-1 font-semibold text-[#5fd6c9] hover:text-white">All customers<ChevronRight className="h-4 w-4" /></Link>
+            <p className={`${mono} uppercase text-[#0E7A70]`}>03 · In use today</p>
+            <h2 id="proof-title" className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] text-[#12203A] sm:text-[2.75rem]">{c.proofTitle}</h2>
+            <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-[#3D4A5F]">Ask us to put you in touch with a team that uses NexEagle every day, and judge it from them.</p>
+            <Link href="/customers" className={`mt-6 inline-flex font-medium text-[#12203A] hover:text-[#0E7A70] ${ring}`}>All customers →</Link>
           </div>
-          <ul className="space-y-4 lg:col-span-7">
+          <ul className="border-t border-[#12203A] lg:col-span-6 lg:col-start-7">
             {sites.map((s) => (
-              <li key={s.id} className="flex items-center gap-5 rounded-2xl border border-white/15 bg-white/5 p-5">
-                <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-white">
-                  {s.logo ? <Image src={s.logo} alt="" width={56} height={56} className="h-12 w-12 object-contain" /> : <span className="font-display text-lg font-bold text-[#0e2343]">{s.initials}</span>}
+              <li key={s.id} className="flex items-center gap-5 border-b border-[#D9D4CA] py-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden border border-[#D9D4CA] bg-white">
+                  {s.logo ? <Image src={s.logo} alt="" width={48} height={48} className="h-10 w-10 object-contain" /> : <span className="font-mono text-sm text-[#12203A]">{s.initials}</span>}
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-display text-xl font-semibold text-white">{s.name}</span>
-                  <span className="mt-0.5 flex items-center gap-1.5 text-sm text-white/70"><MapPin className="h-3.5 w-3.5" />{s.place ? `${s.place} · ` : ""}{s.type}</span>
+                  <span className="block font-display text-[1.3rem] text-[#12203A]">{s.name}</span>
+                  <span className={`${mono} text-[#3D4A5F]`}>{s.place ? `${s.place} · ` : ""}{s.type}</span>
                 </span>
               </li>
             ))}
@@ -171,7 +170,7 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
         </div>
       </section>
 
-      <HomeFAQ items={c.faq} title="Questions we hear" intro={`What ${c.schema.audience.toLowerCase()} usually ask before choosing NexEagle.`} />
+      <HomeFAQ items={c.faq} n="04 · QUESTIONS" title="Questions we hear" intro={`What ${c.schema.audience.toLowerCase()} usually ask before choosing NexEagle.`} />
       <ClosingCTA />
     </main>
   );

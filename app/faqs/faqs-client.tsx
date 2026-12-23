@@ -102,26 +102,26 @@ export default function FAQsClient() {
   return (
     <main className="pt-32 pb-24">
       {/* Hero & Search Header */}
-      <section className="relative overflow-hidden py-20 bg-gradient-to-b from-teal-50/30 via-white to-white select-none">
+      <section className="relative overflow-hidden py-20 bg-[#ECE8DF] select-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-teal/5 pointer-events-none rounded-full blur-[140px] z-0"></div>
         
         <div className="container relative z-10 px-6 md:px-8 lg:px-12 max-w-4xl mx-auto text-center space-y-6">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight">
             Frequently Asked Questions.
           </h1>
-          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-lg md:text-xl text-[#3D4A5F] max-w-2xl mx-auto font-light leading-relaxed">
             Everything you need to know about our unified clinical systems, deployment, data security, and AI integrations.
           </p>
 
           {/* Interactive Search Bar */}
           <div className="relative max-w-xl mx-auto w-full pt-4">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8A93A3] w-5 h-5" />
             <input
               type="text"
               placeholder="Search questions, keywords, or features (e.g. offline, PACS)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3.5 bg-white border border-slate-200 focus:border-brand-teal/40 rounded-full text-slate-900 shadow-sm focus:outline-none focus:ring-1 focus:ring-brand-teal/20 transition-all text-sm md:text-base font-normal placeholder-slate-400"
+              className="w-full pl-12 pr-4 py-3.5 bg-white border border-[#D9D4CA] focus:border-brand-teal/40 rounded-full text-slate-900 focus:outline-none focus:ring-1 focus:ring-brand-teal/20 transition-all text-sm md:text-base font-normal placeholder-slate-400"
             />
           </div>
         </div>
@@ -129,15 +129,15 @@ export default function FAQsClient() {
 
       {/* Category Tabs Filter */}
       <section className="container px-6 md:px-8 lg:px-12 max-w-5xl mx-auto mb-12 relative z-10 select-none">
-        <div className="flex items-center gap-3 bg-slate-50 p-2 rounded-full border border-slate-200/80 overflow-x-auto scrollbar-none whitespace-nowrap md:justify-center w-full max-w-full">
+        <div className="flex items-center gap-3 bg-[#ECE8DF] p-2 rounded-full border border-[#D9D4CA] overflow-x-auto scrollbar-none whitespace-nowrap md:justify-center w-full max-w-full">
           {categories.map((cat) => (
             <button
               key={cat.value}
               onClick={() => setActiveCategory(cat.value)}
               className={`px-6 py-2.5 rounded-full text-xs sm:text-sm md:text-base font-semibold transition-all duration-300 shrink-0 ${
                 activeCategory === cat.value
-                  ? "bg-white text-slate-900 shadow-sm border border-slate-200/50 scale-[1.02]"
-                  : "text-slate-500 hover:text-slate-900 hover:bg-slate-100/55"
+                  ? "bg-white text-slate-900 border border-[#D9D4CA] scale-[1.02]"
+                  : "text-[#5A6578] hover:text-slate-900 hover:bg-[#ECE8DF]/55"
               }`}
             >
               {cat.label}
@@ -154,12 +154,12 @@ export default function FAQsClient() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="border border-slate-200/80 bg-white rounded-2xl hover:border-brand-teal/40 hover:shadow-[0_8px_20px_rgba(20,184,166,0.03)] transition-all duration-300 px-6 overflow-hidden"
+                className="border border-[#D9D4CA] bg-white rounded-lg hover:border-brand-teal/40 transition-all duration-300 px-6 overflow-hidden"
               >
                 <AccordionTrigger className="text-left font-bold text-slate-900 hover:text-brand-teal py-5 text-base md:text-lg select-none">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-slate-600 pb-5 pt-1 space-y-4">
+                <AccordionContent className="text-[#3D4A5F] pb-5 pt-1 space-y-4">
                   <p className="leading-relaxed font-normal text-sm md:text-base">
                     {faq.answer}
                   </p>
@@ -169,7 +169,7 @@ export default function FAQsClient() {
                     {faq.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-50 border border-slate-100 text-slate-500 uppercase tracking-wider"
+                        className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#ECE8DF] border border-[#E4DFD5] text-[#5A6578] uppercase tracking-wider"
                       >
                         {tag}
                       </span>
@@ -180,10 +180,10 @@ export default function FAQsClient() {
             ))}
           </Accordion>
         ) : (
-          <div className="text-center py-12 space-y-3 bg-slate-50 rounded-3xl border border-dashed border-slate-200">
+          <div className="text-center py-12 space-y-3 bg-[#ECE8DF] rounded-3xl border border-dashed border-[#D9D4CA]">
             <HelpCircle className="w-10 h-10 text-slate-300 mx-auto" />
-            <h3 className="font-bold text-slate-800">No matching questions found</h3>
-            <p className="text-sm text-slate-500 max-w-sm mx-auto">
+            <h3 className="font-bold text-[#12203A]">No matching questions found</h3>
+            <p className="text-sm text-[#5A6578] max-w-sm mx-auto">
               Try searching for general keywords like &quot;EMR&quot;, &quot;voice&quot;, &quot;setup&quot;, or adjust your category tab filter.
             </p>
           </div>
@@ -192,11 +192,11 @@ export default function FAQsClient() {
 
       {/* Sales/Contact CTA Banner */}
       <section className="container px-6 md:px-8 lg:px-12 max-w-5xl mx-auto mt-20 select-none">
-        <div className="relative p-10 md:p-14 rounded-3xl bg-gradient-to-br from-teal-600 to-teal-700 text-white overflow-hidden shadow-xl shadow-teal-900/10 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]"></div>
+        <div className="relative p-10 md:p-14 rounded-3xl bg-[#ECE8DF] text-white overflow-hidden shadow-teal-900/10 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="absolute inset-0 bg-transparent bg-[size:32px_32px]"></div>
 
           <div className="relative z-10 space-y-4 max-w-2xl text-center md:text-left">
-            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mx-auto md:mx-0">
+            <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center mx-auto md:mx-0">
               <Mail className="w-6 h-6 text-white" />
             </div>
 
@@ -210,7 +210,7 @@ export default function FAQsClient() {
             <Button
               asChild
               size="lg"
-              className="px-8 py-6 text-base font-semibold bg-white text-slate-900 hover:bg-slate-50 rounded-full shadow-lg shadow-black/5 hover:translate-y-[-2px] transition-all duration-300"
+              className="px-8 py-6 text-base font-semibold bg-white text-slate-900 hover:bg-[#ECE8DF] rounded-full shadow-black/5 hover:translate-y-[-2px] transition-all duration-300"
             >
               <Link href="/contact">
                 Talk to Sales
@@ -219,7 +219,7 @@ export default function FAQsClient() {
             </Button>
           </div>
 
-          <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute -bottom-16 -right-16 w-48 h-48 bg-white/5 rounded-full hidden pointer-events-none"></div>
         </div>
       </section>
     </main>

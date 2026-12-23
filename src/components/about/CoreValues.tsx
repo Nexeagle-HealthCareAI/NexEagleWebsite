@@ -61,7 +61,7 @@ const CoreValues = () => {
               What defines us.
             </h2>
             
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+            <p className="text-xl text-[#3D4A5F] max-w-3xl mx-auto">
               These aren&apos;t just words on a wall. They guide every decision we make and every product we build.
             </p>
           </div>
@@ -71,14 +71,14 @@ const CoreValues = () => {
             {values.map((value, index) => (
               <div 
                 key={index}
-                className="group p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-slate-300 hover:shadow-xl transition-all duration-300"
+                className="group p-8 rounded-lg bg-[#ECE8DF] border border-[#E4DFD5] hover:border-[#C9C2B4] transition-all duration-300"
               >
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${colorClasses[value.color]} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`w-14 h-14 rounded-lg bg-gradient-to-br ${colorClasses[value.color]} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <span className="text-3xl">{value.icon}</span>
                 </div>
                 
                 <h3 className="text-xl font-bold text-slate-900 mb-3">{value.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{value.description}</p>
+                <p className="text-[#3D4A5F] leading-relaxed">{value.description}</p>
               </div>
             ))}
           </div>

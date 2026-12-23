@@ -76,24 +76,24 @@ export default function Page() {
 
       {/* Hero */}
       <section className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]" aria-labelledby="ai-title">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_78%_45%,rgba(138,111,224,0.14),transparent_70%),radial-gradient(40%_50%_at_60%_80%,hsl(var(--brand-teal)/0.12),transparent_70%)]" />
-        <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:px-12 lg:pb-20 lg:pt-16">
+        <div aria-hidden className="pointer-events-none absolute inset-0 hidden" />
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:px-10 lg:pb-20 lg:pt-16">
           <Reveal className="lg:col-span-6">
-            <p className="text-[0.95rem] font-medium text-[#6d50cf]">NexEagle AI</p>
-            <h1 id="ai-title" className="mt-4 font-display text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.035em] text-[#0e2343] sm:text-[3.4rem] xl:text-[3.9rem]">
+            <p className="text-[0.95rem] font-medium text-[#0E7A70]">NexEagle AI</p>
+            <h1 id="ai-title" className="mt-4 font-display text-[2.5rem] font-medium leading-[1.02] tracking-[-0.035em] text-[#12203A] sm:text-[3.4rem] xl:text-[3.9rem]">
               Meet Vita, the AI that does the busywork in healthcare
             </h1>
-            <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-slate-600">
+            <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-[#3D4A5F]">
               Vita is a family of AI agents that work alongside your doctors and staff. It drafts, routes, reminds and checks, and leaves every clinical decision to the people who should make it.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/contact" className="inline-flex h-[3.25rem] items-center justify-center rounded-full bg-[#0e2343] px-7 font-semibold text-white hover:bg-[#13305c]">See Vita in a demo</Link>
-              <a href="#agents" className="inline-flex h-[3.25rem] items-center justify-center rounded-full border border-slate-300 bg-white/70 px-7 font-semibold text-[#0e2343] hover:border-[#0e2343]">Meet the three agents</a>
+              <Link href="/contact" className="inline-flex h-[3.25rem] items-center justify-center rounded-[4px] bg-[#12203A] px-7 font-semibold text-white hover:bg-[#1D3050]">See Vita in a demo</Link>
+              <a href="#agents" className="inline-flex h-[3.25rem] items-center justify-center rounded-[4px] border border-[#C9C2B4] bg-white/70 px-7 font-semibold text-[#12203A] hover:border-[#12203A]">Meet the three agents</a>
             </div>
           </Reveal>
           <div className="relative mx-auto w-full max-w-[560px] lg:col-span-6">
             <Float>
-              <Image src="/assets/vita/vita-happy.webp" alt="Vita, NexEagle's AI agent, with wings open" width={1006} height={760} priority sizes="(min-width: 1024px) 560px, 90vw" className="h-auto w-full drop-shadow-[0_30px_40px_rgba(14,35,67,0.22)]" />
+              <Image src="/assets/vita/vita-happy.webp" alt="Vita, NexEagle's AI agent, with wings open" width={1006} height={760} priority sizes="(min-width: 1024px) 560px, 90vw" className="h-auto w-full" />
             </Float>
           </div>
         </div>
@@ -102,10 +102,10 @@ export default function Page() {
       <AgentsSection />
 
       {/* Safety rules */}
-      <section className="bg-[#0e2343] py-20 text-white sm:py-28" aria-labelledby="rules-title">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+      <section className="bg-[#12203A] py-20 text-white sm:py-28" aria-labelledby="rules-title">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <div className="grid items-end gap-8 lg:grid-cols-12">
-            <h2 id="rules-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl lg:col-span-7">
+            <h2 id="rules-title" className="font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-white sm:text-5xl lg:col-span-7">
               The rules Vita works by
             </h2>
             <p className="text-lg leading-relaxed text-slate-300 lg:col-span-5">AI in a hospital has to earn trust. These rules are built into every Vita agent, not added as an afterthought.</p>
@@ -113,8 +113,8 @@ export default function Page() {
           <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {RULES.map(({ Icon, title, body }, i) => (
               <Reveal as="li" key={title} delay={(i % 3) * 0.06} className="border-t border-white/15 pt-6">
-                <Icon className="h-6 w-6 text-[#4fd1c1]" />
-                <h3 className="mt-4 font-display text-lg font-semibold text-white">{title}</h3>
+                <Icon className="h-6 w-6 text-[#7FD1C7]" />
+                <h3 className="mt-4 font-display text-lg font-medium text-white">{title}</h3>
                 <p className="mt-1.5 leading-relaxed text-slate-300">{body}</p>
               </Reveal>
             ))}
@@ -123,27 +123,27 @@ export default function Page() {
       </section>
 
       {/* Does / doesn't */}
-      <section className="bg-white py-20 sm:py-28" aria-labelledby="dd-title">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12">
-          <h2 id="dd-title" className="max-w-2xl font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0e2343] sm:text-5xl">What Vita does, and what it never does</h2>
+      <section className="py-20 sm:py-28" aria-labelledby="dd-title">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <h2 id="dd-title" className="max-w-2xl font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#12203A] sm:text-5xl">What Vita does, and what it never does</h2>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            <Reveal className="rounded-[1.75rem] bg-[#1ea99b]/[0.07] p-7 sm:p-9">
-              <p className="font-display text-xl font-semibold text-[#12857a]">Vita does</p>
+            <Reveal className="rounded-lg bg-[#0E7A70]/[0.07] p-7 sm:p-9">
+              <p className="font-display text-xl font-medium text-[#0E7A70]">Vita does</p>
               <ul className="mt-5 space-y-3">
                 {DOES.map((d) => (
-                  <li key={d} className="flex items-start gap-3 text-[#0e2343]">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#1ea99b] text-white"><Check className="h-3 w-3" strokeWidth={3.5} /></span>
+                  <li key={d} className="flex items-start gap-3 text-[#12203A]">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0E7A70] text-white"><Check className="h-3 w-3" strokeWidth={3.5} /></span>
                     {d}
                   </li>
                 ))}
               </ul>
             </Reveal>
-            <Reveal delay={0.1} className="relative overflow-hidden rounded-[1.75rem] bg-slate-50 p-7 sm:p-9">
-              <p className="font-display text-xl font-semibold text-[#0e2343]">Vita never</p>
+            <Reveal delay={0.1} className="relative overflow-hidden rounded-lg bg-[#ECE8DF] p-7 sm:p-9">
+              <p className="font-display text-xl font-medium text-[#12203A]">Vita never</p>
               <ul className="mt-5 space-y-3">
                 {DOESNT.map((d) => (
-                  <li key={d} className="flex items-start gap-3 text-[#0e2343]">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-rose-100 text-rose-600"><X className="h-3 w-3" strokeWidth={3.5} /></span>
+                  <li key={d} className="flex items-start gap-3 text-[#12203A]">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#ECE8DF] text-rose-600"><X className="h-3 w-3" strokeWidth={3.5} /></span>
                     {d}
                   </li>
                 ))}

@@ -27,7 +27,7 @@ export const SCREENS: { key: Screen; step: string; agent: string; ms: number }[]
 
 // Where each set sits on the stage (world x), and the campus in the middle.
 const X = { home: -15, campus: 0, room: 12.5, rad: 25 };
-const ink = "#0e2343";
+const ink = "#12203A";
 // Frame-time cap: keeps motion smooth when a device stalls. '#fast' in the URL lifts it (for testing).
 const DT_CAP = typeof window !== "undefined" && window.location.hash.includes("fast") ? 10 : 0.1;
 const glow = (hex: string, k = 3.2) => new THREE.Color(hex).multiplyScalar(k);
@@ -178,7 +178,7 @@ function Vita({ act, width = 1.3, animate, face = -1, height = 0.78 }: { act: Ac
 }
 
 /* ── A stream of glowing particles from one point to another (Vita's work in motion) ──── */
-function Stream({ from, to, on, color = "#1ea99b", count = 14 }: { from: [number, number, number]; to: [number, number, number]; on: boolean; color?: string; count?: number }) {
+function Stream({ from, to, on, color = "#0E7A70", count = 14 }: { from: [number, number, number]; to: [number, number, number]; on: boolean; color?: string; count?: number }) {
   const parts = useRef<THREE.Mesh[]>([]);
   const a = useMemo(() => new THREE.Vector3(...from), [from]);
   const b = useMemo(() => new THREE.Vector3(...to), [to]);
@@ -208,7 +208,7 @@ function Stream({ from, to, on, color = "#1ea99b", count = 14 }: { from: [number
 }
 
 /* ── One glowing orb that travels from A to B when fired, then waits ──────────────────── */
-function Orb({ from, to, go, color = "#8a6fe0", seconds = 1.2, trail }: { from: [number, number, number]; to: [number, number, number]; go: boolean; color?: string; seconds?: number; trail?: boolean }) {
+function Orb({ from, to, go, color = "#0E7A70", seconds = 1.2, trail }: { from: [number, number, number]; to: [number, number, number]; go: boolean; color?: string; seconds?: number; trail?: boolean }) {
   const m = useRef<THREE.Mesh>(null);
   const u = useRef(0);
   const a = useMemo(() => new THREE.Vector3(...from), [from]);
@@ -298,21 +298,21 @@ function Desk({ x, z, w = 1.3, rot = 0, children }: { x: number; z: number; w?: 
   );
 }
 
-function Monitor({ x = 0, z = -0.12, w = 0.52, h = 0.34, lit = true, color = "#1ea99b", children }: { x?: number; z?: number; w?: number; h?: number; lit?: boolean; color?: string; children?: React.ReactNode }) {
+function Monitor({ x = 0, z = -0.12, w = 0.52, h = 0.34, lit = true, color = "#0E7A70", children }: { x?: number; z?: number; w?: number; h?: number; lit?: boolean; color?: string; children?: React.ReactNode }) {
   return (
     <group position={[x, 0.45, z]}>
       <mesh position={[0, 0.06, 0]}><cylinderGeometry args={[0.06, 0.08, 0.12, 12]} /><meshStandardMaterial color="#9aa7aa" /></mesh>
       <mesh position={[0, 0.12 + h / 2, 0]} castShadow><boxGeometry args={[w, h, 0.03]} /><meshStandardMaterial color="#2b3a46" roughness={0.5} /></mesh>
       <mesh position={[0, 0.12 + h / 2, 0.017]}>
         <planeGeometry args={[w - 0.04, h - 0.04]} />
-        <meshStandardMaterial color={lit ? "#0e2343" : "#111827"} emissive={lit ? color : "#000"} emissiveIntensity={lit ? 0.9 : 0} toneMapped={false} />
+        <meshStandardMaterial color={lit ? "#12203A" : "#111827"} emissive={lit ? color : "#000"} emissiveIntensity={lit ? 0.9 : 0} toneMapped={false} />
       </mesh>
       {children}
     </group>
   );
 }
 
-function Chair({ x, z, rot = 0, color = "#1ea99b", low = false }: { x: number; z: number; rot?: number; color?: string; low?: boolean }) {
+function Chair({ x, z, rot = 0, color = "#0E7A70", low = false }: { x: number; z: number; rot?: number; color?: string; low?: boolean }) {
   return (
     <group position={[x, 0, z]} rotation={[0, rot, 0]}>
       <mesh position={[0, 0.24, 0]} castShadow><boxGeometry args={[0.36, 0.05, 0.36]} /><meshStandardMaterial color={color} /></mesh>
@@ -331,7 +331,7 @@ function Card({ pos, show, w = 230, children, df = 4.4 }: { pos: [number, number
   return (
     <Html position={pos} center distanceFactor={df * k} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
       <div
-        className="origin-bottom rounded-2xl border border-white/80 bg-white/95 p-3 text-left shadow-[0_18px_40px_-20px_rgba(14,35,67,0.5)] backdrop-blur transition-[opacity,transform] duration-500"
+        className="origin-bottom rounded-lg border border-white/80 bg-white/95 p-3 text-left backdrop-blur transition-[opacity,transform] duration-500"
         style={{ width: w, opacity: show ? 1 : 0, transform: show ? "translateY(0) scale(1)" : "translateY(10px) scale(0.92)" }}
       >
         {children}
@@ -341,8 +341,8 @@ function Card({ pos, show, w = 230, children, df = 4.4 }: { pos: [number, number
 }
 
 const Bubble = ({ me, children }: { me?: boolean; children: React.ReactNode }) => (
-  <div className={`max-w-[92%] rounded-2xl px-3 py-2 text-[12.5px] leading-snug ${me ? "ml-auto rounded-br-md bg-[#0e2343] text-white" : "rounded-bl-md bg-slate-100 text-[#0e2343]"}`}>
-    <span className={me ? "text-white" : "text-[#0e2343]"}>{children}</span>
+  <div className={`max-w-[92%] rounded-lg px-3 py-2 text-[12.5px] leading-snug ${me ? "ml-auto rounded-br-md bg-[#12203A] text-white" : "rounded-bl-md bg-[#ECE8DF] text-[#12203A]"}`}>
+    <span className={me ? "text-white" : "text-[#12203A]"}>{children}</span>
   </div>
 );
 
@@ -393,23 +393,23 @@ function HomeSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.3, 0.004, 0.4]}><circleGeometry args={[1.3, 32]} /><meshStandardMaterial color="#f1e2d0" /></mesh>
       {/* the patient, standing with the phone */}
       <group position={[-0.4, 0, 0.5]} rotation={[0, 0.6, 0]}>
-        <Person look={{ shirt: "#8a6fe0", skin: "#c98a62", bag: false }} walk={walk} scale={1.35} />
+        <Person look={{ shirt: "#0E7A70", skin: "#D99A14", bag: false }} walk={walk} scale={1.35} />
         <mesh ref={phone} position={[0.13, 0.52, 0.1]} rotation={[0.2, 0, 0]}>
           <boxGeometry args={[0.05, 0.085, 0.01]} />
-          <meshStandardMaterial color="#ffffff" emissive="#8a6fe0" emissiveIntensity={1} toneMapped={false} />
+          <meshStandardMaterial color="#ffffff" emissive="#0E7A70" emissiveIntensity={1} toneMapped={false} />
         </mesh>
       </group>
       <Vita act={act} animate={animate} face={1} width={1.25} />
       {/* the patient's words reach Vita; the booking token goes back to the phone */}
-      <Stream from={[-0.25, 0.65, 0.65]} to={[0.4, 0.75, 1.05]} on={phase === 2} color="#8a6fe0" count={10} />
-      <Orb from={[0.95, 0.7, 1.2]} to={[-0.25, 0.6, 0.65]} go={phase === 4} color="#1ea99b" seconds={1.1} />
+      <Stream from={[-0.25, 0.65, 0.65]} to={[0.4, 0.75, 1.05]} on={phase === 2} color="#0E7A70" count={10} />
+      <Orb from={[0.95, 0.7, 1.2]} to={[-0.25, 0.6, 0.65]} go={phase === 4} color="#0E7A70" seconds={1.1} />
 
       {/* conversation and result cards */}
       <Card pos={[-1.7, 2.3, 0.4]} show={phase >= 1} w={200}>
         <Bubble me>Fever and cough for 3 days. My chest hurts when I breathe.</Bubble>
       </Card>
       <Card pos={[0.35, 1.55, 1.05]} show={phase === 2} w={160}>
-        <p className="text-[11px] text-slate-500">Vita is listening <Dots /></p>
+        <p className="text-[11px] text-[#5A6578]">Vita is listening <Dots /></p>
       </Card>
       <Card pos={[1.5, 2.45, 0.4]} show={phase >= 3} w={220}>
         <Bubble>That should be seen today by a general physician. Two good options near you:</Bubble>
@@ -417,22 +417,22 @@ function HomeSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
       <Card pos={[2.05, 1.35, 1.2]} show={phase >= 3} w={236}>
         <div className="space-y-1.5">
           {docs.map((d) => (
-            <div key={d.n} className={`flex items-center justify-between gap-2 rounded-xl border px-2.5 py-2 transition-colors ${phase >= 4 && d.pick ? "border-[#1ea99b] bg-[#effaf8]" : "border-slate-200 bg-white"}`}>
+            <div key={d.n} className={`flex items-center justify-between gap-2 rounded-md border px-2.5 py-2 transition-colors ${phase >= 4 && d.pick ? "border-[#0E7A70] bg-[#effaf8]" : "border-[#D9D4CA] bg-white"}`}>
               <div className="min-w-0">
-                <p className="text-[12px] font-semibold text-[#0e2343]">{d.n}</p>
-                <p className="text-[10.5px] text-slate-500">{d.s}</p>
+                <p className="text-[12px] font-semibold text-[#12203A]">{d.n}</p>
+                <p className="text-[10.5px] text-[#5A6578]">{d.s}</p>
               </div>
               <div className="shrink-0 text-right">
                 <p className="flex items-center justify-end gap-0.5 text-[10.5px] text-amber-600"><Star className="h-2.5 w-2.5 fill-current" />{d.r}</p>
-                <p className="text-[10.5px] font-semibold text-[#12857a]">{phase >= 4 && d.pick ? "Booked ✓" : d.t}</p>
+                <p className="text-[10.5px] font-semibold text-[#0E7A70]">{phase >= 4 && d.pick ? "Booked ✓" : d.t}</p>
               </div>
             </div>
           ))}
         </div>
       </Card>
       <Card pos={[-1.7, 1.35, 1.1]} show={phase >= 5} w={200}>
-        <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0e2343]"><MapPin className="h-3.5 w-3.5 text-[#8a6fe0]" />Token A-14, 11:30</p>
-        <p className="mt-0.5 text-[11px] text-slate-500">Sent on WhatsApp with directions. Leave by 11:05.</p>
+        <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#12203A]"><MapPin className="h-3.5 w-3.5 text-[#0E7A70]" />Token A-14, 11:30</p>
+        <p className="mt-0.5 text-[11px] text-[#5A6578]">Sent on WhatsApp with directions. Leave by 11:05.</p>
       </Card>
     </group>
   );
@@ -475,16 +475,16 @@ function RoomSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
       <Plant x={2.6} z={-1.8} />
       {/* doctor's desk, screen, doctor and patient */}
       <Desk x={0.2} z={-0.6} w={1.7}>
-        <Monitor x={0.35} z={-0.14} lit color={done ? "#1ea99b" : "#1599db"} />
+        <Monitor x={0.35} z={-0.14} lit color={done ? "#0E7A70" : "#2F5D8A"} />
         <mesh position={[-0.35, 0.47, 0.05]}><boxGeometry args={[0.3, 0.02, 0.2]} /><meshStandardMaterial color="#e2e8f0" /></mesh>
       </Desk>
       <Chair x={0.2} z={-1.25} />
       <group position={[0.2, 0.02, -1.15]}>
-        <Person look={{ shirt: "#1ea99b", coat: true, skin: "#b8784f" }} walk={still} scale={1.35} />
+        <Person look={{ shirt: "#0E7A70", coat: true, skin: "#b8784f" }} walk={still} scale={1.35} />
       </group>
       <Chair x={0.2} z={0.35} rot={Math.PI} color="#cbd5e1" low />
       <group position={[0.2, 0.02, 0.3]} rotation={[0, Math.PI, 0]}>
-        <Person look={{ shirt: "#8a6fe0", skin: "#c98a62" }} walk={still} scale={1.35} />
+        <Person look={{ shirt: "#0E7A70", skin: "#D99A14" }} walk={still} scale={1.35} />
       </group>
       {/* examination bed and a nurse */}
       <group position={[-2.1, 0, -0.3]}>
@@ -494,33 +494,33 @@ function RoomSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
         ))}
       </group>
       <group position={[-1.4, 0.02, 0.9]} rotation={[0, 2.4, 0]}>
-        <Person look={{ shirt: "#1ea99b", skin: "#e4b08a", hair: "#3b2a22" }} walk={still} scale={1.35} />
+        <Person look={{ shirt: "#0E7A70", skin: "#e4b08a", hair: "#3b2a22" }} walk={still} scale={1.35} />
       </group>
       <Vita act={act} animate={animate} width={1.15} height={0.7} />
       {/* her work flows into the screen; signed orders leave for 1Rad and 1Pharma */}
-      <Stream from={[-0.3, 0.95, -0.55]} to={[0.55, 0.85, -0.72]} on={n >= 1 && n < 4} color="#1ea99b" count={12} />
-      <Orb from={[0.55, 0.9, -0.72]} to={[3.0, 1.3, -0.2]} go={n >= 5} color="#1599db" seconds={1.3} />
-      <Orb from={[0.55, 0.9, -0.72]} to={[3.0, 0.6, 1.4]} go={n >= 6} color="#22a559" seconds={1.3} />
+      <Stream from={[-0.3, 0.95, -0.55]} to={[0.55, 0.85, -0.72]} on={n >= 1 && n < 4} color="#0E7A70" count={12} />
+      <Orb from={[0.55, 0.9, -0.72]} to={[3.0, 1.3, -0.2]} go={n >= 5} color="#2F5D8A" seconds={1.3} />
+      <Orb from={[0.55, 0.9, -0.72]} to={[3.0, 0.6, 1.4]} go={n >= 6} color="#0E7A70" seconds={1.3} />
       <Card pos={[-0.42, 1.35, -0.55]} show={n >= 1 && n < 3} w={150}>
-        <p className="text-[11px] text-slate-500">Writing the notes <Dots /></p>
+        <p className="text-[11px] text-[#5A6578]">Writing the notes <Dots /></p>
       </Card>
 
       {/* the agent's log, growing line by line */}
       <Card pos={[2.35, 1.95, 0.3]} show={n > 0} w={240}>
-        <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#12857a]"><span className="h-1.5 w-1.5 rounded-full bg-[#1ea99b]" />1HMS Vita · working</p>
+        <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#0E7A70]"><span className="h-1.5 w-1.5 rounded-full bg-[#0E7A70]" />1HMS Vita · working</p>
         <ol className="space-y-1">
           {HMS_STEPS.slice(0, n).map((s) => (
-            <li key={s.text} className="flex items-start gap-1.5 text-[11.5px] leading-snug text-[#0e2343]">
-              <span className="mt-[3px] grid h-3 w-3 shrink-0 place-items-center rounded-full bg-[#1ea99b] text-white"><Check className="h-2 w-2" strokeWidth={4} /></span>
-              <span className="text-[#0e2343]">{s.text}</span>
+            <li key={s.text} className="flex items-start gap-1.5 text-[11.5px] leading-snug text-[#12203A]">
+              <span className="mt-[3px] grid h-3 w-3 shrink-0 place-items-center rounded-full bg-[#0E7A70] text-white"><Check className="h-2 w-2" strokeWidth={4} /></span>
+              <span className="text-[#12203A]">{s.text}</span>
             </li>
           ))}
         </ol>
       </Card>
       <Card pos={[-1.9, 2.25, -0.3]} show={n >= 3 && n < 5} w={190}>
-        <p className="text-[11px] font-semibold text-[#0e2343]">Prescription draft</p>
-        <p className="mt-0.5 text-[10.5px] leading-snug text-slate-600">Amoxicillin 500 mg 1-0-1 × 5 days · Paracetamol 650 mg if fever · Chest X-ray PA</p>
-        <p className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${n >= 4 ? "bg-[#1ea99b] text-white" : "bg-slate-100 text-slate-600"}`}><span className={n >= 4 ? "text-white" : "text-slate-600"}>{n >= 4 ? "Signed by Dr. Kumar" : "Waiting for the doctor"}</span></p>
+        <p className="text-[11px] font-semibold text-[#12203A]">Prescription draft</p>
+        <p className="mt-0.5 text-[10.5px] leading-snug text-[#3D4A5F]">Amoxicillin 500 mg 1-0-1 × 5 days · Paracetamol 650 mg if fever · Chest X-ray PA</p>
+        <p className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${n >= 4 ? "bg-[#0E7A70] text-white" : "bg-[#ECE8DF] text-[#3D4A5F]"}`}><span className={n >= 4 ? "text-white" : "text-[#3D4A5F]"}>{n >= 4 ? "Signed by Dr. Kumar" : "Waiting for the doctor"}</span></p>
       </Card>
     </group>
   );
@@ -572,7 +572,7 @@ function RadSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
         </mesh>
         <mesh ref={ring} position={[0, 0.95, 0.02]}>
           <torusGeometry args={[0.62, 0.06, 10, 40]} />
-          <meshStandardMaterial color="#1599db" emissive="#1599db" emissiveIntensity={1.6} toneMapped={false} />
+          <meshStandardMaterial color="#2F5D8A" emissive="#2F5D8A" emissiveIntensity={1.6} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0.3, 0]} castShadow><boxGeometry args={[1.6, 0.6, 0.5]} /><meshStandardMaterial color="#f1f5f7" /></mesh>
         <group ref={table} position={[0, 0, 0.25]}>
@@ -580,56 +580,56 @@ function RadSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
           <mesh position={[0, 0.36, 1.5]}><boxGeometry args={[0.5, 0.64, 0.5]} /><meshStandardMaterial color="#cfdadc" /></mesh>
           {/* patient lying on the table */}
           <group position={[0, 0.8, 1.3]} rotation={[-Math.PI / 2, 0, 0]}>
-            <Person look={{ shirt: "#8a6fe0", skin: "#c98a62" }} walk={still} scale={1.3} />
+            <Person look={{ shirt: "#0E7A70", skin: "#D99A14" }} walk={still} scale={1.3} />
           </group>
         </group>
       </group>
       {/* console desk with the radiologist */}
       <Desk x={1.8} z={0.9} w={1.5} rot={-0.35}>
-        <Monitor x={-0.3} z={-0.14} w={0.6} h={0.38} color="#1599db" />
-        <Monitor x={0.38} z={-0.12} w={0.46} h={0.32} color="#1ea99b" />
+        <Monitor x={-0.3} z={-0.14} w={0.6} h={0.38} color="#2F5D8A" />
+        <Monitor x={0.38} z={-0.12} w={0.46} h={0.32} color="#0E7A70" />
       </Desk>
       <Chair x={2.1} z={1.55} rot={2.8} color="#334155" low />
       <group position={[2.1, 0.02, 1.5]} rotation={[0, 2.85, 0]}>
-        <Person look={{ shirt: "#1599db", coat: true, skin: "#d4a07a" }} walk={still} scale={1.35} />
+        <Person look={{ shirt: "#2F5D8A", coat: true, skin: "#d4a07a" }} walk={still} scale={1.35} />
       </group>
       <Plant x={2.9} z={-1.9} />
       <Vita act={act} animate={animate} width={1.15} height={0.7} />
       {/* the scan streams into Vita while she reads; her draft flows into the console */}
-      <Stream from={[-1.5, 0.95, -0.5]} to={[-1.5, 1.6, 0.9]} on={phase === 2} color="#1599db" count={12} />
-      <Stream from={[1.25, 1.0, 1.45]} to={[1.5, 0.85, 0.75]} on={phase === 3} color="#1599db" count={10} />
+      <Stream from={[-1.5, 0.95, -0.5]} to={[-1.5, 1.6, 0.9]} on={phase === 2} color="#2F5D8A" count={12} />
+      <Stream from={[1.25, 1.0, 1.45]} to={[1.5, 0.85, 0.75]} on={phase === 3} color="#2F5D8A" count={10} />
       <Card pos={[-1.5, 2.55, 0.9]} show={phase === 2} w={150}>
-        <p className="text-[11px] text-slate-500">Reading the scan <Dots /></p>
+        <p className="text-[11px] text-[#5A6578]">Reading the scan <Dots /></p>
       </Card>
 
       {/* the report, as a little document that flies to 1HMS once signed */}
       <group ref={report} visible={false}>
         <mesh castShadow><boxGeometry args={[0.34, 0.44, 0.02]} /><meshStandardMaterial color="#ffffff" /></mesh>
-        <mesh position={[0, 0.1, 0.012]}><planeGeometry args={[0.22, 0.03]} /><meshStandardMaterial color="#0e2343" /></mesh>
+        <mesh position={[0, 0.1, 0.012]}><planeGeometry args={[0.22, 0.03]} /><meshStandardMaterial color="#12203A" /></mesh>
         <mesh position={[0, 0.02, 0.012]}><planeGeometry args={[0.22, 0.02]} /><meshStandardMaterial color="#94a3b8" /></mesh>
         <mesh position={[0, -0.04, 0.012]}><planeGeometry args={[0.22, 0.02]} /><meshStandardMaterial color="#94a3b8" /></mesh>
-        <mesh position={[0.06, -0.14, 0.012]}><circleGeometry args={[0.05, 16]} /><meshStandardMaterial color="#1ea99b" /></mesh>
+        <mesh position={[0.06, -0.14, 0.012]}><circleGeometry args={[0.05, 16]} /><meshStandardMaterial color="#0E7A70" /></mesh>
       </group>
 
       <Card pos={[-1.6, 2.45, -0.3]} show={phase === 1} w={170}>
-        <p className="text-[11px] font-semibold text-[#0e2343]">Chest X-ray in progress</p>
-        <p className="text-[10.5px] text-slate-500">Study goes straight to 1Rad cloud PACS</p>
+        <p className="text-[11px] font-semibold text-[#12203A]">Chest X-ray in progress</p>
+        <p className="text-[10.5px] text-[#5A6578]">Study goes straight to 1Rad cloud PACS</p>
       </Card>
       <Card pos={[-0.3, 2.45, 0.4]} show={phase >= 3 && phase < 5} w={240}>
-        <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-sky-700"><span className="h-1.5 w-1.5 rounded-full bg-[#1599db]" />1Rad Vita · draft ready</p>
-        <div className="relative h-16 overflow-hidden rounded-lg bg-[#0e2343]">
+        <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-sky-700"><span className="h-1.5 w-1.5 rounded-full bg-[#2F5D8A]" />1Rad Vita · draft ready</p>
+        <div className="relative h-16 overflow-hidden rounded-lg bg-[#12203A]">
           <div className="absolute left-[18%] top-[18%] h-[62%] w-[26%] rounded-full border border-white/30" />
           <div className="absolute left-[56%] top-[18%] h-[62%] w-[26%] rounded-full border border-white/30" />
-          <div className={`absolute left-[58%] top-[52%] h-[24%] w-[18%] rounded-md border-2 border-[#1ea99b] transition-opacity duration-700 ${phase >= 2 ? "opacity-100" : "opacity-0"}`} />
-          <span className="absolute right-1.5 top-1 rounded bg-[#1ea99b] px-1 text-[9px] font-semibold text-white">Possible opacity</span>
+          <div className={`absolute left-[58%] top-[52%] h-[24%] w-[18%] rounded-md border-2 border-[#0E7A70] transition-opacity duration-700 ${phase >= 2 ? "opacity-100" : "opacity-0"}`} />
+          <span className="absolute right-1.5 top-1 rounded bg-[#0E7A70] px-1 text-[9px] font-semibold text-white">Possible opacity</span>
         </div>
-        <p className={`mt-1.5 text-[10.5px] leading-snug text-slate-600 transition-opacity duration-500 ${phase >= 3 ? "opacity-100" : "opacity-0"}`}>
-          <span className="font-semibold text-[#0e2343]">Draft impression:</span> patchy opacity, right lower zone, suggestive of consolidation. Clinical correlation advised.
+        <p className={`mt-1.5 text-[10.5px] leading-snug text-[#3D4A5F] transition-opacity duration-500 ${phase >= 3 ? "opacity-100" : "opacity-0"}`}>
+          <span className="font-semibold text-[#12203A]">Draft impression:</span> patchy opacity, right lower zone, suggestive of consolidation. Clinical correlation advised.
         </p>
       </Card>
       <Card pos={[2.2, 2.35, 0.6]} show={phase >= 4} w={200}>
-        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0e2343]"><FileText className="h-3.5 w-3.5 text-[#1ea99b]" />{phase >= 5 ? "Report sent to 1HMS" : "Radiologist reviewed and signed"}</p>
-        <p className="mt-0.5 text-[10.5px] text-slate-500">{phase >= 5 ? "Dr. Kumar sees it on the patient's record" : "Dr. Mehta edited one line and signed"}</p>
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#12203A]"><FileText className="h-3.5 w-3.5 text-[#0E7A70]" />{phase >= 5 ? "Report sent to 1HMS" : "Radiologist reviewed and signed"}</p>
+        <p className="mt-0.5 text-[10.5px] text-[#5A6578]">{phase >= 5 ? "Dr. Kumar sees it on the patient's record" : "Dr. Mehta edited one line and signed"}</p>
       </Card>
     </group>
   );
@@ -777,8 +777,8 @@ export default function StoryScene({ screen, onPick }: { screen: Screen; onPick:
         gl={{ antialias: false, alpha: false, powerPreference: "high-performance", stencil: false }}
       >
         <PerformanceMonitor onIncline={() => setDpr(Math.min(1.75, window.devicePixelRatio))} onDecline={() => { setDpr(1); setLow(true); }} flipflops={2} onFallback={() => { setDpr(1); setLow(true); }} />
-        <color attach="background" args={["#f9fbfb"]} />
-        <fog attach="fog" args={["#f9fbfb", 16, 40]} />
+        <color attach="background" args={["#F5F3EE"]} />
+        <fog attach="fog" args={["#F5F3EE", 16, 40]} />
         <Ticker clock={clock} screen={screen} />
         <Director clock={clock} pointer={pointer} />
         <Lighting />

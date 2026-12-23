@@ -2,8 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Providers } from "./providers";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import "@fontsource-variable/bricolage-grotesque";
-import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/newsreader";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "@fontsource/ibm-plex-sans-devanagari/400.css";
+import "@fontsource/ibm-plex-sans-devanagari/500.css";
 import LayoutWrapper from "./layout-wrapper";
 import { SiteContentProvider } from "@/components/SiteContentProvider";
 import { digits, getSiteContent, type SiteContact } from "@/lib/siteContent";
@@ -69,7 +75,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1ea99b",
+  themeColor: "#0E7A70",
 };
 
 // Sitewide entity schema (NEX-9) — every page shares one @id so Google/AI crawlers resolve

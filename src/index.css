@@ -9,17 +9,18 @@
 @layer base {
   :root {
     /* Typography */
-    --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
-    --heading-weight: 600;
+    /* Direction B (Dec 2026): Newsreader headings, IBM Plex Sans text, Plex Mono for figures and labels. */
+    --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
+    --heading-weight: 500;
     --body-weight: 400;
     --tracking-tight: -0.02em;
     --tracking-loose: 0.08em;
 
   /* Brand palette (HSL numbers only for Tailwind compatibility) */
-    --brand-navy: 219 65% 16%;
-    --brand-teal: 174 70% 39%;
+    --brand-navy: 219 53% 15%;
+    --brand-teal: 174 79% 27%;
     --brand-sky: 198 82% 47%;
     --brand-iris: 257 64% 64%;
     --brand-blush: 14 84% 63%;
@@ -35,7 +36,7 @@
     --neutral-900: 222 47% 11%;
 
     /* System tokens consumed by Tailwind */
-    --background: var(--neutral-50);
+    --background: 43 24% 95%;
     --foreground: var(--neutral-900);
 
     --card: 0 0% 100%;
@@ -76,7 +77,7 @@
   /* Typography colour system */
   --text-heading: var(--brand-navy);
   --text-body: var(--neutral-900);
-  --text-body-secondary: var(--neutral-700);
+  --text-body-secondary: 217 22% 30%;
   --text-muted: var(--neutral-500);
   --text-accent: var(--brand-teal);
 
@@ -194,20 +195,12 @@
   .main-site-wrapper {
     min-height: 100vh;
     padding-top: 4.5rem;
-    background-color: #f9fbfb;
+    background-color: #F5F3EE;
   }
 
-  @media (min-width: 768px) {
-    .main-site-wrapper {
-      padding-top: 7.5rem;
-    }
-  }
 
   /* The notice bar (CMS → Site content) sits inside the fixed header, above the menu. */
   .main-site-wrapper.has-notice { padding-top: 6.75rem; }
-  @media (min-width: 768px) {
-    .main-site-wrapper.has-notice { padding-top: 9.75rem; }
-  }
 
   h1,
   h2,

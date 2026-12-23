@@ -44,8 +44,8 @@ function Points({ title, items }: { title: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
     <>
-      <h2 className="mt-8 font-display text-xl font-semibold text-[#0e2343]">{title}</h2>
-      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate-700">{items.map((d) => <li key={d}>{d}</li>)}</ul>
+      <h2 className="mt-8 font-display text-xl font-medium text-[#12203A]">{title}</h2>
+      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[#2B3850]">{items.map((d) => <li key={d}>{d}</li>)}</ul>
     </>
   );
 }
@@ -53,21 +53,21 @@ function Points({ title, items }: { title: string; items: string[] }) {
 function Role({ job }: { job: CareerJob }) {
   return (
     <div>
-      <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#12857a]">{[job.team, job.jobTypeLabel].filter(Boolean).join(" · ")}</p>
-      <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] text-[#0e2343] sm:text-4xl">{job.title}</h1>
-      <p className="mt-2 text-slate-500">{jobMeta(job, true)}</p>
-      <p className="mt-5 text-lg leading-relaxed text-slate-700">{job.summary}</p>
+      <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0E7A70]">{[job.team, job.jobTypeLabel].filter(Boolean).join(" · ")}</p>
+      <h1 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-[#12203A] sm:text-4xl">{job.title}</h1>
+      <p className="mt-2 text-[#5A6578]">{jobMeta(job, true)}</p>
+      <p className="mt-5 text-lg leading-relaxed text-[#2B3850]">{job.summary}</p>
       {(job.pay || job.startsText) && (
         <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-          {job.pay && <div><dt className="text-slate-500">Stipend or salary</dt><dd className="font-semibold text-[#0e2343]">{job.pay}</dd></div>}
-          {job.startsText && <div><dt className="text-slate-500">Starts</dt><dd className="font-semibold text-[#0e2343]">{job.startsText}</dd></div>}
+          {job.pay && <div><dt className="text-[#5A6578]">Stipend or salary</dt><dd className="font-semibold text-[#12203A]">{job.pay}</dd></div>}
+          {job.startsText && <div><dt className="text-[#5A6578]">Starts</dt><dd className="font-semibold text-[#12203A]">{job.startsText}</dd></div>}
         </dl>
       )}
       <Points title="What you'll do" items={job.duties} />
       <Points title="What we look for" items={job.requirements} />
       <Points title="Nice to have" items={job.niceToHave} />
       {job.skills.length > 0 && (
-        <div className="mt-6 flex flex-wrap gap-2">{job.skills.map((s) => <span key={s} className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-600">{s}</span>)}</div>
+        <div className="mt-6 flex flex-wrap gap-2">{job.skills.map((s) => <span key={s} className="rounded-full bg-[#ECE8DF] px-3 py-1 text-sm text-[#3D4A5F]">{s}</span>)}</div>
       )}
     </div>
   );
@@ -83,14 +83,14 @@ export default async function CareerRolePage({ params }: { params: { slug: strin
       {job && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", ...jobPosting(job, SITE_URL) }) }} />}
       <AnalyticsTracker title={job ? `Careers: ${job.title}` : "Careers: general application"} />
       <div className="mx-auto max-w-[1100px] px-5 sm:px-8 lg:px-12">
-        <Link href="/careers" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#12857a] hover:text-[#0e2343]"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> All roles</Link>
+        <Link href="/careers" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0E7A70] hover:text-[#12203A]"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> All roles</Link>
         <div className="mt-6 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             {job ? <Role job={job} /> : (
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#12857a]">Careers</p>
-                <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.02em] text-[#0e2343] sm:text-4xl">Send a general application</h1>
-                <p className="mt-5 text-lg leading-relaxed text-slate-700">
+                <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0E7A70]">Careers</p>
+                <h1 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-[#12203A] sm:text-4xl">Send a general application</h1>
+                <p className="mt-5 text-lg leading-relaxed text-[#2B3850]">
                   No open role fits, but you want to build software that hospitals rely on? Send your résumé and tell us what you&apos;d bring.
                   We read every application and keep it in mind when a role opens.
                 </p>

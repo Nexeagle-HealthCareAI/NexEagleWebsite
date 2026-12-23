@@ -30,28 +30,28 @@ const GROUPS: { key: Member["group"]; title: string }[] = [
 function Person({ m }: { m: Member }) {
   return (
     <li className="group">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#e8f5f3,#eef2f8)]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-transparent">
         {m.image ? (
           <Image src={m.image} alt={m.name} fill sizes="(min-width: 1024px) 280px, 45vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
         ) : (
-          <span className="absolute inset-0 grid place-items-center font-display text-5xl font-semibold text-[#12857a]/70">
+          <span className="absolute inset-0 grid place-items-center font-display text-5xl font-medium text-[#0E7A70]/70">
             {m.name.split(" ").slice(-2).map((w) => w[0]).join("")}
           </span>
         )}
       </div>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div>
-          <p className="font-display text-lg font-semibold leading-tight text-[#0e2343]">{m.name}</p>
-          <p className="mt-0.5 text-sm font-medium text-[#12857a]">{m.role}</p>
+          <p className="font-display text-lg font-medium leading-tight text-[#12203A]">{m.name}</p>
+          <p className="mt-0.5 text-sm font-medium text-[#0E7A70]">{m.role}</p>
         </div>
         {m.linkedin && (
-          <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`} className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-[#0a66c2] hover:text-[#0a66c2]">
+          <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`} className="grid h-9 w-9 shrink-0 place-items-center rounded-[4px] border border-[#D9D4CA] text-[#5A6578] transition-colors hover:border-[#0a66c2] hover:text-[#0a66c2]">
             <Linkedin className="h-4 w-4" />
           </a>
         )}
       </div>
-      {m.credential !== m.role && <p className="mt-1 text-sm text-slate-500">{m.credential}</p>}
-      <p className="mt-2 text-[0.95rem] leading-relaxed text-slate-600">{m.focus}</p>
+      {m.credential !== m.role && <p className="mt-1 text-sm text-[#5A6578]">{m.credential}</p>}
+      <p className="mt-2 text-[0.95rem] leading-relaxed text-[#3D4A5F]">{m.focus}</p>
     </li>
   );
 }
@@ -74,9 +74,9 @@ export default function TeamPage({ only, title, intro }: { only?: Member["group"
         const people = TEAM.filter((m) => m.group === g.key);
         if (!people.length) return null;
         return (
-          <section key={g.key} className="border-t border-slate-200/70 bg-white py-16 sm:py-20" aria-labelledby={`g-${g.key}`}>
-            <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-              <h2 id={`g-${g.key}`} className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#0e2343] sm:text-3xl">{g.title}</h2>
+          <section key={g.key} className="border-t border-[#D9D4CA] py-16 sm:py-20" aria-labelledby={`g-${g.key}`}>
+            <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+              <h2 id={`g-${g.key}`} className="font-display text-2xl font-medium tracking-[-0.02em] text-[#12203A] sm:text-3xl">{g.title}</h2>
               <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
                 {people.map((m) => <Person key={m.name} m={m} />)}
               </ul>
@@ -87,17 +87,17 @@ export default function TeamPage({ only, title, intro }: { only?: Member["group"
 
       {!only && (
         <>
-          <section id="why" className="scroll-mt-20 bg-[#f6f8fb] py-20 sm:py-28" aria-labelledby="why-title">
-            <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#12857a]">Why NexEagle</p>
-              <h2 id="why-title" className="mt-3 max-w-3xl font-display text-[2.2rem] font-bold leading-[1.04] tracking-[-0.03em] text-[#0e2343] sm:text-5xl">Hospital software that fits how Indian hospitals really work</h2>
-              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">Most hospital software asks your staff to change how they work. NexEagle starts from your OPD, wards and counters, and takes the paperwork off them.</p>
+          <section id="why" className="scroll-mt-20 bg-[#F5F3EE] py-20 sm:py-28" aria-labelledby="why-title">
+            <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#0E7A70]">Why NexEagle</p>
+              <h2 id="why-title" className="mt-3 max-w-3xl font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#12203A] sm:text-5xl">Hospital software that fits how Indian hospitals really work</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#3D4A5F]">Most hospital software asks your staff to change how they work. NexEagle starts from your OPD, wards and counters, and takes the paperwork off them.</p>
               <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {REASONS.map(({ Icon, title, body }, i) => (
-                  <Reveal as="li" key={title} delay={(i % 4) * 0.06} className="rounded-[20px] border border-slate-200 bg-white p-6">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#1ea99b]/10 text-[#12857a]"><Icon className="h-5 w-5" /></span>
-                    <h3 className="mt-4 font-display text-lg font-bold leading-snug text-[#0e2343]">{title}</h3>
-                    <p className="mt-1.5 leading-relaxed text-slate-600">{body}</p>
+                  <Reveal as="li" key={title} delay={(i % 4) * 0.06} className="border-t border-[#12203A] pt-6">
+                    <span className="grid h-11 w-11 place-items-center rounded-md border border-[#D9D4CA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
+                    <h3 className="mt-4 font-display text-lg font-medium leading-snug text-[#12203A]">{title}</h3>
+                    <p className="mt-1.5 leading-relaxed text-[#3D4A5F]">{body}</p>
                   </Reveal>
                 ))}
               </ul>

@@ -46,7 +46,7 @@ const Culture = () => {
               Made for makers.
             </h2>
             
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+            <p className="text-xl text-[#3D4A5F] max-w-3xl mx-auto">
               We create an environment where talented people can do their best work.
             </p>
           </div>
@@ -56,20 +56,20 @@ const Culture = () => {
             {perks.map((perk, index) => (
               <div 
                 key={index}
-                className="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-slate-300 hover:shadow-lg transition-all duration-300"
+                className="p-8 rounded-lg bg-[#ECE8DF] border border-[#E4DFD5] hover:border-[#C9C2B4] transition-all duration-300"
               >
-                <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-md bg-white border border-[#D9D4CA] flex items-center justify-center mb-4">
                   <span className="text-2xl">{perk.icon}</span>
                 </div>
                 
                 <h3 className="text-lg font-bold text-slate-900 mb-2">{perk.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{perk.description}</p>
+                <p className="text-[#3D4A5F] text-sm leading-relaxed">{perk.description}</p>
               </div>
             ))}
           </div>
 
           {/* Culture Principles */}
-          <div className="p-10 rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 text-white">
+          <div className="p-10 rounded-3xl bg-[#ECE8DF] text-white">
             <h3 className="text-2xl font-bold mb-8 text-center">How We Work</h3>
             
             <div className="grid md:grid-cols-2 gap-8">

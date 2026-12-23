@@ -11,10 +11,10 @@ export const NAV: NavGroup[] = [
     links: [
       { name: "Vita AI agents", line: "The AI agent across every product", href: "/ai", dot: "bg-[#0e2343]" },
       { name: "1HMS", line: "Hospital management and EMR", href: "/solutions/1hms", dot: "bg-[#1ea99b]" },
-      { name: "1Rad", line: "Cloud PACS and AI reporting", href: "/solutions/1rad", dot: "bg-[#1599db]" },
+      { name: "1Rad", line: "Cloud PACS and AI reporting", href: "/solutions/1rad", dot: "bg-[#2F5D8A]" },
       { name: "Doctor Dekho", line: "Patients find and book your clinic", href: "/solutions/doctor-dekho", dot: "bg-[#e8774f]" },
-      { name: "1Lab", line: "Lab information system", href: "/solutions/1lab", dot: "bg-[#8a6fe0]" },
-      { name: "1Pharma", line: "Pharmacy and inventory", href: "/solutions/1pharma", dot: "bg-[#22a559]" },
+      { name: "1Lab", line: "Lab information system", href: "/solutions/1lab", dot: "bg-[#0E7A70]" },
+      { name: "1Pharma", line: "Pharmacy and inventory", href: "/solutions/1pharma", dot: "bg-[#0E7A70]" },
       { name: "All products", line: "See how they fit together", href: "/products" },
     ],
   },
