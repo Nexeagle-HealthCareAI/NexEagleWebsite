@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SCREENS } from "@/components/site/RealScreen";
 import AudiencePage, { type AudienceConfig } from "@/components/site/AudiencePage";
 import { ScribeDemo } from "@/components/site/ProductDemos";
 import { pageMetadata } from "@/lib/cmsPageText";
@@ -29,6 +30,7 @@ const c: AudienceConfig = {
   sub: "Vita drafts your notes and prescriptions for you to check and sign. Patients find and book you on Doctor Dekho, and follow-ups are remembered for you.",
   points: ["You sign every prescription", "Works for a single clinic", "English and Hindi"],
   agentTitle: "1HMS Vita",
+  screen: SCREENS.consult,
   demo: <ScribeDemo />,
   pose: { src: "/assets/vita/vita-coffee.webp", w: 538, h: 640, alt: "Vita with a cup of coffee" },
   changesTitle: "What changes in your OPD",

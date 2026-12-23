@@ -3,11 +3,12 @@ import Link from "next/link";
 import { DOCTORDEKHO_URL } from "@/lib/site";
 import { getSiteContent, homeNumbers, liveSites } from "@/lib/siteContent";
 import { WHATSAPP_DEFAULT, WHATSAPP_URL } from "@/lib/nav";
+import RealScreen, { SCREENS } from "@/components/site/RealScreen";
 
 // Homepage, Direction B ("editorial", Dec 2026): serif headings, numbered sections, ruled lists and tables instead of
 // rows of icon cards, Vita beside the words. Server components: every word is in the first HTML for search engines and
 // AI crawlers. Figures, customers and contact details come from the CMS (Manage Website → Site content). The OPD screen
-// in the hero is an example and says so, until the team's real screenshots replace it.
+// in the hero is a real 1HMS screenshot with demo patients.
 
 export const wrap = "mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10";
 const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
@@ -57,37 +58,12 @@ export async function HeroA() {
         </div>
 
         <figure className="relative m-0 lg:col-span-5 lg:col-start-8" data-md="skip">
-          <div className="border border-[#D9D4CA] bg-white p-5 sm:p-6" aria-label="Example: a 1HMS OPD screen">
-            <div className="flex items-baseline justify-between border-b border-[#E4DFD5] pb-3">
-              <strong className="text-[15px] font-medium text-[#12203A]">1HMS · OPD today</strong>
-              <span className={`${mono} text-[#5A6578]`}>EXAMPLE</span>
-            </div>
-            <dl className="grid grid-cols-3 border-b border-[#E4DFD5]">
-              {[["Booked by Vita", "38"], ["Waiting", "6"], ["Bills ready", "21"]].map(([k, v], i) => (
-                <div key={k} className={`py-3 ${i > 0 ? "border-l border-[#E4DFD5] pl-4" : ""}`}>
-                  <dt className={`${mono} text-[#5A6578]`}>{k}</dt>
-                  <dd className="font-display text-[2rem] leading-none text-[#12203A]">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <ul>
-              {[
-                ["A-14", "Token A-14 checked in from the booking", "Vitals recorded. Notes drafted while the doctor talks."],
-                ["Rx", "Prescription draft waiting for the doctor", "The doctor reads, edits and signs. Nothing goes out unsigned."],
-                ["1Rad", "Chest X-ray report drafted in 1Rad", "Waiting for the radiologist to review and sign."],
-              ].map(([tag, t, s]) => (
-                <li key={t} className="grid grid-cols-[3.5rem_1fr] gap-3 border-b border-[#E4DFD5] py-3 last:border-0">
-                  <span className={`${mono} pt-0.5 text-[#0E7A70]`}>{tag}</span>
-                  <span>
-                    <span className="block text-[15px] font-medium text-[#12203A]">{t}</span>
-                    <span className="block text-sm text-[#5A6578]">{s}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+          <div className="border border-[#D9D4CA] bg-white">
+            <p className={`${mono} flex items-baseline justify-between border-b border-[#E4DFD5] px-4 py-2.5 text-[#5A6578]`}><span className="text-[#12203A]">1HMS · OPD today</span><span>REAL SCREEN · DEMO PATIENTS</span></p>
+            <RealScreen s={SCREENS.opd} priority sizes="(min-width: 1024px) 560px, 100vw" />
           </div>
           <Image src="/assets/vita/vita-present.webp" alt="" width={753} height={760} sizes="110px" priority className="pointer-events-none absolute -left-[122px] bottom-10 hidden h-auto w-[106px] lg:block" />
-          <figcaption className={`${mono} mt-3 text-[#5A6578]`}>Fig. 1 · The OPD queue in 1HMS, as reception sees it (example)</figcaption>
+          <figcaption className={`${mono} mt-3 text-[#5A6578]`}>Fig. 1 · The OPD queue in 1HMS, as reception sees it. Patient names are demo data.</figcaption>
         </figure>
       </div>
     </section>

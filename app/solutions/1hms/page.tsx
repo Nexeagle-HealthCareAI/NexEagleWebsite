@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SCREENS } from "@/components/site/RealScreen";
 import { HMS_APP_URL } from "@/lib/site";
 import { BarChart3, BedDouble, CalendarClock, FileSignature, FlaskConical, Languages, Mic, Pill, Receipt, ShieldCheck, Stethoscope, BellRing } from "lucide-react";
 import { EXPORT_ANSWER, PRICE_INCLUDES, PRICES } from "@/lib/pricing";
@@ -36,6 +37,7 @@ const c: ProductConfig = {
   points: ["Set up and taught on site", "English and Hindi", "Data hosted in India"],
   price: { label: PRICES.hms.label, per: PRICES.hms.per, note: PRICES.hms.note, amount: PRICES.hms.amount, includes: PRICE_INCLUDES },
   agentTitle: "1HMS Vita",
+  screen: SCREENS.consult,
   demo: <ScribeDemo />,
   modulesTitle: "Everything a hospital day needs, in one place",
   modulesIntro: "Start with OPD and billing, and switch on IPD, lab, radiology and pharmacy when you are ready. Every module shares the same patient record.",

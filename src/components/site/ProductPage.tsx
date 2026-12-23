@@ -1,4 +1,5 @@
 import Image from "next/image";
+import RealScreen, { screenNote, screenTag, type Screen } from "./RealScreen";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
@@ -20,6 +21,8 @@ export type ProductConfig = {
   points: string[];
   agentTitle: string;
   demo: React.ReactNode;
+  /** A real product screenshot (demo patients); replaces the drawn example when set. */
+  screen?: Screen;
   modulesTitle: string;
   modulesIntro: string;
   modules: { Icon: LucideIcon; title: string; body: string }[];
@@ -134,13 +137,20 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
         </div>
         <figure className="mx-auto m-0 grid max-w-[1280px] gap-6 px-5 pb-20 sm:px-8 lg:grid-cols-12 lg:px-10" data-md="skip">
           <figcaption className="order-2 flex flex-col justify-between gap-6 lg:order-1 lg:col-span-4">
-            <span className="font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]">Fig. 1 · {c.agentTitle} at work. An example screen, not a real patient.</span>
+            <span className="font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]">{c.screen ? `Fig. 1 · ${c.screen.caption} ${screenNote(c.screen)}` : `Fig. 1 · ${c.agentTitle} at work. An example screen, not a real patient.`}</span>
             <Image src={c.pose.src} alt={c.pose.alt} width={c.pose.w} height={c.pose.h} sizes="120px" className="hidden h-auto w-[112px] lg:block" />
           </figcaption>
-          <div className="order-1 border border-[#D9D4CA] bg-white p-4 sm:p-6 lg:order-2 lg:col-span-7 lg:col-start-6">
-            <p className="mb-4 flex items-baseline justify-between font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]"><span className="text-[#12203A]">{c.agentTitle}</span><span>EXAMPLE</span></p>
-            {c.demo}
-          </div>
+          {c.screen ? (
+            <div className="order-1 border border-[#D9D4CA] bg-white lg:order-2 lg:col-span-7 lg:col-start-6">
+              <p className="flex items-baseline justify-between border-b border-[#E4DFD5] px-4 py-2.5 font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]"><span className="text-[#12203A]">{c.agentTitle}</span><span>{screenTag(c.screen)}</span></p>
+              <RealScreen s={c.screen} priority />
+            </div>
+          ) : (
+            <div className="order-1 border border-[#D9D4CA] bg-white p-4 sm:p-6 lg:order-2 lg:col-span-7 lg:col-start-6">
+              <p className="mb-4 flex items-baseline justify-between font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]"><span className="text-[#12203A]">{c.agentTitle}</span><span>EXAMPLE</span></p>
+              {c.demo}
+            </div>
+          )}
         </figure>
       </section>
 
