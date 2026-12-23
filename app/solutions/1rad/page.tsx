@@ -30,10 +30,10 @@ const CENTRE_DAY: Step = {
   agent: "1Rad Vita",
   avatar: "/assets/vita/avatar-think.webp",
   title: "A referral walks in and the books stay straight",
-  body: "Front desk registers the patient against the referring doctor, the study goes to the right machine's worklist, and billing and referral credit are recorded on the spot.",
+  body: "Front desk registers the patient and the referring doctor, the study goes to the right machine's worklist, and the bill is made on the spot.",
   inn: { title: "Comes in", items: ["Referral from Dr. Ramesh", "Patient at the front desk", "CT chest ordered"] },
   vita: { title: "Vita does", items: ["Registers and bills the study", "Sends it to the CT worklist", "Credits the referring doctor"] },
-  out: { title: "Your team gets", items: ["Study waiting in PACS", "Referral tracked for payout", "Status on the operations board"] },
+  out: { title: "Your team gets", items: ["Study waiting in PACS", "Referring doctor on record", "Status on the operations board"] },
 };
 
 const REPORT_OUT: Step = {
@@ -68,7 +68,7 @@ const c: ProductConfig = {
     { Icon: Bot, title: "Ask RadAI", body: "Ask questions about a study or your centre's work in plain language, right inside 1Rad." },
     { Icon: Globe2, title: "Teleradiology", body: "Radiologists report securely from home or another city, on any device." },
     { Icon: LayoutDashboard, title: "Operations board", body: "Every patient from expected to arrived, scanned, reported and delivered, on one live board." },
-    { Icon: Users, title: "Referral management", body: "Track referring doctors, their patients and commission payouts, with no separate register." },
+    { Icon: Users, title: "Referring doctors", body: "Each study is linked to the doctor who referred it, so reports reach the right doctor." },
     { Icon: Receipt, title: "Imaging billing", body: "Invoices, TPA claims and collections recorded as studies are booked." },
     { Icon: Building2, title: "Multiple centres", body: "Run several branches and modalities from one central dashboard." },
     { Icon: Cable, title: "DICOM bridge", body: "Connects your existing DICOM machines to the cloud, so studies arrive without manual uploads." },
@@ -91,7 +91,6 @@ const c: ProductConfig = {
     { q: "Can we connect our existing CT, MRI and X-ray machines?", a: "Yes. 1Rad's DICOM bridge connects DICOM-capable machines to the cloud, so studies arrive automatically. We check your machines during the demo." },
     { q: "Can radiologists report from home?", a: "Yes. The viewer runs in the browser, so radiologists can open studies and sign reports from anywhere, which suits teleradiology." },
     { q: "Can we run several centres on one account?", a: "Yes. 1Rad supports multiple branches and modalities on one central dashboard." },
-    { q: "Does 1Rad track referrals and commissions?", a: "Yes. Each study is linked to its referring doctor, and referral credit and payouts are tracked for you." },
     { q: "Where are images stored?", a: "Studies and reports are stored encrypted on servers in India, with role-based access and a full audit trail." },
     { q: "Is there a desktop app?", a: "1Rad runs in the browser, and a desktop app is available for reporting workstations." },
     { q: "Can we take our studies and reports with us if we leave?", a: EXPORT_ANSWER },
