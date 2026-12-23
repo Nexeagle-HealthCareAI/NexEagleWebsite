@@ -56,6 +56,7 @@ const c: AudienceConfig = {
   ],
   proofTitle: "Running every day in hospitals in Kishanganj and Purnea",
   proof: ["sparsh", "glisan", "rk", "savitri"],
+  towns: [{ name: "Hospital software in Purnea", href: "/for/hospitals/purnea" }, { name: "Hospital software in Kishanganj", href: "/for/hospitals/kishanganj" }],
   faq: [
     { q: "Do you work with hospitals over 100 beds?", a: "Yes. 1HMS is built for hospitals and nursing homes of up to 100 beds, and there are enterprise plans for larger hospitals and hospital groups. Tell us your size and departments and we will suggest the right plan." },
     { q: "What if it doesn't work out for us?", a: "Start small, with one counter such as registration and billing, and add more only when your staff are comfortable. Our team is with you on go-live day and you keep a named contact after. Your hospital owns its records and can export them whenever you need, so you are never locked in." },

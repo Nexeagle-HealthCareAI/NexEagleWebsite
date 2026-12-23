@@ -1,3 +1,4 @@
+import { PRICING_ANSWER } from "./pricing";
 import type { SiteContent } from "@/lib/siteContent";
 // What Vita (the support assistant) can answer instantly. Written answers only, so every reply is
 // accurate and approved; anything Vita can't match is handed to the NexEagle team.
@@ -26,7 +27,7 @@ export const TOPICS: Topic[] = [
     id: "pricing",
     label: "Pricing",
     keywords: ["price", "pricing", "cost", "charges", "fees", "plan", "subscription", "kitna", "rate", "budget", "afford"],
-    answer: "Pricing depends on what you switch on (1HMS, 1Rad, 1Lab, 1Pharma), the size of your hospital or centre, and the number of users. The team shares a clear quote after a short call, with no surprise charges for setup or training.",
+    answer: PRICING_ANSWER,
     link: { text: "Ask for a quote", href: "/contact" },
     next: ["demo", "golive"],
   },

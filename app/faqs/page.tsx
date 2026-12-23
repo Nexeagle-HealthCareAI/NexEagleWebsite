@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PRICING_ANSWER } from "@/lib/pricing";
 import { shareMeta } from "@/lib/seo";
 import PageHero from "@/components/site/PageHero";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
@@ -44,9 +45,9 @@ const PRODUCT_GROUPS: { title: string; intro: string; items: { q: string; a: str
     title: "Pricing, setup and support",
     intro: "What it costs and how we work with you.",
     items: [
-      { q: "How much does NexEagle cost?", a: "Pricing depends on the products you use, the size of your hospital or centre and the number of users. We share a clear quote after a short call, with setup and training included in the plan we agree." },
+      { q: "How much does NexEagle cost?", a: PRICING_ANSWER },
       { q: "How do we get help after go-live?", a: "Every live hospital has a named support contact, and you can reach our team any time through Vita Customer Support on this website, WhatsApp or phone." },
-      { q: "Who owns our data?", a: "You do. Your hospital owns its patient and billing records; NexEagle processes them on your behalf, hosted in India, and you can export them when you need to." },
+      { q: "Who owns our data?", a: "You do. Your hospital owns its patient and billing records; NexEagle processes them on your behalf, hosted in India, and you can export all of them whenever you ask, including if you stop using NexEagle." },
     ],
   },
 ];

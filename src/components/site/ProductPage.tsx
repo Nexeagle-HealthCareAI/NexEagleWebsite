@@ -30,6 +30,8 @@ export type ProductConfig = {
   faq: { q: string; a: string }[];
   schema: { name: string; category: string; description: string };
   analyticsTitle: string;
+  /** A published price, shown as a ruled band under the hero and as a schema offer. */
+  price?: { label: string; per: string; note: string; amount?: number; gst?: boolean; includes: string[] };
   /** The live app customers sign in to, if this product has its own. */
   app?: string;
 };
@@ -66,6 +68,7 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
         operatingSystem: "Web",
         url,
         description: c.schema.description,
+        ...(c.price?.amount ? { offers: { "@type": "Offer", price: c.price.amount, priceCurrency: "INR", description: `${c.price.per}, plus GST. ${c.price.note}` } } : {}),
         areaServed: { "@type": "Country", name: "India" },
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
@@ -140,6 +143,23 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
           </div>
         </figure>
       </section>
+
+      {c.price && (
+        <section className="border-t border-[#D9D4CA] bg-[#ECE8DF]" aria-labelledby="price-title">
+          <div className="mx-auto grid max-w-[1280px] gap-8 px-5 py-12 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
+            <div className="lg:col-span-4">
+              <p className={`${mono} uppercase text-[#0E7A70]`}>Price</p>
+              <h2 id="price-title" className="mt-3 font-display text-[2.6rem] font-medium leading-none text-[#12203A] sm:text-[3.2rem]">
+                {c.price.label} <span className="text-[1.3rem] text-[#3D4A5F] sm:text-[1.5rem]">{c.price.gst === false ? c.price.per : `${c.price.per}, plus GST`}</span>
+              </h2>
+              <p className="mt-4 text-[#3D4A5F]">{c.price.note}</p>
+            </div>
+            <ul className="border-t border-[#12203A] lg:col-span-7 lg:col-start-6">
+              {c.price.includes.map((i) => <li key={i} className="border-b border-[#C9C2B4] py-3 text-[#12203A]">{i}</li>)}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Modules */}
       <section className="border-t border-[#D9D4CA] py-20 sm:py-24" aria-labelledby="mods-title">

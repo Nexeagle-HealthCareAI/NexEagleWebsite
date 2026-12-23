@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HMS_APP_URL } from "@/lib/site";
 import { BarChart3, BedDouble, CalendarClock, FileSignature, FlaskConical, Languages, Mic, Pill, Receipt, ShieldCheck, Stethoscope, BellRing } from "lucide-react";
+import { EXPORT_ANSWER, PRICE_INCLUDES, PRICES } from "@/lib/pricing";
 import ProductPage, { type ProductConfig } from "@/components/site/ProductPage";
 import { STEPS } from "@/lib/journeySteps";
 import { ScribeDemo } from "@/components/site/ProductDemos";
@@ -33,6 +34,7 @@ const c: ProductConfig = {
   h1: "Hospital management software and EMR for Indian hospitals",
   sub: "OPD, IPD, prescriptions, lab and radiology orders, pharmacy and billing on one patient record. 1HMS Vita handles the typing, so your doctors and staff spend their time on patients.",
   points: ["Set up and taught on site", "English and Hindi", "Data hosted in India"],
+  price: { label: PRICES.hms.label, per: PRICES.hms.per, note: PRICES.hms.note, amount: PRICES.hms.amount, includes: PRICE_INCLUDES },
   agentTitle: "1HMS Vita",
   demo: <ScribeDemo />,
   modulesTitle: "Everything a hospital day needs, in one place",
@@ -61,6 +63,8 @@ const c: ProductConfig = {
     { name: "Doctor Dekho", href: "/solutions/doctor-dekho", line: "Patients find you, book and arrive with their details" },
   ],
   faq: [
+    { q: "What is 1HMS?", a: "1HMS is NexEagle's hospital management software and EMR for hospitals, nursing homes and clinics in India. OPD, IPD, prescriptions, lab and radiology orders, pharmacy and billing run on one patient record, and 1HMS Vita drafts the notes and prescriptions for the doctor to sign." },
+    { q: "How much does 1HMS cost?", a: `1HMS costs ${PRICES.hms.label} ${PRICES.hms.per}, plus GST, for hospitals and nursing homes of up to 100 beds. On-site setup, data move and training are included. Larger hospitals get an enterprise quote.` },
     { q: "Is 1HMS suitable for small hospitals and nursing homes?", a: "Yes. 1HMS is built for small and mid-sized hospitals, nursing homes and clinics in India. You can start with OPD and billing and add IPD, lab, radiology and pharmacy as you grow." },
     { q: "Does the AI write prescriptions without the doctor?", a: "No. 1HMS Vita drafts notes and the prescription from the consultation, but the doctor always reviews, edits and signs before anything reaches the patient." },
     { q: "Can my staff use 1HMS in Hindi?", a: "Yes. 1HMS works in English and Hindi, and we train your staff in either language." },
@@ -68,6 +72,7 @@ const c: ProductConfig = {
     { q: "Do you help us set it up?", a: "Yes. Our team visits your hospital, configures doctors, services and rates, brings in your existing data, trains every role on site and supports you after go-live." },
     { q: "Does 1HMS help with NABH?", a: "1HMS keeps the records, checklists and audit trails that NABH assessors look for, which makes preparing for accreditation easier. Accreditation itself is granted to the hospital by NABH." },
     { q: "Where is our data stored?", a: "Clinical and billing data is hosted in India, handled in line with the DPDP Act 2023, and protected with role-based access, encryption and an audit trail." },
+    { q: "Can we take our data with us if we leave?", a: EXPORT_ANSWER },
   ],
   schema: {
     name: "NexEagle 1HMS",
