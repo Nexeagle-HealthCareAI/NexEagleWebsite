@@ -49,4 +49,4 @@ export default function PageHero({
 
 export const btnPrimary = "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-xl bg-[#0e2343] px-6 font-semibold text-white transition-[background-color,transform] hover:bg-[#13305c] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
 export const btnSecondary = "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-xl border border-slate-300 bg-white px-6 font-semibold text-[#0e2343] transition-[border-color,transform] hover:border-[#0e2343] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
-export const WHATSAPP = (msg: string) => `https://wa.me/918074906808?text=${encodeURIComponent(msg)}`;
+export { WHATSAPP_URL as WHATSAPP } from "@/lib/nav";

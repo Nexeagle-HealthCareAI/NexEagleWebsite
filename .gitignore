@@ -43,3 +43,11 @@ public/swe-worker-*.js.map
 
 # Retired images moved out of public/ (safe to delete)
 _to_delete/
+
+# Markdown copies of every page, made by scripts/build-markdown.mjs after next build
+/public/index.md
+/public/sitemap.md
+/public/*.md
+/public/solutions/
+/public/for/
+/public/guides/

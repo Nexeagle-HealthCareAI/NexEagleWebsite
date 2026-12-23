@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight, Linkedin, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { APPS } from "@/lib/site";
 import { NAV, WHATSAPP_DEFAULT, type NavLink } from "@/lib/nav";
-import { CUSTOMERS } from "@/lib/customers";
+import { getSiteContent, liveSites, telHref } from "@/lib/siteContent";
 import TrackingChoicesLink from "./TrackingChoicesLink";
 
 // Redesign A (Dec 2026): the footer is built from the same groups as the top menu (src/lib/nav.ts),
@@ -18,13 +18,13 @@ const COLS: { title: string; links: NavLink[] }[] = [
   { title: "Legal", links: [{ name: "Privacy policy", href: "/privacy" }, { name: "Terms of service", href: "/terms" }] },
 ];
 
-const HOSPITALS = CUSTOMERS.filter((c) => !c.type.toLowerCase().includes("diagnos")).length;
-const CENTRES = CUSTOMERS.length - HOSPITALS;
-
 const ring = "rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
 const linkCls = `text-[0.95rem] text-slate-400 transition-colors hover:text-white ${ring}`;
 
-export default function Footer() {
+// Customers, the count and the contact details come from the CMS (Manage Website → Site content).
+export default async function Footer() {
+  const { customers, contact } = await getSiteContent();
+  const live = liveSites(customers);
   return (
     <footer className="bg-[#0a1a33] text-slate-300">
       <div className="mx-auto max-w-[1320px] px-5 pb-8 pt-16 sm:px-8 lg:px-12">
@@ -41,15 +41,15 @@ export default function Footer() {
 
             <p className="mt-6 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-sm text-slate-300">
               <span className="h-2 w-2 rounded-full bg-[#1ea99b]" aria-hidden />
-              Live in {HOSPITALS} hospitals and {CENTRES === 1 ? "a diagnostic centre" : `${CENTRES} diagnostic centres`} in Bihar
+              Live in {live.words} in Bihar
             </p>
 
             <ul className="mt-6 space-y-3">
-              <li><a href="tel:+918074906808" className={`inline-flex items-center gap-2.5 ${linkCls}`}><Phone className="h-4 w-4" />+91 80749 06808</a></li>
+              <li><a href={telHref(contact.phone)} className={`inline-flex items-center gap-2.5 ${linkCls}`}><Phone className="h-4 w-4" />{contact.phone}</a></li>
               <li><a href={WHATSAPP_DEFAULT} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2.5 ${linkCls}`}><MessageCircle className="h-4 w-4" />WhatsApp us</a></li>
-              <li><a href="mailto:info@nexeagle.com" className={`inline-flex items-center gap-2.5 ${linkCls}`}><Mail className="h-4 w-4" />info@nexeagle.com</a></li>
-              <li><a href="https://linkedin.com/company/nexeagle" target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2.5 ${linkCls}`}><Linkedin className="h-4 w-4" />LinkedIn</a></li>
-              <li className="inline-flex items-center gap-2.5 text-[0.95rem] text-slate-400"><MapPin className="h-4 w-4" />Kolkata, West Bengal, India</li>
+              <li><a href={`mailto:${contact.email}`} className={`inline-flex items-center gap-2.5 ${linkCls}`}><Mail className="h-4 w-4" />{contact.email}</a></li>
+              {contact.linkedin && <li><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2.5 ${linkCls}`}><Linkedin className="h-4 w-4" />LinkedIn</a></li>}
+              <li className="inline-flex items-center gap-2.5 text-[0.95rem] text-slate-400"><MapPin className="h-4 w-4" />{contact.office}</li>
             </ul>
           </div>
 

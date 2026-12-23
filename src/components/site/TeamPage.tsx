@@ -4,7 +4,8 @@ import { Bot, Building2, HeartHandshake, Languages, Layers, Linkedin, MapPin, Sh
 import PageHero, { btnPrimary, btnSecondary } from "./PageHero";
 import { Reveal } from "./Motion";
 import { TEAM, type Member } from "@/lib/team";
-import { ClientsStrip, ClosingCTA } from "@/components/home-v2/Sections";
+import { ClientsStrip } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 
 // The reasons below came from the old /why page, folded into this one (redesign A, Dec 2026);

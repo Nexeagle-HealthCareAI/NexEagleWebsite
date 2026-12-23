@@ -26,6 +26,7 @@ const CHAT_NEEDS_PROXY = CHAT_API_ORIGIN.startsWith("http:");
 // 'self' covers https on this origin; the WebSocket to this origin is listed too, because older
 // Safari does not count wss: as 'self'.
 const SITE_HOST = (process.env.NEXT_PUBLIC_SITE_URL || "https://nexeagle.com").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+const SITE_ORIGIN = (process.env.NEXT_PUBLIC_SITE_URL || "https://nexeagle.com").replace(/\/+$/, "");
 const CHAT_CONNECT_SRC = CHAT_NEEDS_PROXY
   ? `wss://${SITE_HOST} ws://${SITE_HOST}`
   : `${CHAT_API_ORIGIN} ${CHAT_API_ORIGIN.replace(/^https:/, "wss:")}`;
@@ -73,6 +74,18 @@ const nextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
+      // Markdown copies (scripts/build-markdown.mjs): plain UTF-8 text, kept out of search results,
+      // each pointing to its HTML page as the canonical one. Later rules win for the same header.
+      ...['/:a.md', '/:a/:b.md'].map((source) => ({
+        source,
+        headers: [
+          { key: 'Content-Type', value: 'text/markdown; charset=utf-8' },
+          { key: 'X-Robots-Tag', value: 'noindex, follow' },
+          { key: 'Link', value: `<${SITE_ORIGIN}${source.replace('.md', '')}>; rel="canonical"` },
+        ],
+      })),
+      { source: '/index.md', headers: [{ key: 'Link', value: `<${SITE_ORIGIN}/>; rel="canonical"` }] },
+      { source: '/sitemap.md', headers: [{ key: 'Link', value: `<${SITE_ORIGIN}/sitemap.xml>; rel="alternate"` }] },
     ];
   },
   // Every old patient-portal URL permanently redirects to the same path on Doctor Dekho. KEEP THESE

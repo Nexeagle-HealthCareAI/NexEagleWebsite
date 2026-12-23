@@ -4,20 +4,24 @@ import CareersClient from "./careers-client";
 import PageHero from "@/components/site/PageHero";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { pageMetadata } from "@/lib/cmsPageText";
+import { getOpenJobs } from "@/lib/careers";
+import { SITE_URL } from "@/lib/site";
+
+const DESCRIPTION = "Jobs and internships at NexEagle, in Kolkata or remote. Build the software hospitals in Bihar use every day, and apply online with your résumé.";
 
 const baseMetadata: Metadata = {
-  title: { absolute: "Careers at NexEagle: AI and Marketing Jobs | NexEagle" },
-  description: "Open roles at NexEagle: AI Engineer and Digital Marketing Specialist, in Kolkata or remote. Build software used every day in hospitals in Bihar.",
+  title: { absolute: "Careers at NexEagle: Jobs and Internships | NexEagle" },
+  description: DESCRIPTION,
   keywords: [
     "careers at nexeagle",
-    "software development jobs",
+    "healthcare software jobs",
     "AI engineer openings",
-    "digital marketing vacancy",
+    "digital marketing internship",
     "work at nexeagle",
     "medical software developer jobs"
   ],
   alternates: { canonical: "/careers" },
-  ...shareMeta("/careers", "Careers at NexEagle: AI and Marketing Jobs | NexEagle", "Open roles at NexEagle: AI Engineer and Digital Marketing Specialist, in Kolkata or remote. Build software used every day in hospitals in Bihar."),
+  ...shareMeta("/careers", "Careers at NexEagle: Jobs and Internships | NexEagle", DESCRIPTION),
 };
 
 // The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
@@ -25,37 +29,30 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/careers", baseMetadata);
 }
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    ...[
-      { t: "AI Engineer", d: "Build Vita, NexEagle's healthcare AI agents: the clinical scribe, workflow automation in 1HMS and radiology report drafting in 1Rad. Python, LLMs, RAG; 2-4 years." },
-      { t: "Digital Marketing Specialist", d: "Grow NexEagle among hospitals and diagnostic centres in India through SEO, content, LinkedIn and performance campaigns; 1-3 years B2B SaaS." },
-    ].map((j) => ({
-      "@type": "JobPosting",
-      title: j.t,
-      description: j.d,
-      datePosted: "2026-10-01",
-      employmentType: "FULL_TIME",
-      hiringOrganization: { "@type": "Organization", name: "NexEagle", sameAs: "https://nexeagle.com", logo: "https://nexeagle.com/assets/logo.webp" },
-      jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Kolkata", addressRegion: "West Bengal", addressCountry: "IN" } },
-      jobLocationType: "TELECOMMUTE",
-      applicantLocationRequirements: { "@type": "Country", name: "India" },
-    })),
-    {
-      "@type": "AboutPage",
-      "@id": "https://nexeagle.com/careers#webpage",
-      "url": "https://nexeagle.com/careers",
-      "name": "Careers at NexEagle - Join the NexEaglians",
-      "description": "Open roles at NexEagle: AI Engineer and Digital Marketing Specialist, in Kolkata or remote. Build software used every day in hospitals in Bihar.",
-      "isPartOf": {
-        "@id": "https://nexeagle.com/#website"
-      }
-    }
-  ]
-};
+// Roles come from the CMS (Manage Website → Careers); the page is rebuilt at most every two minutes.
+export const revalidate = 120;
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const jobs = await getOpenJobs();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      // JobPosting goes on each role's own page only, as Google asks; this page lists them.
+      ...(jobs && jobs.length > 0 ? [{
+        "@type": "ItemList",
+        "@id": `${SITE_URL}/careers#roles`,
+        itemListElement: jobs.map((j, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/careers/${j.slug}`, name: j.title })),
+      }] : []),
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/careers#webpage`,
+        url: `${SITE_URL}/careers`,
+        name: "Careers at NexEagle",
+        description: DESCRIPTION,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+      },
+    ],
+  };
   return (
     <main>
       <script
@@ -70,7 +67,7 @@ export default function CareersPage() {
         intro="Small team, real hospitals, real impact. What you build is used every day by doctors, radiologists and reception staff in Bihar and beyond. Based in Kolkata, with remote roles."
         pose={{ src: "/assets/vita/vita-coffee.webp", w: 538, h: 640, alt: "Vita with a cup of coffee" }}
       />
-      <CareersClient />
+      <CareersClient jobs={jobs} />
     </main>
   );
 }

@@ -203,6 +203,12 @@
     }
   }
 
+  /* The notice bar (CMS → Site content) sits inside the fixed header, above the menu. */
+  .main-site-wrapper.has-notice { padding-top: 6.75rem; }
+  @media (min-width: 768px) {
+    .main-site-wrapper.has-notice { padding-top: 9.75rem; }
+  }
+
   h1,
   h2,
   h3,

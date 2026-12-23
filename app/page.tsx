@@ -3,7 +3,8 @@ import HomeFAQ from "@/components/home-v2/HomeFAQ";
 import { ClosingA, GoLiveAndData, HeroA, StartWhereYouWork, StatsBand, VitaAgentsA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL, DOCTORDEKHO_URL } from "@/lib/site";
-import { ENTITY_SUMMARY, FAQ } from "@/lib/homeContent";
+import { ENTITY_SUMMARY } from "@/lib/homeContent";
+import { getSiteContent } from "@/lib/siteContent";
 import { pageMetadata } from "@/lib/cmsPageText";
 
 // Server component: every section is in the initial HTML for search engines and AI crawlers;
@@ -53,7 +54,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const ORG = { "@id": `${SITE_URL}/#organization` };
 
-const jsonLd = {
+// The questions and answers come from the CMS (Manage Website → Site content → Questions and answers).
+const homeJsonLd = (faqs: { q: string; a: string }[]) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -114,12 +116,14 @@ const jsonLd = {
     {
       "@type": "FAQPage",
       "@id": `${SITE_URL}/#faq`,
-      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
   ],
-};
+});
 
-export default function HomePage() {
+export default async function HomePage() {
+  const faqs = (await getSiteContent()).faqs;
+  const jsonLd = homeJsonLd(faqs);
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -129,7 +133,7 @@ export default function HomePage() {
       <StartWhereYouWork />
       <VitaAgentsA />
       <GoLiveAndData />
-      <HomeFAQ />
+      <HomeFAQ items={faqs} />
       <ClosingA />
     </main>
   );

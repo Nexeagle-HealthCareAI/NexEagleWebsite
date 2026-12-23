@@ -9,7 +9,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, MessageCircle, Phone, X } from "lucide-react";
-import { STARTERS, TOPICS, matchTopic, type Topic } from "@/lib/vitaKnowledge";
+import { STARTERS, TOPICS, liveAnswer, matchTopic, type Topic } from "@/lib/vitaKnowledge";
+import { useSiteContent } from "@/components/SiteContentProvider";
+import { telHref } from "@/lib/siteContent";
 
 const LiveChat = lazy(() => import("./LiveChat"));
 // Same name as KEY_CHAT_ACTIVE in LiveChat.tsx. Not imported, so the chat code stays out of the first load.
@@ -17,10 +19,11 @@ const KEY_CHAT_ACTIVE = "nex_eagle_chat_active";
 
 type Msg = { id: number; from: "vita" | "me"; text: string; topic?: Topic; handoff?: boolean };
 
-const WA = (m: string) => `https://wa.me/918074906808?text=${encodeURIComponent(m)}`;
+const WA = (m: string) => `/whatsapp?text=${encodeURIComponent(m)}`;
 const byId = (id: string) => TOPICS.find((t) => t.id === id)!;
 
 export default function VitaSupport() {
+  const content = useSiteContent();
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [team, setTeam] = useState(false); // team chat visible
@@ -87,7 +90,7 @@ export default function VitaSupport() {
     setMsgs((xs) => [...xs, { id: ++idRef.current, from: "me", text: q }]);
     setDraft("");
     const hit = topic ?? matchTopic(q);
-    if (hit) reply({ from: "vita", text: hit.answer, topic: hit, handoff: hit.id === "support" });
+    if (hit) reply({ from: "vita", text: liveAnswer(hit, content), topic: hit, handoff: hit.id === "support" });
     else reply({ from: "vita", text: "I don't have a ready answer for that one. Our team can help: chat with them here, or reach them on WhatsApp or by phone.", handoff: true });
   };
 
@@ -194,7 +197,7 @@ export default function VitaSupport() {
                       <div className="mt-2.5 flex flex-wrap gap-2">
                         <button onClick={toTeam} className="inline-flex items-center gap-1.5 rounded-full bg-[#0e2343] px-3 py-1.5 text-sm font-semibold text-white"><MessageCircle className="h-4 w-4" /><span className="text-white">Chat with the team</span></button>
                         <a href={WA("Hi NexEagle, I have a question.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-[#25d366] px-3 py-1.5 text-sm font-semibold text-[#073b1f]">WhatsApp</a>
-                        <a href="tel:+918074906808" className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 text-sm font-semibold text-[#0e2343]"><Phone className="h-3.5 w-3.5" />Call</a>
+                        <a href={telHref(content.contact.phone)} className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-3 py-1.5 text-sm font-semibold text-[#0e2343]"><Phone className="h-3.5 w-3.5" />Call</a>
                       </div>
                     )}
                   </div>

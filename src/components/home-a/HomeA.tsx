@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Building2, Milestone, ScanLine, ShieldCheck, Stethoscope, User, Users } from "lucide-react";
 import { DOCTORDEKHO_URL } from "@/lib/site";
-import { CUSTOMERS } from "@/lib/customers";
+import { getSiteContent, homeNumbers, liveSites } from "@/lib/siteContent";
 import { WHATSAPP_DEFAULT, WHATSAPP_URL } from "@/lib/nav";
 
 // Homepage, redesign A ("Clinical calm", Dec 2026). Server components: every word is in the
@@ -16,7 +16,14 @@ const btnLight = `inline-flex min-h-12 items-center justify-center rounded-xl bo
 const card = "rounded-[20px] border border-slate-200 bg-white";
 
 
-export function HeroA() {
+export async function HeroA() {
+  const { customers } = await getSiteContent();
+  const live = liveSites(customers);
+  const towns = Array.from(new Set(customers.filter((c) => !c.type.toLowerCase().includes("diagnos")).map((c) => c.place).filter(Boolean)));
+  const NUM = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const count = (n: number, one: string, many: string) => (n === 1 ? `one ${one}` : `${NUM[n] ?? n} ${many}`);
+  const hospitalsLine = `${count(live.hospitals, "hospital", "hospitals")}${towns.length ? ` in ${towns.length === 1 ? towns[0] : `${towns.slice(0, -1).join(", ")} and ${towns[towns.length - 1]}`}` : ""}`;
+  const centresLine = live.centres === 0 ? "" : live.centres === 1 ? ", and a diagnostic centre" : `, and ${count(live.centres, "diagnostic centre", "diagnostic centres")}`;
   return (
     <section className="relative -mt-[4.5rem] bg-[#f6f8fb] pt-[4.5rem]" aria-labelledby="hero-title">
       <div className={`${wrap} grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-14`}>
@@ -36,11 +43,11 @@ export function HeroA() {
             <a href={WHATSAPP_DEFAULT} target="_blank" rel="noopener noreferrer" data-track="hero_whatsapp" className={btnLight}>Ask on WhatsApp</a>
           </div>
           <p className="text-sm text-slate-600">
-            Running every day in four hospitals in Kishanganj and Purnea, and a diagnostic centre. Data hosted in India.
+            Running every day in {hospitalsLine}{centresLine}. Data hosted in India.
           </p>
         </div>
 
-        <div className={`${card} flex flex-col gap-3.5 p-5 shadow-[0_24px_60px_-30px_rgba(14,35,67,0.35)] sm:p-6`} aria-label="Example: a 1HMS OPD screen">
+        <div className={`${card} flex flex-col gap-3.5 p-5 shadow-[0_24px_60px_-30px_rgba(14,35,67,0.35)] sm:p-6`} aria-label="Example: a 1HMS OPD screen" data-md="skip">
           <div className="flex items-center justify-between">
             <strong className="text-[15px] text-[#0e2343]">1HMS · OPD today</strong>
             <span className="text-xs text-slate-500">example</span>
@@ -72,15 +79,13 @@ export function HeroA() {
   );
 }
 
-export function StatsBand() {
-  const stats = [
-    ["10,000+", "patients served on 1HMS"],
-    ["15,000+", "patients served on 1Rad"],
-    ["4 + 1", "hospitals and a diagnostic centre live in Bihar"],
-  ];
+// The figures come from the CMS (Manage Website → Site content → Numbers); live sites are counted from the customers.
+export async function StatsBand() {
+  const stats = homeNumbers(await getSiteContent()).map((n) => [n.value, n.label] as const);
+  if (stats.length === 0) return null;
   return (
     <section aria-label="NexEagle in numbers" className="border-y border-slate-200 bg-white">
-      <dl className={`${wrap} grid gap-6 py-9 sm:grid-cols-3`}>
+      <dl className={`${wrap} grid gap-6 py-9 ${stats.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : stats.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
         {stats.map(([n, l]) => (
           <div key={l} className="flex flex-col-reverse">
             <dt className="text-slate-600">{l}</dt>
@@ -219,7 +224,8 @@ export function GoLiveAndData() {
   );
 }
 
-export function ClosingA() {
+export async function ClosingA() {
+  const { contact } = await getSiteContent();
   return (
     <section className="bg-[#0e2343] text-white" aria-labelledby="closing-title">
       <div className={`${wrap} grid items-center gap-8 py-16 sm:py-20 lg:grid-cols-[1.3fr_1fr]`}>
@@ -240,7 +246,7 @@ export function ClosingA() {
             data-track="cta_whatsapp"
             className={`inline-flex min-h-12 items-center justify-center rounded-xl border border-[#5c7395] px-6 font-semibold text-white ${ring}`}
           >
-            WhatsApp +91 80749 06808
+            WhatsApp {contact.whatsapp}
           </a>
         </div>
         <div className="border-t border-white/15 pt-6 lg:col-span-2">

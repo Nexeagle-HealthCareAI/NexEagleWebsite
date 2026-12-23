@@ -5,7 +5,7 @@ import PageHero, { btnPrimary, btnSecondary } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Motion";
 import LegalPage from "@/components/site/LegalPage";
 import LegalCards from "@/components/site/LegalCards";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { CERTS, SECURITY } from "@/lib/legal/security";
 import { SITE_URL } from "@/lib/site";

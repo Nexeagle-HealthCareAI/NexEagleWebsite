@@ -3,10 +3,11 @@ import Image from "next/image";
 import { ArrowRight, Check, ChevronRight, MapPin } from "lucide-react";
 import { AgentCard } from "@/components/home-v2/AgentsSection";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL } from "@/lib/site";
-import { CUSTOMERS, type CustomerId } from "@/lib/customers";
+import { type CustomerId } from "@/lib/customers";
+import { getSiteContent } from "@/lib/siteContent";
 import { Reveal, Float } from "./Motion";
 import { btnPrimary, btnSecondary, WHATSAPP } from "./PageHero";
 
@@ -33,7 +34,8 @@ export type AudienceConfig = {
   analyticsTitle: string;
 };
 
-export default function AudiencePage({ c }: { c: AudienceConfig }) {
+export default async function AudiencePage({ c }: { c: AudienceConfig }) {
+  const CUSTOMERS = (await getSiteContent()).customers;
   const url = `${SITE_URL}/for/${c.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -57,7 +59,7 @@ export default function AudiencePage({ c }: { c: AudienceConfig }) {
       { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     ],
   };
-  const sites = c.proof.map((id) => CUSTOMERS.find((x) => x.id === id)!).filter(Boolean);
+  const sites = c.proof.map((id) => CUSTOMERS.find((x) => x.id === id)).filter((x): x is (typeof CUSTOMERS)[number] => Boolean(x));
 
   return (
     <main>

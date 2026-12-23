@@ -5,7 +5,7 @@ import { Check } from "lucide-react";
 import PageHero, { btnPrimary, btnSecondary } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Motion";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/cmsPageText";

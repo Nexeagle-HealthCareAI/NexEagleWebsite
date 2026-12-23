@@ -4,6 +4,7 @@ import ContactClient from "./contact-client";
 import PageHero from "@/components/site/PageHero";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { pageMetadata } from "@/lib/cmsPageText";
+import { digits, getSiteContent } from "@/lib/siteContent";
 
 const baseMetadata: Metadata = {
   title: { absolute: "Book a Demo of NexEagle Hospital Software | NexEagle" },
@@ -20,11 +21,17 @@ const baseMetadata: Metadata = {
 };
 
 // The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
+// The phone and email in the description follow the CMS (Manage Website → Site content → Contact details).
 export async function generateMetadata(): Promise<Metadata> {
-  return pageMetadata("/contact", baseMetadata);
+  const { contact } = await getSiteContent();
+  const description = `Book a demo of 1HMS hospital software, 1Rad cloud PACS, 1Lab or 1Pharma. Call or WhatsApp ${contact.phone}, or email ${contact.email}.`;
+  return pageMetadata("/contact", {
+    ...baseMetadata, description,
+    ...shareMeta("/contact", "Book a Demo of NexEagle Hospital Software | NexEagle", description),
+  });
 }
 
-const structuredData = {
+const structuredData = (phone: string, email: string) => ({
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "mainEntity": {
@@ -33,19 +40,20 @@ const structuredData = {
     "url": "https://nexeagle.com",
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+918074906808",
-      "email": "info@nexeagle.com",
+      "telephone": `+${digits(phone)}`,
+      "email": email,
       "contactType": "customer service",
       "availableLanguage": ["English", "Hindi"],
       "areaServed": "IN"
     }
   }
-};
+});
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { contact } = await getSiteContent();
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(contact.phone, contact.email)) }} />
       <AnalyticsTracker title="NexEagle Contact - Consult Our Team" />
       <PageHero
         crumb="Contact"

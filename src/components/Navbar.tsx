@@ -9,6 +9,7 @@ import { ArrowUpRight, ChevronDown, Menu, Stethoscope, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { APPS, DOCTORDEKHO_URL } from "@/lib/site";
 import { NAV, type NavGroup, type NavLink } from "@/lib/nav";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
 
@@ -102,6 +103,7 @@ export default function Navbar() {
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
 
+  const { notice } = useSiteContent();
   // Close the phone menu on navigation and lock page scroll while it is open.
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
@@ -111,6 +113,18 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      {notice.on && (
+        <div className="flex h-9 items-center justify-center bg-[#0e2343] px-4 text-center text-sm text-white" role="region" aria-label="Notice">
+          <p className="truncate !text-white">
+            {notice.text}
+            {notice.link && notice.linkText && (
+              notice.link.startsWith("/")
+                ? <Link href={notice.link} className={cn("ml-2 font-semibold text-[#5fd6c9] underline-offset-2 hover:underline", focusRing)}>{notice.linkText} →</Link>
+                : <a href={notice.link} target="_blank" rel="noopener noreferrer" className={cn("ml-2 font-semibold text-[#5fd6c9] underline-offset-2 hover:underline", focusRing)}>{notice.linkText} →</a>
+            )}
+          </p>
+        </div>
+      )}
       <div className="border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
       <nav className="mx-auto flex h-[4.5rem] max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12" aria-label="Main">
         <Link href="/" aria-label="NexEagle home" className={cn("rounded-lg", focusRing)}>
@@ -179,7 +193,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-white lg:hidden"
+            className={cn("fixed inset-x-0 bottom-0 overflow-y-auto bg-white lg:hidden", notice.on ? "top-[6.75rem]" : "top-[4.5rem]")}
           >
             <motion.div
               initial="hidden"

@@ -5,23 +5,27 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/instrument-sans";
 import LayoutWrapper from "./layout-wrapper";
+import { SiteContentProvider } from "@/components/SiteContentProvider";
+import { digits, getSiteContent, type SiteContact } from "@/lib/siteContent";
 import { SITE_URL, DOCTORDEKHO_URL, IS_PRODUCTION_SITE } from "@/lib/site";
+import { TEAM } from "@/lib/team";
 import "./globals.css";
 
 
 const DESCRIPTION =
-  "NexEagle builds modern, AI-powered healthcare software for hospitals & clinics: 1HMS EMR, 1Rad Cloud PACS, 1Lab LIS diagnostics, and 1Pharma inventory systems.";
+  "Hospital software for India with Vita AI agents: 1HMS hospital management and EMR, 1Rad cloud PACS, 1Lab, 1Pharma and Doctor Dekho patient booking.";
+const DEFAULT_TITLE = "NexEagle: AI Hospital Software for India";
 
 export const metadata: Metadata = {
   title: {
-    default: "NexEagle — AI-Powered Healthcare Operating System",
+    default: DEFAULT_TITLE,
     template: "%s | NexEagle"
   },
   description: DESCRIPTION,
-  keywords: ["NexEagle", "1HMS", "1Rad", "1Lab", "1Pharma", "Healthcare software", "EMR", "Cloud PACS", "LIS diagnostics"],
+  keywords: ["NexEagle", "1HMS", "1Rad", "1Lab", "1Pharma", "Doctor Dekho", "hospital management software", "EMR", "cloud PACS", "LIS"],
   metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: "NexEagle — AI-Powered Healthcare Operating System",
+    title: DEFAULT_TITLE,
     description: DESCRIPTION,
     url: SITE_URL,
     siteName: "NexEagle",
@@ -38,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexEagle — AI-Powered Healthcare Operating System",
+    title: DEFAULT_TITLE,
     description: DESCRIPTION,
     images: ["/og/home.png"],
     creator: "@nexeagle",
@@ -72,7 +76,8 @@ export const viewport: Viewport = {
 // "NexEagle" to a single, consistent, verifiable entity rather than re-deriving it per page.
 // Doctor Dekho (the patient portal) is its own entity on its own origin and points back here as
 // its parent; subOrganization is the reverse link.
-const organizationSchema = {
+// Contact details come from the CMS (Manage Website → Site content → Contact details).
+const organizationSchema = (contact: SiteContact) => ({
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
@@ -93,40 +98,46 @@ const organizationSchema = {
     "Pharmacy management software",
   ],
   areaServed: { "@type": "Country", name: "India" },
+  address: { "@type": "PostalAddress", addressLocality: contact.office.split(",")[0].trim(), ...(contact.office.split(",")[1] ? { addressRegion: contact.office.split(",")[1].trim() } : {}), addressCountry: "IN" },
+  founder: TEAM.filter((m) => m.group === "Founding team").map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role, ...(m.linkedin ? { sameAs: [m.linkedin] } : {}) })),
   subOrganization: {
     "@type": "Organization",
     "@id": `${DOCTORDEKHO_URL}/#organization`,
     name: "Doctor Dekho",
     url: DOCTORDEKHO_URL,
   },
-  sameAs: ["https://linkedin.com/company/nexeagle"],
+  sameAs: contact.linkedin ? [contact.linkedin] : [],
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+91-8074906808",
-    email: "info@nexeagle.com",
+    telephone: `+${digits(contact.phone)}`,
+    email: contact.email,
     contactType: "customer service",
     areaServed: "IN",
   },
-};
+});
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const content = await getSiteContent();
   return (
     <html lang="en-IN">
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema(content.contact)) }}
         />
+
       </head>
       <body className="min-h-screen bg-white">
         <Providers>
           <Toaster />
           <Sonner />
-          <LayoutWrapper>{children}</LayoutWrapper>
+          <SiteContentProvider value={content}>
+            <LayoutWrapper>{children}</LayoutWrapper>
+          </SiteContentProvider>
         </Providers>
       </body>
     </html>

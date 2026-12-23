@@ -50,5 +50,6 @@ export const NAV: NavGroup[] = [
   },
 ];
 
-export const WHATSAPP_URL = (msg: string) => `https://wa.me/918074906808?text=${encodeURIComponent(msg)}`;
+// WhatsApp links go through /whatsapp, which sends the visitor on to the number published in the CMS.
+export const WHATSAPP_URL = (msg: string) => `/whatsapp?text=${encodeURIComponent(msg)}`;
 export const WHATSAPP_DEFAULT = WHATSAPP_URL("Hi NexEagle, I have a question about your hospital software.");

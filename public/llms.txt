@@ -2,13 +2,16 @@
 
 > NexEagle is an Indian healthcare AI company. Its Vita AI agents help patients find the right doctor, book appointments and reach the clinic (on Doctor Dekho); automate the hospital workflow in 1HMS, its hospital management software and EMR; and in 1Rad, its cloud PACS, run AI vision analysis on scans and draft radiology reports for the radiologist to sign. 1Lab (LIS) and 1Pharma (pharmacy) share the same patient record.
 
+Every page on this site is also available as plain Markdown: add .md to its address, or use https://nexeagle.com/index.md for the homepage. The full list of Markdown pages, with a one-line summary of each, is at https://nexeagle.com/sitemap.md.
+
 Key facts:
 - Products: 1HMS (hospital management software / HMIS / EMR), 1Rad (cloud PACS, DICOM viewer, AI radiology reporting, teleradiology), 1Lab (laboratory information system), 1Pharma (pharmacy and inventory), Doctor Dekho (patient app: find a doctor, book, directions).
 - AI agents: Vita for patients (symptom-based doctor matching, booking, WhatsApp confirmation, directions); 1HMS Vita (check-in from booking, OPD queue, AI scribe for notes and prescriptions, orders to lab/radiology/pharmacy, billing, follow-up reminders); 1Rad Vita (AI vision analysis, findings marked on the image, first-draft structured reports).
 - A qualified clinician always reviews and signs anything the AI drafts.
-- Built for small and mid-sized hospitals, clinics and diagnostic centres in India; English and Hindi; on-site setup and staff training.
+- Built for hospitals and nursing homes of up to 100 beds, clinics and diagnostic centres in India, with enterprise plans for larger hospitals; English and Hindi; on-site setup and staff training.
 - Data hosted in India, aligned with the Digital Personal Data Protection Act, 2023; role-based access, encryption, audit trail.
 - Live at Sparsh Hospital (Kishanganj, Bihar), Glisan Super Speciality Hospital, RK Multispeciality Hospital and Savitri Nursing Home (Purnea, Bihar), and AG Smart Scan Diagnostic Centre.
+- Office: Kolkata, West Bengal, India.
 - Contact: info@nexeagle.com, +91 80749 06808.
 
 ## Products
@@ -42,5 +45,5 @@ Key facts:
 - [Security and trust](https://nexeagle.com/security): where data is hosted, who can see it, audit trails, AI sign-off and the DPDP Act 2023
 - [FAQs](https://nexeagle.com/faqs)
 - [Team](https://nexeagle.com/team): the doctors and engineers behind NexEagle
-- [Careers](https://nexeagle.com/careers)
+- [Careers](https://nexeagle.com/careers): open jobs and internships, each with its own page and online application
 - [Contact and demo booking](https://nexeagle.com/contact)
