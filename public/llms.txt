@@ -45,5 +45,5 @@ Key facts:
 - [Security and trust](https://nexeagle.com/security): where data is hosted, who can see it, audit trails, AI sign-off and the DPDP Act 2023
 - [FAQs](https://nexeagle.com/faqs)
 - [Team](https://nexeagle.com/team): the doctors and engineers behind NexEagle
-- [Careers](https://nexeagle.com/careers)
+- [Careers](https://nexeagle.com/careers): open jobs and internships, each with its own page and online application
 - [Contact and demo booking](https://nexeagle.com/contact)

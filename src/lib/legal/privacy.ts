@@ -1,6 +1,6 @@
 import type { LegalSection } from "./types";
 
-export const PRIVACY_UPDATED = "November 30, 2026";
+export const PRIVACY_UPDATED = "December 23, 2026";
 
 export const PRIVACY: LegalSection[] = [
     {
@@ -149,6 +149,28 @@ export const PRIVACY: LegalSection[] = [
         {
           subtitle: "Your Choice",
           text: "Our own website analytics is on by default. Choose \"Decline\" in the notice, or \"Tracking choices\" in the site footer, to switch it off for that website in that browser; this also deletes the visit identifier. Google Analytics on Doctor Dekho works the other way round: it stays off until you choose \"Accept\", and \"Decline\" or \"Tracking choices\" switches it off again. nexeagle.com and Doctor Dekho each keep their own choice."
+        }
+      ]
+    },
+    {
+      id: "job-applications",
+      title: "Job and Internship Applications",
+      content: [
+        {
+          subtitle: "What We Collect",
+          text: "When you apply through nexeagle.com/careers we receive what you enter in the form: your name, email, phone number and city, and, where the role asks for them, your college, course and graduation year, links to your LinkedIn, GitHub or portfolio, when you could start, your answers to the role's questions, your motivation letter, and your résumé or letter files. We also note the page you applied from and the time."
+        },
+        {
+          subtitle: "Why We Use It",
+          text: "Only to consider you for the role you applied for and for similar roles at NexEagle, and to contact you about your application. The legal basis is your consent, given in the form. We send you one email to confirm that your application has arrived."
+        },
+        {
+          subtitle: "Who Can See It",
+          text: "Your application is kept in NexEagle's own content system. Only the members of our team who handle hiring can open it, and your files are never on a public link. People named to hear about new applications for a role receive an email with your name and city only; your contact details and files stay in the system."
+        },
+        {
+          subtitle: "How Long We Keep It",
+          text: "Applications, their files and the team's notes on them are deleted 12 months after the role closes. A general application, sent without a role, is deleted 12 months after we receive it. You can ask us to delete your application sooner, or to correct it, by writing to info@nexeagle.com."
         }
       ]
     },

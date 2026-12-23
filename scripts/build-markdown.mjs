@@ -110,7 +110,8 @@ function main() {
   const pages = [];
   for (const file of htmlFiles(APP)) {
     const route = routeOf(file);
-    if (SKIP.has(route)) continue;
+    // Roles come and go between builds (CMS → Careers), so only the careers list gets a Markdown copy.
+    if (SKIP.has(route) || route.startsWith("/careers/")) continue;
     const html = readFileSync(file, "utf8");
     const canonical = meta(html, /<link rel="canonical" href="([^"]+)"/);
     if (!canonical) continue; // only canonical pages get a copy
