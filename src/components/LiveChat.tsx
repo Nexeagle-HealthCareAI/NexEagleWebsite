@@ -45,7 +45,7 @@ const RETRY_EVERY_MS = 30000;       // after the automatic reconnect gives up
 type ServerMessage = {
   messageId?: string;
   sessionId?: string;
-  senderType: string;           // "Guest" | "Agent"
+  senderType: string;           // "Guest" | "Agent" | "Vita" (an AI reply the team sent through Claude)
   messageText: string;
   sentAt: string;
 };
@@ -533,7 +533,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
               const firstOfRun = i === 0 || messages[i - 1].senderType !== m.senderType;
               return (
                 <div key={m.messageId ?? m.localId ?? `m-${i}`} className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
-                  {!mine && firstOfRun && <span className="mb-0.5 ml-1 text-[11px] font-medium text-slate-500">NexEagle Support</span>}
+                  {!mine && firstOfRun && <span className="mb-0.5 ml-1 text-[11px] font-medium text-slate-500">{m.senderType === "Vita" ? "Vita · AI assistant" : "NexEagle Support"}</span>}
                   <div
                     className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm leading-relaxed ${
                       mine ? "rounded-br-md bg-[#0e2343] text-white" : "rounded-bl-md border border-slate-200 bg-white text-slate-800"
