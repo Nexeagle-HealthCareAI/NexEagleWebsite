@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SCREENS } from "@/components/site/RealScreen";
 import AudiencePage, { type AudienceConfig } from "@/components/site/AudiencePage";
 import { LogList } from "@/components/home-v2/AgentsSection";
 import { pageMetadata } from "@/lib/cmsPageText";
@@ -38,6 +39,7 @@ const c: AudienceConfig = {
   sub: "Registration, OPD, wards, lab, radiology, pharmacy and billing work on the same patient record. Our team sets it up in your hospital and trains every role on site.",
   points: ["Up to 100 beds, and enterprise plans", "Set up and trained on site", "Data hosted in India"],
   agentTitle: "1HMS Vita",
+  screen: SCREENS.opd,
   demo: <LogList log={LOG} />,
   pose: { src: "/assets/vita/vita-present.webp", w: 753, h: 760, alt: "Vita presenting" },
   changesTitle: "What changes in your hospital",

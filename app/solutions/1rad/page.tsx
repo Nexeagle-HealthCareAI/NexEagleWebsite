@@ -6,6 +6,7 @@ import ProductPage, { type ProductConfig } from "@/components/site/ProductPage";
 import { STEPS, type Step } from "@/lib/journeySteps";
 import { RadDemo } from "@/components/home-v2/AgentsSection";
 import { pageMetadata } from "@/lib/cmsPageText";
+import { SCREENS } from "@/components/site/RealScreen";
 
 const TITLE = "Cloud PACS & AI Radiology Reporting | 1Rad by NexEagle";
 const DESCRIPTION =
@@ -57,6 +58,7 @@ const c: ProductConfig = {
   price: { label: PRICES.rad.label, per: PRICES.rad.per, note: PRICES.rad.note, amount: PRICES.rad.amount, includes: PRICE_INCLUDES },
   agentTitle: "1Rad Vita",
   demo: <RadDemo />,
+  screen: SCREENS.radViewer,
   modulesTitle: "Everything a diagnostic centre runs on",
   modulesIntro: "From the front desk to the signed report, for one centre or several branches, on one dashboard.",
   modules: [

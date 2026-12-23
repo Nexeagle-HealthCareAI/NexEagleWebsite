@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SCREENS } from "@/components/site/RealScreen";
 import AudiencePage, { type AudienceConfig } from "@/components/site/AudiencePage";
 import { RadDemo } from "@/components/home-v2/AgentsSection";
 import { pageMetadata } from "@/lib/cmsPageText";
@@ -29,6 +30,7 @@ const c: AudienceConfig = {
   sub: "1Rad keeps every study in a cloud PACS, drafts a structured first report for your radiologist to review and sign, and keeps referrals and billing straight.",
   points: ["Radiologist signs every report", "Read from the centre or from home", "X-ray, CT, MRI, ultrasound"],
   agentTitle: "1Rad Vita",
+  screen: SCREENS.radDashboard,
   demo: <RadDemo />,
   pose: { src: "/assets/vita/vita-think.webp", w: 466, h: 640, alt: "Vita thinking" },
   changesTitle: "What changes at your centre",

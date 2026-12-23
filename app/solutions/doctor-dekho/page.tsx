@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SCREENS } from "@/components/site/RealScreen";
 import { DOCTORDEKHO_URL } from "@/lib/site";
 import { BarChart3, BellRing, BookOpenCheck, Building2, CalendarCheck, ClipboardList, MapPin, MessageSquare, User } from "lucide-react";
 import ProductPage, { type ProductConfig } from "@/components/site/ProductPage";
@@ -47,6 +48,7 @@ const c: ProductConfig = {
   points: ["Booking from symptoms", "WhatsApp confirmation", "Bookings arrive in 1HMS"],
   price: { label: "Free", per: "to appear", gst: false, note: "No doctor or clinic pays to appear on Doctor Dekho.", includes: ["Your clinic page with doctors, specialties, timings and fees, set up by the team", "A WhatsApp confirmation, a reminder and directions for every patient who books"] },
   agentTitle: "Vita for patients",
+  screen: SCREENS.doctorDekho,
   demo: <BookingDemo />,
   app: DOCTORDEKHO_URL,
   modulesTitle: "From a patient's symptoms to a booked slot",
