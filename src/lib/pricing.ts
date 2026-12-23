@@ -2,7 +2,7 @@
 // added on top. Change the figures here and every page, FAQ, Vita answer and schema offer follows.
 export const PRICES = {
   hms: { product: "1HMS", amount: 12000, label: "₹12,000", per: "a year", note: "Hospitals and nursing homes of up to 100 beds. Larger hospitals get an enterprise quote." },
-  rad: { product: "1Rad", amount: 2000, label: "₹2,000", per: "a year", note: "For a diagnostic or imaging centre." },
+  rad: { product: "1Rad", amount: 25000, label: "₹25,000", per: "a year", note: "For a diagnostic or imaging centre." },
 } as const;
 
 export const PRICE_INCLUDES = ["On-site setup and data move", "Training for every role, in English or Hindi", "A named support contact after go-live", "Export of all your data whenever you ask, including if you leave"];

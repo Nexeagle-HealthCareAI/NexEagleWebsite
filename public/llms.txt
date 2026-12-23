@@ -13,7 +13,7 @@ Key facts:
 - Built for hospitals and nursing homes of up to 100 beds, clinics and diagnostic centres in India, with enterprise plans for larger hospitals; English and Hindi; on-site setup and staff training.
 - Data hosted in India, aligned with the Digital Personal Data Protection Act, 2023; role-based access, encryption, audit trail.
 - Live at Sparsh Hospital (Kishanganj, Bihar), Glisan Super Speciality Hospital, RK Multispeciality Hospital and Savitri Nursing Home (Purnea, Bihar), and AG Smart Scan Diagnostic Centre.
-- Prices: 1HMS ₹12,000 a year and 1Rad ₹2,000 a year, plus GST; setup and training included; enterprise quotes above 100 beds. Doctors pay nothing to appear on Doctor Dekho. Hospitals can export all of their data at any time.
+- Prices: 1HMS ₹12,000 a year and 1Rad ₹25,000 a year, plus GST; setup and training included; enterprise quotes above 100 beds. Doctors pay nothing to appear on Doctor Dekho. Hospitals can export all of their data at any time.
 - Office: Kolkata, West Bengal, India.
 - Contact: info@nexeagle.com, +91 80749 06808.
 
