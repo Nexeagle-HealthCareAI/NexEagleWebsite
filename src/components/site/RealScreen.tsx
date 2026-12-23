@@ -13,6 +13,7 @@ export const SCREENS = {
   vitals: { src: "/assets/screens/1hms-vitals.webp", w: 578, h: 610, alt: "The 1HMS vitals panel with blood pressure, heart rate, temperature, oxygen saturation, height, weight and BMI", caption: "Vitals in 1HMS, recorded by the nurse before the doctor sees the patient." },
   doctorDekho: { src: "/assets/screens/doctor-dekho-search.webp", w: 1140, h: 690, alt: "Doctor Dekho's search page with a symptom typed in and Purnea, Bihar chosen as the place", caption: "Doctor Dekho: patients search by symptom, doctor or hospital near them.", patients: false },
   radDashboard: { src: "/assets/screens/1rad-dashboard.webp", w: 1316, h: 890, alt: "The 1Rad dashboard for a diagnostic centre: patients, money billed and collected, unpaid bills, reports waiting and tests by scan type", caption: "The 1Rad dashboard: patients, bills, collections and reports waiting, by scan type.", patients: false },
+  radViewer: { src: "/assets/screens/1rad-viewer.webp", w: 1316, h: 914, alt: "The 1Rad image viewer showing a demo chest X-ray, with scroll, zoom, brightness, measure, arrow, keep and compare tools", caption: "The 1Rad viewer with a public sample chest X-ray. The name line is blurred." },
 } satisfies Record<string, Screen>;
 
 export default function RealScreen({ s, priority = false, sizes = "(min-width: 1024px) 720px, 100vw" }: { s: Screen; priority?: boolean; sizes?: string }) {
