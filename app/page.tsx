@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClosingA, GoLiveAndData, HeroA, LiveSites, StartWhereYouWork, StatsBand, VitaAgentsA } from "@/components/home-a/HomeA";
+import { ClosingA, GoLiveAndData, HeroA, LiveSites, OneRecord, StartWhereYouWork, StatsBand, VitaAgentsA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL, DOCTORDEKHO_URL } from "@/lib/site";
 import { ENTITY_SUMMARY } from "@/lib/homeContent";
@@ -130,6 +130,7 @@ export default async function HomePage() {
       <AnalyticsTracker title="NexEagle - AI-Powered Healthcare Operating System" />
       <HeroA />
       <StatsBand />
+      <OneRecord />
       <StartWhereYouWork />
       <VitaAgentsA />
       <GoLiveAndData />

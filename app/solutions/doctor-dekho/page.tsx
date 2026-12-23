@@ -45,6 +45,7 @@ const c: ProductConfig = {
   h1: "Patients find your clinic, book a slot and arrive on time",
   sub: "On Doctor Dekho, patients describe how they feel and Vita suggests the right specialty. They see your fees and open slots, book in a few taps, and get the confirmation and directions on WhatsApp.",
   points: ["Booking from symptoms", "WhatsApp confirmation", "Bookings arrive in 1HMS"],
+  price: { label: "Free", per: "to appear", gst: false, note: "No doctor or clinic pays to appear on Doctor Dekho.", includes: ["Your clinic page with doctors, specialties, timings and fees, set up by the team", "A WhatsApp confirmation, a reminder and directions for every patient who books"] },
   agentTitle: "Vita for patients",
   demo: <BookingDemo />,
   app: DOCTORDEKHO_URL,
@@ -71,6 +72,7 @@ const c: ProductConfig = {
     { name: "1Pharma", href: "/solutions/1pharma", line: "Medicines from the visit ready at the counter" },
   ],
   faq: [
+    { q: "Does a doctor pay to appear on Doctor Dekho?", a: "No. No doctor or clinic pays to appear on Doctor Dekho, so a place in the list cannot be bought." },
     { q: "How does my clinic get on Doctor Dekho?", a: "Contact us and we will set up your clinic's page with your doctors, specialties, timings and fees." },
     { q: "Does Vita diagnose the patient?", a: "No. Vita suggests which specialty fits the symptoms and helps the patient book. Diagnosis and treatment are always the doctor's." },
     { q: "What does the patient get after booking?", a: "A confirmation on WhatsApp, a reminder before the visit and directions to your clinic." },

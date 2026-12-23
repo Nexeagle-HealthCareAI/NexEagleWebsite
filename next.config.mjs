@@ -115,7 +115,7 @@ const nextConfig = {
       { source: '/team/:section(leadership|engineering|healthcare|product-design)', destination: '/team', permanent: true },
       // Redesign A (Dec 2026): Trust was folded into Security, and Why NexEagle into Team.
       { source: '/trust', destination: '/security', permanent: true },
-      { source: '/why', destination: '/team#why', permanent: true },
+      { source: '/why', destination: '/why-nexeagle', permanent: true },
       // Product pages live under /solutions/*; the bare parent has no page of its own.
       { source: '/solutions', destination: '/products', permanent: true },
       { source: '/login', destination: `${DOCTORDEKHO_URL}/login`, permanent: true },

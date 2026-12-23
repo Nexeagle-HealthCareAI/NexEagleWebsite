@@ -39,7 +39,7 @@ export async function HeroA() {
     <section aria-labelledby="hero-title">
       <div className={`${wrap} grid items-end gap-x-6 gap-y-14 pb-14 pt-12 sm:pt-16 lg:grid-cols-12 lg:pb-16 lg:pt-20`}>
         <div className="lg:col-span-6">
-          <p className={`${mono} uppercase text-[#0E7A70]`}>Healthcare AI<span className="hidden sm:inline"> · Built in India</span> · Live in Bihar</p>
+          <p className={`${mono} uppercase text-[#0E7A70]`}>Healthcare AI<span className="hidden font-mono uppercase text-[#0E7A70] sm:inline"> · Built in India</span> · Live in Bihar</p>
           <h1 id="hero-title" className="mt-6 font-display text-[2.7rem] font-medium leading-[1.04] tracking-[-0.025em] text-[#12203A] sm:text-[3.6rem] lg:text-[4.1rem]">
             Healthcare technology for India&apos;s hospitals, clinics and patients
           </h1>
@@ -308,6 +308,51 @@ export async function ClosingA() {
             ))}
           </ul>
         </nav>
+      </div>
+    </section>
+  );
+}
+
+const CHAIN = [
+  { step: "Search", tag: "Doctor Dekho", line: "Symptoms in the patient's own words" },
+  { step: "Book", tag: "Doctor Dekho", line: "Slot, fee and directions on WhatsApp" },
+  { step: "Front desk", tag: "1HMS", line: "Already registered on arrival" },
+  { step: "Ward", tag: "1HMS", line: "Notes, orders and vitals" },
+  { step: "Pharmacy", tag: "1Pharma", line: "Prescription seen before the patient arrives" },
+  { step: "Bill", tag: "1HMS", line: "Every service already on it" },
+  { step: "Scan", tag: "1Rad", line: "Study in the cloud PACS" },
+  { step: "Report", tag: "1Rad", line: "Drafted by Vita, signed by the radiologist" },
+];
+
+/** The whole patient journey on one record, drawn as one left-to-right line. */
+export function OneRecord({ title = "One patient record, from the first search to the signed report" }: { title?: string }) {
+  return (
+    <section className="py-20 sm:py-24" aria-labelledby="record-title">
+      <div className={wrap}>
+        <SectionHead n="ONE RECORD" id="record-title" title={title}
+          intro="Doctor Dekho, 1HMS, 1Pharma and 1Rad are one system. The patient's details are typed once, at the very start, and follow them to the last report." />
+        <div className="mt-12 overflow-x-auto pb-2" data-md="skip" aria-hidden="true">
+          <ol className="grid min-w-[1040px] grid-cols-8">
+            {CHAIN.map((c, i) => (
+              <li key={c.step} className="relative pr-4">
+                <div className="flex items-center gap-2">
+                  <span className={`${mono} grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#12203A] text-[#12203A]`}>{i + 1}</span>
+                  {i < CHAIN.length - 1 && <span aria-hidden="true" className="h-px flex-1 bg-[#12203A]" />}
+                  {i < CHAIN.length - 1 && <span aria-hidden="true" className="-ml-2 text-[#12203A]">›</span>}
+                </div>
+                <p className="mt-4 font-display text-[1.35rem] leading-tight text-[#12203A]">{c.step}</p>
+                <p className={`${mono} mt-1 uppercase text-[#0E7A70]`}>{c.tag}</p>
+                <p className="mt-2 text-[14px] leading-snug text-[#3D4A5F]">{c.line}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 min-w-[1040px] border-t-2 border-[#0E7A70] pt-2">
+            <p className={`${mono} uppercase text-[#0E7A70]`}>One record · typed once · every step sees it</p>
+          </div>
+        </div>
+        <ol className="sr-only">
+          {CHAIN.map((c) => <li key={c.step}>{c.step} ({c.tag}): {c.line}</li>)}
+        </ol>
       </div>
     </section>
   );

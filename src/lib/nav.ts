@@ -42,7 +42,7 @@ export const NAV: NavGroup[] = [
     name: "Company",
     links: [
       { name: "Team", line: "Doctors and engineers, together", href: "/team" },
-      { name: "Why NexEagle", line: "What we believe and why", href: "/team#why" },
+      { name: "Why NexEagle", line: "What we believe and why", href: "/why-nexeagle" },
       { name: "Engineering services", line: "Custom software for healthcare", href: "/services" },
       { name: "Careers", line: "Work with us", href: "/careers" },
       { name: "Contact", line: "Book a demo or ask a question", href: "/contact" },

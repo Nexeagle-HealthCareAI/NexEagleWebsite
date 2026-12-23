@@ -26,6 +26,8 @@ export type AudienceConfig = {
   products: { name: string; href: string; line: string; when: "Start with" | "Add when ready" }[];
   proofTitle: string;
   proof: CustomerId[];
+  /** Town pages for this audience, linked under the live sites. */
+  towns?: { name: string; href: string }[];
   faq: { q: string; a: string }[];
   schema: { name: string; description: string; audience: string };
   analyticsTitle: string;
@@ -153,6 +155,14 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
             <h2 id="proof-title" className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] text-[#12203A] sm:text-[2.75rem]">{c.proofTitle}</h2>
             <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-[#3D4A5F]">Ask us to put you in touch with a team that uses NexEagle every day, and judge it from them.</p>
             <Link href="/customers" className={`mt-6 inline-flex font-medium text-[#12203A] hover:text-[#0E7A70] ${ring}`}>All customers →</Link>
+            {c.towns && (
+              <p className="mt-4 text-[#3D4A5F]">
+                By town:{" "}
+                {c.towns.map((t, i) => (
+                  <span key={t.href}>{i > 0 && " · "}<Link href={t.href} className={`font-medium text-[#12203A] hover:text-[#0E7A70] ${ring}`}>{t.name}</Link></span>
+                ))}
+              </p>
+            )}
           </div>
           <ul className="border-t border-[#12203A] lg:col-span-6 lg:col-start-7">
             {sites.map((s) => (

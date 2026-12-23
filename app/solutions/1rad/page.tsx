@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { RAD_APP_URL } from "@/lib/site";
 import { Bot, Building2, Cable, Eye, FileText, Globe2, LayoutDashboard, Monitor, Receipt, Share2, ShieldCheck, Users } from "lucide-react";
+import { EXPORT_ANSWER, PRICE_INCLUDES, PRICES } from "@/lib/pricing";
 import ProductPage, { type ProductConfig } from "@/components/site/ProductPage";
 import { STEPS, type Step } from "@/lib/journeySteps";
 import { RadDemo } from "@/components/home-v2/AgentsSection";
@@ -53,6 +54,7 @@ const c: ProductConfig = {
   h1: "Cloud PACS where AI drafts the report and your radiologist signs",
   sub: "Every study from every machine in one browser viewer. 1Rad Vita runs AI vision analysis, marks what needs a closer look and drafts a structured report, so radiologists report faster, at the centre or from home.",
   points: ["Works with your existing machines", "Report from anywhere", "Images hosted in India"],
+  price: { label: PRICES.rad.label, per: PRICES.rad.per, note: PRICES.rad.note, amount: PRICES.rad.amount, includes: PRICE_INCLUDES },
   agentTitle: "1Rad Vita",
   demo: <RadDemo />,
   modulesTitle: "Everything a diagnostic centre runs on",
@@ -81,6 +83,8 @@ const c: ProductConfig = {
     { name: "Doctor Dekho", href: "/solutions/doctor-dekho", line: "Patients find your centre and book a scan" },
   ],
   faq: [
+    { q: "What is 1Rad?", a: "1Rad is NexEagle's cloud PACS and AI radiology reporting software for diagnostic centres and hospitals in India. Studies open in a browser-based DICOM viewer, 1Rad Vita marks regions to look at and drafts the report, and a radiologist reviews and signs it." },
+    { q: "How much does 1Rad cost?", a: `1Rad costs ${PRICES.rad.label} ${PRICES.rad.per}, plus GST, for a diagnostic or imaging centre. Setup and training are included.` },
     { q: "Does 1Rad AI replace the radiologist?", a: "No. 1Rad Vita analyses each study, marks regions that need a closer look and prepares a first-draft report. A qualified radiologist always reviews, edits and signs the report before it is released." },
     { q: "Can we connect our existing CT, MRI and X-ray machines?", a: "Yes. 1Rad's DICOM bridge connects DICOM-capable machines to the cloud, so studies arrive automatically. We check your machines during the demo." },
     { q: "Can radiologists report from home?", a: "Yes. The viewer runs in the browser, so radiologists can open studies and sign reports from anywhere, which suits teleradiology." },
@@ -88,6 +92,7 @@ const c: ProductConfig = {
     { q: "Does 1Rad track referrals and commissions?", a: "Yes. Each study is linked to its referring doctor, and referral credit and payouts are tracked for you." },
     { q: "Where are images stored?", a: "Studies and reports are stored encrypted on servers in India, with role-based access and a full audit trail." },
     { q: "Is there a desktop app?", a: "1Rad runs in the browser, and a desktop app is available for reporting workstations." },
+    { q: "Can we take our studies and reports with us if we leave?", a: EXPORT_ANSWER },
   ],
   schema: {
     name: "NexEagle 1Rad",

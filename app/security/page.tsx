@@ -35,7 +35,7 @@ const PILLARS = [
   { Icon: UserCheck, title: "Every action is recorded", body: "An audit trail shows who viewed or changed a record, and when." },
   { Icon: Bot, title: "AI drafts, people decide", body: "Vita drafts notes, prescriptions and reports. A doctor, radiologist or pathologist reviews and signs every one." },
   { Icon: Scale, title: "In line with the DPDP Act", body: "Personal and health data is handled in line with India's Digital Personal Data Protection Act, 2023." },
-  { Icon: ShieldCheck, title: "Your data is yours", body: "Hospitals can ask for a copy of their data, and patients can ask to access or correct theirs." },
+  { Icon: ShieldCheck, title: "Your data is yours", body: "Hospitals can export all of their data whenever they ask, including if they leave NexEagle. Patients can ask to access or correct theirs." },
 ];
 
 const DOCS = [
