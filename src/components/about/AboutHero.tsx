@@ -39,14 +39,14 @@ const AboutHero = () => {
   const renderTypedContent = () => {
     if (typedText.length <= 11) {
       return (
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-sky">
+        <span className="text-transparent bg-clip-text bg-[#ECE8DF]">
           {typedText}
         </span>
       );
     }
     return (
       <span>
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-sky">
+        <span className="text-transparent bg-clip-text bg-[#ECE8DF]">
           {typedText.slice(0, 11)}
         </span>
         {typedText.slice(11)}
@@ -55,14 +55,14 @@ const AboutHero = () => {
   };
 
   return (
-    <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-teal-50 via-white to-white pt-32 pb-20 select-none">
+    <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden bg-[#ECE8DF] pt-32 pb-20 select-none">
       
       {/* Background Grid */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:64px_64px]"></div>
+      <div className="absolute inset-0 bg-transparent bg-[size:64px_64px]"></div>
       
       {/* Gradient Orbs */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-teal-100/40 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl"></div>
+      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-[#ECE8DF]/40 rounded-full hidden"></div>
+      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-[#ECE8DF]/40 rounded-full hidden"></div>
       
       <div className="container relative z-10 px-6 md:px-8 lg:px-12">
         <div className="max-w-5xl mx-auto text-center">

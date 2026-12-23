@@ -132,17 +132,17 @@ const ProductDetails = () => {
 
   const colorClasses = {
     blue: {
-      bg: "bg-blue-50",
+      bg: "bg-[#ECE8DF]",
       border: "border-blue-200",
       text: "text-blue-700",
       accent: "bg-blue-500",
       gradient: "from-blue-50 to-white"
     },
     purple: {
-      bg: "bg-purple-50",
-      border: "border-purple-200",
-      text: "text-purple-700",
-      accent: "bg-purple-500",
+      bg: "bg-[#ECE8DF]",
+      border: "border-[#C9C2B4]",
+      text: "text-[#0E7A70]",
+      accent: "bg-[#ECE8DF]",
       gradient: "from-purple-50 to-white"
     },
     green: {
@@ -162,7 +162,7 @@ const ProductDetails = () => {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-slate-50">
+    <section className="py-24 md:py-32 bg-[#ECE8DF]">
       <div className="container px-6 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto space-y-32">
           
@@ -186,7 +186,7 @@ const ProductDetails = () => {
                         {product.tagline}
                       </h2>
                       
-                      <p className="text-xl text-slate-600 leading-relaxed">
+                      <p className="text-xl text-[#3D4A5F] leading-relaxed">
                         {product.description}
                       </p>
                     </div>
@@ -199,7 +199,7 @@ const ProductDetails = () => {
                           <div className={`w-6 h-6 rounded-lg ${colors.accent} flex items-center justify-center flex-shrink-0 mt-0.5`}>
                             <span className="text-white text-xs">✓</span>
                           </div>
-                          <span className="text-slate-700">{benefit}</span>
+                          <span className="text-[#2B3850]">{benefit}</span>
                         </div>
                       ))}
                     </div>
@@ -209,11 +209,11 @@ const ProductDetails = () => {
                   <div className={`${!isEven ? 'lg:order-1' : ''}`}>
                     <div className="grid sm:grid-cols-2 gap-6">
                       {product.features.map((feature, idx) => (
-                        <div key={idx} className="p-6 rounded-2xl bg-white border border-slate-200 hover:shadow-lg transition-shadow">
+                        <div key={idx} className="p-6 rounded-lg bg-white border border-[#D9D4CA] transition-shadow">
                           <h4 className="text-lg font-bold text-slate-900 mb-4">{feature.title}</h4>
                           <ul className="space-y-2">
                             {feature.items.map((item, itemIdx) => (
-                              <li key={itemIdx} className="flex items-start gap-2 text-sm text-slate-600">
+                              <li key={itemIdx} className="flex items-start gap-2 text-sm text-[#3D4A5F]">
                                 <span className={`w-1.5 h-1.5 rounded-full ${colors.accent} mt-1.5 flex-shrink-0`}></span>
                                 <span>{item}</span>
                               </li>

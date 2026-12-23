@@ -72,7 +72,7 @@ const CompanyStory = () => {
             <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
               Bridging clinical expertise <br />
               with{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-sky inline-flex items-center">
+              <span className="text-transparent bg-clip-text bg-[#ECE8DF] inline-flex items-center">
                 {typedText}
                 <span className="text-brand-sky animate-[pulse_1.2s_infinite] ml-0.5 font-light">|</span>
               </span>
@@ -82,7 +82,7 @@ const CompanyStory = () => {
           {/* Right Column: Numbers/Pillars List (7 cols) - Pure Text Blocks */}
           <div className="lg:col-span-7 space-y-12">
             {pillars.map((pillar, idx) => (
-              <div key={idx} className="flex gap-6 items-start border-l border-slate-100 pl-6 relative">
+              <div key={idx} className="flex gap-6 items-start border-l border-[#E4DFD5] pl-6 relative">
                 <span className="text-sm font-extrabold text-brand-teal tracking-wider select-none pt-1 shrink-0">
                   {pillar.num}
                 </span>
@@ -90,7 +90,7 @@ const CompanyStory = () => {
                   <h4 className="text-lg md:text-xl font-extrabold text-slate-900">
                     {pillar.title}
                   </h4>
-                  <p className="text-sm md:text-base text-slate-600 leading-relaxed font-normal">
+                  <p className="text-sm md:text-base text-[#3D4A5F] leading-relaxed font-normal">
                     {pillar.desc}
                   </p>
                 </div>

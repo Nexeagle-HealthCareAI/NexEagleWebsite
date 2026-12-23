@@ -60,7 +60,7 @@ const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background pt-16 sm:pt-20">
       {/* Background Grid & Glows */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:32px_32px] sm:bg-[size:64px_64px] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-transparent bg-[size:32px_32px] sm:bg-[size:64px_64px] pointer-events-none"></div>
 
       <div className="absolute top-1/4 -left-48 w-96 h-96 bg-brand-sky/10 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-brand-teal/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -168,7 +168,7 @@ const Hero = () => {
                     initial="initial"
                     animate="animate"
                     exit="exit"
-                    className="absolute left-0 text-transparent bg-clip-text bg-gradient-to-r from-brand-teal via-brand-sky to-brand-iris font-black whitespace-nowrap"
+                    className="absolute left-0 text-transparent bg-clip-text bg-[#ECE8DF] font-black whitespace-nowrap"
                   >
                     {heroWords[heroIndex]}
                   </motion.span>
@@ -193,7 +193,7 @@ const Hero = () => {
                           />
                         )}
                       </AnimatePresence>
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal via-brand-sky to-brand-iris font-black">
+                      <span className="text-transparent bg-clip-text bg-[#ECE8DF] font-black">
                         Powered by NEXEAGLE.
                       </span>
                     </div>
@@ -213,7 +213,7 @@ const Hero = () => {
             
             <a 
               href="#ecosystem"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm sm:text-base border border-slate-200/80 shadow-sm transition-all duration-300 hover:-translate-y-0.5"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-[#ECE8DF] text-[#2B3850] font-semibold text-sm sm:text-base border border-[#D9D4CA] transition-all duration-300 hover:-translate-y-0.5"
             >
               Explore Solutions
             </a>

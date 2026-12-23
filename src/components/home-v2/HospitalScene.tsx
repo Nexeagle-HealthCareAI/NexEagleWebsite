@@ -17,13 +17,13 @@ export const C = {
   porcelain: "#ffffff",
   wall: "#e9f0f1",
   plinth: "#dfeaeb",
-  glass: "#1ea99b",
-  glassDeep: "#12857a",
-  sky: "#1599db",
-  iris: "#8a6fe0",
-  ink: "#0e2343",
+  glass: "#0E7A70",
+  glassDeep: "#0E7A70",
+  sky: "#2F5D8A",
+  iris: "#0E7A70",
+  ink: "#12203A",
   path: "#c6d9dc",
-  green: "#22a559",
+  green: "#0E7A70",
 };
 
 type BuildingDef = {

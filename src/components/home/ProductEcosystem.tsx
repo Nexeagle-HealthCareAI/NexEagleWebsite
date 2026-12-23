@@ -16,9 +16,9 @@ const mockDoctors = [
 ];
 
 const mockPatients = [
-  { name: "Amit Sharma", date: "2026-06-12", status: "Paid", amount: "₹6,000", color: "bg-emerald-100 text-emerald-800 border-emerald-200" },
-  { name: "Rohan Kapoor", date: "2026-06-11", status: "Partial Paid", amount: "₹4,500", remaining: "₹3,500", color: "bg-amber-100 text-amber-800 border-amber-200 shadow-[0_0_12px_rgba(245,158,11,0.2)] border-amber-300" },
-  { name: "Sunita Rao", date: "2026-06-10", status: "Unpaid", amount: "₹5,000", color: "bg-rose-100 text-rose-800 border-rose-200" }
+  { name: "Amit Sharma", date: "2026-06-12", status: "Paid", amount: "₹6,000", color: "bg-[#ECE8DF] text-emerald-800 border-emerald-200" },
+  { name: "Rohan Kapoor", date: "2026-06-11", status: "Partial Paid", amount: "₹4,500", remaining: "₹3,500", color: "bg-[#ECE8DF] text-amber-800 border-amber-200 border-amber-300" },
+  { name: "Sunita Rao", date: "2026-06-10", status: "Unpaid", amount: "₹5,000", color: "bg-[#ECE8DF] text-rose-800 border-rose-200" }
 ];
 */
 
@@ -114,12 +114,12 @@ const ProductEcosystem = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             
             {/* 1HMS - Large Card */}
-            <Link href="/solutions/1hms" className="md:col-span-3 group relative p-8 rounded-[2rem] bg-card border border-border overflow-hidden hover:border-brand-teal/50 transition-all duration-500 cursor-pointer block">
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-teal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <Link href="/solutions/1hms" className="md:col-span-3 group relative p-8 rounded-lg bg-card border border-border overflow-hidden hover:border-brand-teal/50 transition-all duration-500 cursor-pointer block">
+              <div className="absolute inset-0 bg-[#ECE8DF] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               
               <div className="relative z-10 h-full flex flex-col justify-between">
                 <div>
-                  <div className="w-16 h-16 rounded-2xl bg-brand-teal/10 text-brand-teal flex items-center justify-center mb-6">
+                  <div className="w-16 h-16 rounded-lg bg-brand-teal/10 text-brand-teal flex items-center justify-center mb-6">
                     <Building2 className="w-8 h-8" />
                   </div>
                   <h3 className="text-2xl font-bold mb-2 text-foreground">1HMS (Hospital)</h3>
@@ -135,12 +135,12 @@ const ProductEcosystem = () => {
             </Link>
 
             {/* 1Pharma - Small Card */}
-            <Link href="/solutions/1pharma" className="group relative p-8 rounded-[2rem] bg-card border border-border overflow-hidden hover:border-brand-iris/50 transition-all duration-500 cursor-pointer block">
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-iris/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <Link href="/solutions/1pharma" className="group relative p-8 rounded-lg bg-card border border-border overflow-hidden hover:border-brand-iris/50 transition-all duration-500 cursor-pointer block">
+              <div className="absolute inset-0 bg-[#ECE8DF] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               
               <div className="relative z-10 h-full flex flex-col justify-between">
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-brand-iris/10 text-brand-iris flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 rounded-md bg-brand-iris/10 text-brand-iris flex items-center justify-center mb-6">
                     <Pill className="w-6 h-6" />
                   </div>
                   <h3 className="text-xl font-bold mb-2 text-foreground">1Pharma</h3>
@@ -156,12 +156,12 @@ const ProductEcosystem = () => {
             </Link>
 
             {/* 1Lab - Small Card */}
-            <Link href="/solutions/1lab" className="group relative p-8 rounded-[2rem] bg-card border border-border overflow-hidden hover:border-brand-teal/50 transition-all duration-500 cursor-pointer block">
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-teal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <Link href="/solutions/1lab" className="group relative p-8 rounded-lg bg-card border border-border overflow-hidden hover:border-brand-teal/50 transition-all duration-500 cursor-pointer block">
+              <div className="absolute inset-0 bg-[#ECE8DF] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               
               <div className="relative z-10 h-full flex flex-col justify-between">
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-brand-teal/10 text-brand-teal flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 rounded-md bg-brand-teal/10 text-brand-teal flex items-center justify-center mb-6">
                     <FlaskConical className="w-6 h-6" />
                   </div>
                   <h3 className="text-xl font-bold mb-2 text-foreground">1Lab</h3>
@@ -177,12 +177,12 @@ const ProductEcosystem = () => {
             </Link>
 
             {/* 1Rad - Small Card */}
-            <Link href="/solutions/1rad" className="group relative p-8 rounded-[2rem] bg-card border border-border overflow-hidden hover:border-brand-sky/50 transition-all duration-500 cursor-pointer block">
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-sky/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <Link href="/solutions/1rad" className="group relative p-8 rounded-lg bg-card border border-border overflow-hidden hover:border-brand-sky/50 transition-all duration-500 cursor-pointer block">
+              <div className="absolute inset-0 bg-[#ECE8DF] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               
               <div className="relative z-10 h-full flex flex-col justify-between">
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-brand-sky/10 text-brand-sky flex items-center justify-center mb-6">
+                  <div className="w-12 h-12 rounded-md bg-brand-sky/10 text-brand-sky flex items-center justify-center mb-6">
                     <Scan className="w-6 h-6" />
                   </div>
                   <h3 className="text-xl font-bold mb-2 text-foreground">1Rad</h3>
@@ -210,7 +210,7 @@ const ProductEcosystem = () => {
           >
             [Comment: Divider Subheader]
             <div className="text-center space-y-4 mb-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-teal-100 bg-teal-50 text-brand-teal text-xs font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-teal-100 bg-[#ECE8DF] text-brand-teal text-xs font-semibold uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Interactive Sandbox</span>
               </div>
@@ -219,25 +219,25 @@ const ProductEcosystem = () => {
                 Explore Billing & Referrals Workflow
               </h3>
               
-              <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto font-light">
+              <p className="text-[#3D4A5F] text-sm sm:text-base max-w-xl mx-auto font-light">
                 Follow the dynamic checklist to verify referrals and payment statuses in a simulated NexEagle HMS dashboard.
               </p>
             </div>
 
             [Comment: Instruction Panel]
-            <div className="mb-6 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative overflow-hidden">
-              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-brand-teal to-brand-sky"></div>
+            <div className="mb-6 p-5 sm:p-6 rounded-lg bg-white border border-[#D9D4CA] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative overflow-hidden">
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#ECE8DF]
               
               <div className="space-y-1 sm:pl-2">
                 <span className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-full ${
-                  currentStep === 5 ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-800"
+                  currentStep === 5 ? "bg-[#ECE8DF] text-emerald-800" : "bg-[#ECE8DF] text-[#12203A]"
                 }`}>
                   {stepGuide.badge}
                 </span>
                 <h4 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                   {stepGuide.title}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600 font-light">
+                <p className="text-xs sm:text-sm text-[#3D4A5F] font-light">
                   {stepGuide.desc}
                 </p>
               </div>
@@ -245,7 +245,7 @@ const ProductEcosystem = () => {
               {currentStep > 1 && (
                 <button 
                   onClick={handleReset}
-                  className="flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors py-1.5 px-3 rounded-lg border border-slate-200 bg-slate-50"
+                  className="flex items-center gap-1.5 text-xs font-medium text-[#5A6578] hover:text-[#12203A] transition-colors py-1.5 px-3 rounded-lg border border-[#D9D4CA] bg-[#ECE8DF]"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Reset Demo
@@ -254,17 +254,17 @@ const ProductEcosystem = () => {
             </div>
 
             [Comment: Browser Window Mockup]
-            <div className="w-full bg-slate-50 rounded-2xl border border-slate-200 shadow-xl overflow-hidden relative flex flex-col min-h-[500px]">
+            <div className="w-full bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] overflow-hidden relative flex flex-col min-h-[500px]">
               
               [Comment: Chrome Browser Bar]
-              <div className="bg-slate-100 border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-4 z-10 select-none">
+              <div className="bg-[#ECE8DF] border-b border-[#D9D4CA] px-4 py-3 flex items-center justify-between gap-4 z-10 select-none">
                 <div className="flex items-center gap-1.5">
                   <div className="w-3 h-3 rounded-full bg-rose-400"></div>
                   <div className="w-3 h-3 rounded-full bg-amber-400"></div>
                   <div className="w-3 h-3 rounded-full bg-emerald-400"></div>
                 </div>
                 
-                <div className="bg-white border border-slate-200 px-3 py-1 rounded-md text-[11px] sm:text-xs text-slate-400 flex items-center gap-1.5 w-60 sm:w-80 shadow-sm mx-auto">
+                <div className="bg-white border border-[#D9D4CA] px-3 py-1 rounded-md text-[11px] sm:text-xs text-[#8A93A3] flex items-center gap-1.5 w-60 sm:w-80 mx-auto">
                   <span className="text-slate-300 font-semibold">https://</span>
                   <span>nexeagle.io/hms/{activeTab}{activeTab === "billing" && activeSubTab === "referrals" && "/referrals"}</span>
                 </div>
@@ -276,10 +276,10 @@ const ProductEcosystem = () => {
                 
                 [Comment: 1. SIDEBAR NAVIGATION]
                 [Comment: Desktop Sidebar (visible on md+)]
-                <div className="hidden md:flex flex-col w-56 bg-white border-r border-slate-200 p-4 justify-between select-none">
+                <div className="hidden md:flex flex-col w-56 bg-white border-r border-[#D9D4CA] p-4 justify-between select-none">
                   <div className="space-y-6">
                     <div className="flex items-center gap-2 px-2">
-                      <div className="w-7 h-7 rounded-lg bg-brand-teal flex items-center justify-center text-white font-bold text-sm shadow-md">N</div>
+                      <div className="w-7 h-7 rounded-lg bg-brand-teal flex items-center justify-center text-white font-bold text-sm">N</div>
                       <span className="font-extrabold text-sm text-slate-900 tracking-wide">NexEagle HMS</span>
                     </div>
 
@@ -289,10 +289,10 @@ const ProductEcosystem = () => {
                           setActiveTab("dashboard");
                           if (currentStep === 2) handleReset();
                         }}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-xs font-semibold transition-all ${
                           activeTab === "dashboard" 
-                            ? "bg-slate-100 text-slate-900 shadow-sm" 
-                            : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                            ? "bg-[#ECE8DF] text-slate-900" 
+                            : "text-[#5A6578] hover:bg-[#ECE8DF] hover:text-slate-900"
                         }`}
                       >
                         <LayoutDashboard className="w-4 h-4" />
@@ -301,7 +301,7 @@ const ProductEcosystem = () => {
 
                       <button 
                         disabled
-                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-400 cursor-not-allowed opacity-60"
+                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-xs font-semibold text-[#8A93A3] cursor-not-allowed opacity-60"
                       >
                         <Users className="w-4 h-4" />
                         Patients
@@ -312,10 +312,10 @@ const ProductEcosystem = () => {
                           setActiveTab("billing");
                           advanceStep(2);
                         }}
-                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all relative ${
+                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-xs font-semibold transition-all relative ${
                           activeTab === "billing" 
-                            ? "bg-slate-900 text-white shadow-md shadow-slate-950/10" 
-                            : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+                            ? "bg-slate-900 text-white shadow-slate-950/10" 
+                            : "text-[#5A6578] hover:bg-[#ECE8DF] hover:text-slate-900"
                         }`}
                       >
                         <span className="flex items-center gap-3">
@@ -332,7 +332,7 @@ const ProductEcosystem = () => {
 
                       <button 
                         disabled
-                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-400 cursor-not-allowed opacity-60"
+                        className="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-xs font-semibold text-[#8A93A3] cursor-not-allowed opacity-60"
                       >
                         <Pill className="w-4 h-4" />
                         Pharmacy
@@ -340,24 +340,24 @@ const ProductEcosystem = () => {
                     </nav>
                   </div>
 
-                  <div className="p-2 border-t border-slate-100 flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center text-xs font-bold text-slate-700">A</div>
+                  <div className="p-2 border-t border-[#E4DFD5] flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-full bg-slate-200 border border-[#C9C2B4] flex items-center justify-center text-xs font-bold text-[#2B3850]">A</div>
                     <div className="flex flex-col">
-                      <span className="text-[11px] font-bold text-slate-800">Admin Staff</span>
-                      <span className="text-[9px] text-slate-400">Terminal A</span>
+                      <span className="text-[11px] font-bold text-[#12203A]">Admin Staff</span>
+                      <span className="text-[9px] text-[#8A93A3]">Terminal A</span>
                     </div>
                   </div>
                 </div>
 
                 [Comment: Mobile Tab Top Navigation (visible below md)]
-                <div className="flex md:hidden bg-white border-b border-slate-200 p-2 justify-around select-none shadow-sm">
+                <div className="flex md:hidden bg-white border-b border-[#D9D4CA] p-2 justify-around select-none">
                   <button 
                     onClick={() => {
                       setActiveTab("dashboard");
                       if (currentStep === 2) handleReset();
                     }}
                     className={`flex flex-col items-center p-2 rounded-lg gap-1 ${
-                      activeTab === "dashboard" ? "text-slate-900 font-bold" : "text-slate-400"
+                      activeTab === "dashboard" ? "text-slate-900 font-bold" : "text-[#8A93A3]"
                     }`}
                   >
                     <LayoutDashboard className="w-4 h-4" />
@@ -370,7 +370,7 @@ const ProductEcosystem = () => {
                       advanceStep(2);
                     }}
                     className={`flex flex-col items-center p-2 rounded-lg gap-1 relative ${
-                      activeTab === "billing" ? "text-brand-teal font-bold" : "text-slate-400"
+                      activeTab === "billing" ? "text-brand-teal font-bold" : "text-[#8A93A3]"
                     }`}
                   >
                     <Receipt className="w-4 h-4" />
@@ -398,26 +398,26 @@ const ProductEcosystem = () => {
                         className="space-y-6"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                          <h3 className="text-lg font-bold text-slate-800">HMS Dashboard</h3>
-                          <span className="text-xs text-slate-400 font-medium font-mono">Operations: Normal</span>
+                          <h3 className="text-lg font-bold text-[#12203A]">HMS Dashboard</h3>
+                          <span className="text-xs text-[#8A93A3] font-medium font-mono">Operations: Normal</span>
                         </div>
 
                         [Comment: Top Widgets]
                         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-                          <div className="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm space-y-1">
-                            <span className="text-xs text-slate-400 font-semibold uppercase">Total Revenue</span>
+                          <div className="bg-white p-4 rounded-lg border border-[#D9D4CA] space-y-1">
+                            <span className="text-xs text-[#8A93A3] font-semibold uppercase">Total Revenue</span>
                             <div className="text-xl sm:text-2xl font-bold text-slate-900">₹4,20,500</div>
                             <span className="text-[10px] text-emerald-600 font-medium">+12% vs yesterday</span>
                           </div>
                           
-                          <div className="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm space-y-1">
-                            <span className="text-xs text-slate-400 font-semibold uppercase">Pending Claims</span>
+                          <div className="bg-white p-4 rounded-lg border border-[#D9D4CA] space-y-1">
+                            <span className="text-xs text-[#8A93A3] font-semibold uppercase">Pending Claims</span>
                             <div className="text-xl sm:text-2xl font-bold text-slate-900">28 Claims</div>
-                            <span className="text-[10px] text-slate-400 font-medium">94% automated sync</span>
+                            <span className="text-[10px] text-[#8A93A3] font-medium">94% automated sync</span>
                           </div>
 
-                          <div className="bg-white p-4 rounded-2xl border border-slate-200/60 shadow-sm space-y-1 col-span-2 lg:col-span-1">
-                            <span className="text-xs text-slate-400 font-semibold uppercase">Active Referrals</span>
+                          <div className="bg-white p-4 rounded-lg border border-[#D9D4CA] space-y-1 col-span-2 lg:col-span-1">
+                            <span className="text-xs text-[#8A93A3] font-semibold uppercase">Active Referrals</span>
                             <div className="text-xl sm:text-2xl font-bold text-slate-900">42 Doctors</div>
                             <span className="text-[10px] text-brand-teal font-semibold">Needs payout sync</span>
                           </div>
@@ -425,7 +425,7 @@ const ProductEcosystem = () => {
 
                         [Comment: Action guidance box]
                         {currentStep === 1 && (
-                          <div className="p-4 rounded-xl bg-teal-50/50 border border-brand-teal/20 text-slate-700 text-xs sm:text-sm flex items-start gap-2.5 animate-pulse">
+                          <div className="p-4 rounded-md bg-[#ECE8DF]/50 border border-brand-teal/20 text-[#2B3850] text-xs sm:text-sm flex items-start gap-2.5 animate-pulse">
                             <AlertCircle className="w-4 h-4 text-brand-teal mt-0.5 shrink-0" />
                             <div>
                               <span className="font-bold">Next Step:</span> Click on the <span className="font-bold text-brand-teal">Billing</span> tab in the navigation menu to navigate to the hospital financial module.
@@ -446,7 +446,7 @@ const ProductEcosystem = () => {
                         className="space-y-6"
                       >
                         [Comment: Subtabs Navigation]
-                        <div className="border-b border-slate-200 pb-px flex items-center justify-between select-none">
+                        <div className="border-b border-[#D9D4CA] pb-px flex items-center justify-between select-none">
                           <div className="flex gap-4 sm:gap-6">
                             <button 
                               onClick={() => {
@@ -455,8 +455,8 @@ const ProductEcosystem = () => {
                               }}
                               className={`text-xs sm:text-sm font-bold pb-2 border-b-2 transition-all ${
                                 activeSubTab === "invoices" 
-                                  ? "border-slate-800 text-slate-800" 
-                                  : "border-transparent text-slate-400 hover:text-slate-600"
+                                  ? "border-slate-800 text-[#12203A]" 
+                                  : "border-transparent text-[#8A93A3] hover:text-[#3D4A5F]"
                               }`}
                             >
                               Invoices
@@ -470,7 +470,7 @@ const ProductEcosystem = () => {
                               className={`text-xs sm:text-sm font-bold pb-2 border-b-2 transition-all relative ${
                                 activeSubTab === "referrals" 
                                   ? "border-brand-teal text-brand-teal" 
-                                  : "border-transparent text-slate-400 hover:text-slate-600"
+                                  : "border-transparent text-[#8A93A3] hover:text-[#3D4A5F]"
                               }`}
                             >
                               Referrals
@@ -483,7 +483,7 @@ const ProductEcosystem = () => {
                             </button>
                           </div>
 
-                          <div className="flex items-center gap-1.5 text-xs text-slate-400 bg-white border border-slate-200 px-2.5 py-1 rounded-lg">
+                          <div className="flex items-center gap-1.5 text-xs text-[#8A93A3] bg-white border border-[#D9D4CA] px-2.5 py-1 rounded-lg">
                             <Coins className="w-3.5 h-3.5" />
                             Auto-sync: Active
                           </div>
@@ -501,17 +501,17 @@ const ProductEcosystem = () => {
                               className="space-y-4"
                             >
                               <div className="flex items-center justify-between">
-                                <h4 className="text-sm font-bold text-slate-700">Recent OPD & IPD Invoices</h4>
-                                <div className="w-48 bg-white border border-slate-200 px-2 py-1 rounded-md text-[11px] text-slate-400 flex items-center gap-1.5">
+                                <h4 className="text-sm font-bold text-[#2B3850]">Recent OPD & IPD Invoices</h4>
+                                <div className="w-48 bg-white border border-[#D9D4CA] px-2 py-1 rounded-md text-[11px] text-[#8A93A3] flex items-center gap-1.5">
                                   <Search className="w-3 h-3" />
                                   Search bill ID...
                                 </div>
                               </div>
 
-                              <div className="bg-white rounded-xl border border-slate-200/60 overflow-x-auto text-xs scrollbar-thin">
+                              <div className="bg-white rounded-md border border-[#D9D4CA] overflow-x-auto text-xs scrollbar-thin">
                                 <table className="w-full min-w-[500px] text-left border-collapse">
                                   <thead>
-                                    <tr className="bg-slate-100 border-b border-slate-200 text-slate-500 font-semibold">
+                                    <tr className="bg-[#ECE8DF] border-b border-[#D9D4CA] text-[#5A6578] font-semibold">
                                       <th className="p-3">Invoice ID</th>
                                       <th className="p-3">Patient</th>
                                       <th className="p-3">Department</th>
@@ -520,26 +520,26 @@ const ProductEcosystem = () => {
                                     </tr>
                                   </thead>
                                   <tbody>
-                                    <tr className="border-b border-slate-100">
-                                      <td className="p-3 font-semibold text-slate-700">#INV-9281</td>
+                                    <tr className="border-b border-[#E4DFD5]">
+                                      <td className="p-3 font-semibold text-[#2B3850]">#INV-9281</td>
                                       <td className="p-3">Amit Sharma</td>
                                       <td className="p-3">OPD Consultation</td>
                                       <td className="p-3 font-medium">₹6,000</td>
-                                      <td className="p-3"><span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Paid</span></td>
+                                      <td className="p-3"><span className="px-2 py-0.5 rounded bg-[#ECE8DF] text-emerald-800 text-[10px] font-bold">Paid</span></td>
                                     </tr>
-                                    <tr className="border-b border-slate-100">
-                                      <td className="p-3 font-semibold text-slate-700">#INV-9282</td>
+                                    <tr className="border-b border-[#E4DFD5]">
+                                      <td className="p-3 font-semibold text-[#2B3850]">#INV-9282</td>
                                       <td className="p-3">Rohan Kapoor</td>
                                       <td className="p-3">Diagnostics & Lab</td>
                                       <td className="p-3 font-medium">₹4,500</td>
-                                      <td className="p-3"><span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Partial</span></td>
+                                      <td className="p-3"><span className="px-2 py-0.5 rounded bg-[#ECE8DF] text-amber-800 text-[10px] font-bold">Partial</span></td>
                                     </tr>
                                   </tbody>
                                 </table>
                               </div>
 
                               {currentStep === 2 && (
-                                <div className="p-4 rounded-xl bg-teal-50/50 border border-brand-teal/20 text-slate-700 text-xs sm:text-sm flex items-start gap-2.5 animate-pulse">
+                                <div className="p-4 rounded-md bg-[#ECE8DF]/50 border border-brand-teal/20 text-[#2B3850] text-xs sm:text-sm flex items-start gap-2.5 animate-pulse">
                                   <AlertCircle className="w-4 h-4 text-brand-teal mt-0.5 shrink-0" />
                                   <div>
                                     <span className="font-bold">Next Step:</span> Click on the <span className="font-bold text-brand-teal">Referrals</span> tab to view the referral statistics and payouts database.
@@ -560,14 +560,14 @@ const ProductEcosystem = () => {
                               className="space-y-4"
                             >
                               <div className="flex items-center justify-between">
-                                <h4 className="text-sm font-bold text-slate-700">Doctors Referral Directory</h4>
+                                <h4 className="text-sm font-bold text-[#2B3850]">Doctors Referral Directory</h4>
                               </div>
 
                               [Comment: Table]
-                              <div className="bg-white rounded-xl border border-slate-200/60 overflow-x-auto text-xs shadow-sm scrollbar-thin">
+                              <div className="bg-white rounded-md border border-[#D9D4CA] overflow-x-auto text-xs scrollbar-thin">
                                 <table className="w-full min-w-[450px] text-left border-collapse">
                                   <thead>
-                                    <tr className="bg-slate-100 border-b border-slate-200 text-slate-500 font-semibold">
+                                    <tr className="bg-[#ECE8DF] border-b border-[#D9D4CA] text-[#5A6578] font-semibold">
                                       <th className="p-3">Doctor Name</th>
                                       <th className="p-3">Specialization</th>
                                       <th className="p-3 hidden sm:table-cell">Referred Cases</th>
@@ -577,11 +577,11 @@ const ProductEcosystem = () => {
                                   </thead>
                                   <tbody>
                                     {mockDoctors.map((doc, idx) => (
-                                      <tr key={idx} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
-                                        <td className="p-3 font-semibold text-slate-800">{doc.name}</td>
-                                        <td className="p-3 text-slate-500">{doc.specialty}</td>
+                                      <tr key={idx} className="border-b border-[#E4DFD5] hover:bg-[#ECE8DF]/50 transition-colors">
+                                        <td className="p-3 font-semibold text-[#12203A]">{doc.name}</td>
+                                        <td className="p-3 text-[#5A6578]">{doc.specialty}</td>
                                         <td className="p-3 hidden sm:table-cell font-medium">{doc.count} cases</td>
-                                        <td className="p-3 font-bold text-slate-700">{doc.payout}</td>
+                                        <td className="p-3 font-bold text-[#2B3850]">{doc.payout}</td>
                                         <td className="p-3 relative">
                                           <button 
                                             onClick={() => {
@@ -592,8 +592,8 @@ const ProductEcosystem = () => {
                                             }}
                                             className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all ${
                                               doc.id === "doc1" && currentStep === 3
-                                                ? "bg-slate-900 text-white border-slate-900 shadow-md relative"
-                                                : "bg-white hover:bg-slate-50 border-slate-200 text-slate-600"
+                                                ? "bg-slate-900 text-white border-slate-900 relative"
+                                                : "bg-white hover:bg-[#ECE8DF] border-[#D9D4CA] text-[#3D4A5F]"
                                             }`}
                                           >
                                             View Details
@@ -612,7 +612,7 @@ const ProductEcosystem = () => {
                               </div>
 
                               {currentStep === 3 && (
-                                <div className="p-4 rounded-xl bg-teal-50/50 border border-brand-teal/20 text-slate-700 text-xs sm:text-sm flex items-start gap-2.5 animate-pulse">
+                                <div className="p-4 rounded-md bg-[#ECE8DF]/50 border border-brand-teal/20 text-[#2B3850] text-xs sm:text-sm flex items-start gap-2.5 animate-pulse">
                                   <AlertCircle className="w-4 h-4 text-brand-teal mt-0.5 shrink-0" />
                                   <div>
                                     <span className="font-bold">Next Step:</span> Click on <span className="font-bold text-brand-teal">View Details</span> button next to <span className="font-bold">Dr. Rajesh Kumar</span> to inspect their referred cases list.
@@ -649,7 +649,7 @@ const ProductEcosystem = () => {
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
                         transition={{ type: "spring", stiffness: 260, damping: 26 }}
-                        className="absolute right-0 top-0 bottom-0 w-[280px] sm:w-[350px] bg-white border-l border-slate-200 p-5 shadow-2xl z-30 flex flex-col justify-between"
+                        className="absolute right-0 top-0 bottom-0 w-[280px] sm:w-[350px] bg-white border-l border-[#D9D4CA] p-5 z-30 flex flex-col justify-between"
                       >
                         <div className="space-y-6">
                           [Comment: Header]
@@ -657,14 +657,14 @@ const ProductEcosystem = () => {
                             <div>
                               <span className="text-[10px] font-bold text-brand-teal uppercase tracking-wider">Referral Account</span>
                               <h4 className="text-sm font-bold text-slate-900">Dr. Rajesh Kumar</h4>
-                              <p className="text-[10px] text-slate-400">Department: Cardiology</p>
+                              <p className="text-[10px] text-[#8A93A3]">Department: Cardiology</p>
                             </div>
                             <button 
                               onClick={() => {
                                 setSideMenuOpen(false);
                                 if (currentStep === 4) handleReset();
                               }}
-                              className="w-7 h-7 rounded-lg hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-800 transition-colors border border-slate-100"
+                              className="w-7 h-7 rounded-lg hover:bg-[#ECE8DF] flex items-center justify-center text-[#8A93A3] hover:text-[#12203A] transition-colors border border-[#E4DFD5]"
                             >
                               <X className="w-4 h-4" />
                             </button>
@@ -673,29 +673,29 @@ const ProductEcosystem = () => {
                           [Comment: Patients List]
                           <div className="space-y-4">
                             <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold text-slate-700">Referred Patients & Status</span>
-                              <span className="text-[10px] text-slate-400 font-medium">Synced: Realtime</span>
+                              <span className="text-xs font-bold text-[#2B3850]">Referred Patients & Status</span>
+                              <span className="text-[10px] text-[#8A93A3] font-medium">Synced: Realtime</span>
                             </div>
 
                             <div className="space-y-2.5 text-xs">
                               {mockPatients.map((patient, idx) => (
                                 <div 
                                   key={idx} 
-                                  className={`p-3 rounded-xl border flex flex-col justify-between gap-1 transition-all ${
+                                  className={`p-3 rounded-md border flex flex-col justify-between gap-1 transition-all ${
                                     patient.status === "Partial Paid" && currentStep === 4
-                                      ? "bg-amber-50/50 border-amber-300 ring-2 ring-amber-400/20 shadow-md scale-[1.02]"
-                                      : "bg-slate-50 border-slate-200"
+                                      ? "bg-[#ECE8DF]/50 border-amber-300 ring-2 ring-amber-400/20 scale-[1.02]"
+                                      : "bg-[#ECE8DF] border-[#D9D4CA]"
                                   }`}
                                 >
                                   <div className="flex items-center justify-between">
-                                    <span className="font-bold text-slate-800">{patient.name}</span>
+                                    <span className="font-bold text-[#12203A]">{patient.name}</span>
                                     <span className={`px-2 py-0.5 rounded text-[9px] font-bold border ${patient.color}`}>
                                       {patient.status}
                                     </span>
                                   </div>
-                                  <div className="flex items-center justify-between text-[10px] text-slate-400 mt-1 font-medium">
+                                  <div className="flex items-center justify-between text-[10px] text-[#8A93A3] mt-1 font-medium">
                                     <span>Date: {patient.date}</span>
-                                    <span className="text-slate-600">
+                                    <span className="text-[#3D4A5F]">
                                       Total: {patient.amount}
                                       {patient.remaining && ` (Owe: ${patient.remaining})`}
                                     </span>
@@ -706,21 +706,21 @@ const ProductEcosystem = () => {
                           </div>
 
                           {currentStep === 4 && (
-                            <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-700 leading-relaxed">
+                            <div className="p-3.5 rounded-md bg-[#ECE8DF] border border-amber-200 text-xs text-[#2B3850] leading-relaxed">
                               <span className="font-bold text-amber-800">Verification Target Found:</span> Patient <span className="font-bold">Rohan Kapoor</span> is marked as <span className="font-bold text-amber-700">Partial Paid</span> with <span className="font-bold">₹3,500</span> outstanding.
                             </div>
                           )}
                         </div>
 
                         [Comment: Action CTA]
-                        <div className="pt-4 border-t border-slate-100">
+                        <div className="pt-4 border-t border-[#E4DFD5]">
                           {currentStep === 4 ? (
                             <button
                               onClick={() => {
                                 setSideMenuOpen(false);
                                 advanceStep(5);
                               }}
-                              className="w-full py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-md transition-all flex items-center justify-center gap-1.5 hover:shadow-lg relative"
+                              className="w-full py-2.5 rounded-md text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-all flex items-center justify-center gap-1.5 relative"
                             >
                               Complete Verification
                               <ChevronRight className="w-4 h-4" />
@@ -730,7 +730,7 @@ const ProductEcosystem = () => {
                               </span>
                             </button>
                           ) : (
-                            <div className="text-center text-[10px] text-slate-400 py-2 font-medium">
+                            <div className="text-center text-[10px] text-[#8A93A3] py-2 font-medium">
                               Close sidebar or reset demo to restart.
                             </div>
                           )}
@@ -757,7 +757,7 @@ const ProductEcosystem = () => {
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ type: "spring", stiffness: 200, damping: 12 }}
-                            className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-lg border border-emerald-200"
+                            className="w-16 h-16 rounded-full bg-[#ECE8DF] text-emerald-600 flex items-center justify-center border border-emerald-200"
                           >
                             <CheckCircle2 className="w-10 h-10" />
                           </motion.div>
@@ -766,22 +766,22 @@ const ProductEcosystem = () => {
                         [Comment: Text]
                         <div className="space-y-2">
                           <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">Verification Successful</h3>
-                          <p className="text-xs sm:text-sm text-slate-500 font-light leading-relaxed">
+                          <p className="text-xs sm:text-sm text-[#5A6578] font-light leading-relaxed">
                             You successfully completed the billing referral audit! NexEagle's unified architecture ensures that doctor referrals and patient payment records are seamlessly integrated.
                           </p>
                         </div>
 
                         [Comment: Checklist Details]
-                        <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 text-left space-y-2.5 max-w-sm mx-auto text-xs font-semibold text-slate-700">
-                          <div className="flex items-center gap-2 text-slate-800">
+                        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-4 text-left space-y-2.5 max-w-sm mx-auto text-xs font-semibold text-[#2B3850]">
+                          <div className="flex items-center gap-2 text-[#12203A]">
                             <span className="text-emerald-500 font-bold">✓</span>
                             <span>Billing Sub-System Accessed</span>
                           </div>
-                          <div className="flex items-center gap-2 text-slate-800">
+                          <div className="flex items-center gap-2 text-[#12203A]">
                             <span className="text-emerald-500 font-bold">✓</span>
                             <span>Partner Referral Directory Opened</span>
                           </div>
-                          <div className="flex items-center gap-2 text-slate-800">
+                          <div className="flex items-center gap-2 text-[#12203A]">
                             <span className="text-emerald-500 font-bold">✓</span>
                             <span>Referred Patients Drawer Loaded</span>
                           </div>
@@ -795,14 +795,14 @@ const ProductEcosystem = () => {
                         <div className="flex items-center justify-center gap-3">
                           <button 
                             onClick={handleReset}
-                            className="flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 transition-colors py-2 px-4 rounded-xl border border-slate-200 shadow-sm"
+                            className="flex items-center gap-1.5 text-xs font-bold text-[#2B3850] bg-white hover:bg-[#ECE8DF] transition-colors py-2 px-4 rounded-md border border-[#D9D4CA]"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             Test Again
                           </button>
 
                           <Link href="/contact">
-                            <button className="flex items-center gap-1 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-md py-2 px-4 rounded-xl transition-all">
+                            <button className="flex items-center gap-1 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white py-2 px-4 rounded-md transition-all">
                               Request Live Demo
                               <ChevronRight className="w-4 h-4" />
                             </button>

@@ -10,7 +10,10 @@ const config: Config = {
 			fontFamily: {
 				sans: ['var(--font-sans)'],
 				display: ['var(--font-display)'],
+				mono: ['var(--font-mono)'],
 			},
+			// Direction B: square, quiet corners everywhere (buttons 4px, boxes up to 8px).
+			borderRadius: { xl: '6px', '2xl': '8px', '3xl': '10px' },
 			colors: {
 				border: 'hsl(var(--border))',
 				background: 'hsl(var(--background))',

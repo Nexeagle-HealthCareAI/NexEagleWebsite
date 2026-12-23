@@ -145,20 +145,20 @@ export default function ServicesPage() {
         pose={{ src: "/assets/vita/vita-present.webp", w: 753, h: 760, alt: "Vita presenting" }}
       />
 
-      <section className="bg-white pb-20 pt-4 sm:pb-28" aria-labelledby="svc-title">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <h2 id="svc-title" className="max-w-2xl font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0e2343] sm:text-5xl">What we can do for you</h2>
+      <section className="pb-20 pt-4 sm:pb-28" aria-labelledby="svc-title">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <h2 id="svc-title" className="max-w-2xl font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#12203A] sm:text-5xl">What we can do for you</h2>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map(({ Icon, name, line, items }, i) => (
-              <Reveal as="li" key={name} delay={(i % 3) * 0.06} className="spot-host rounded-[1.5rem] border border-slate-200 bg-white p-7 transition-[border-color,box-shadow] hover:border-[#1ea99b]/60 hover:shadow-[0_30px_70px_-40px_rgba(14,35,67,0.45)]">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#1ea99b]/10 text-[#12857a]"><Icon className="h-5 w-5" /></span>
-                <h3 className="mt-5 font-display text-xl font-semibold text-[#0e2343]">{name}</h3>
-                <p className="mt-1 text-slate-600">{line}</p>
+              <Reveal as="li" key={name} delay={(i % 3) * 0.06} className="spot-host border-t border-[#12203A] pt-6 transition-[border-color,box-shadow] hover:border-[#0E7A70]/60">
+                <span className="grid h-11 w-11 place-items-center rounded-md border border-[#D9D4CA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
+                <h3 className="mt-5 font-display text-xl font-medium text-[#12203A]">{name}</h3>
+                <p className="mt-1 text-[#3D4A5F]">{line}</p>
                 <ul className="mt-4 space-y-2">
                   {items.map((it) => (
-                    <li key={it} className="flex items-start gap-2.5 text-sm text-[#0e2343]">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1ea99b]" strokeWidth={3} />
-                      <span className="text-[#0e2343]">{it}</span>
+                    <li key={it} className="flex items-start gap-2.5 text-sm text-[#12203A]">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0E7A70]" strokeWidth={3} />
+                      <span className="text-[#12203A]">{it}</span>
                     </li>
                   ))}
                 </ul>
@@ -168,22 +168,22 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-[#0e2343] py-20 text-white sm:py-28" aria-labelledby="proof-title">
-        <div className="mx-auto grid max-w-[1320px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+      <section className="bg-[#12203A] py-20 text-white sm:py-28" aria-labelledby="proof-title">
+        <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#5fd6c9]">Our own work</p>
-            <h2 id="proof-title" className="mt-3 font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-5xl">Built, shipped and used every day</h2>
-            <p className="mt-4 max-w-md text-lg text-white/75">The best evidence of how we work is what we've built for hospitals ourselves.</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#7FD1C7]">Our own work</p>
+            <h2 id="proof-title" className="mt-3 font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-white sm:text-5xl">Built, shipped and used every day</h2>
+            <p className="mt-4 max-w-md text-lg text-white/75">The best evidence of how we work is what we&apos;ve built for hospitals ourselves.</p>
           </div>
           <ul className="space-y-4 lg:col-span-7">
             {PROOF.map((p, i) => (
               <Reveal as="li" key={p.name} delay={i * 0.06}>
-                <Link href={p.href} className="group flex items-center justify-between gap-6 rounded-2xl border border-white/15 bg-white/5 p-6 transition-colors hover:bg-white/10">
+                <Link href={p.href} className="group flex items-center justify-between gap-6 rounded-lg border border-white/15 bg-white/5 p-6 transition-colors hover:bg-white/10">
                   <span>
-                    <span className="block font-display text-2xl font-semibold text-white">{p.name}</span>
+                    <span className="block font-display text-2xl font-medium text-white">{p.name}</span>
                     <span className="mt-1 block text-white/70">{p.what}</span>
                   </span>
-                  <span className="text-2xl text-[#5fd6c9] transition-transform group-hover:translate-x-1">→</span>
+                  <span className="text-2xl text-[#7FD1C7] transition-transform group-hover:translate-x-1">→</span>
                 </Link>
               </Reveal>
             ))}
@@ -191,15 +191,15 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 sm:py-28" aria-labelledby="proc-title">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <h2 id="proc-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0e2343] sm:text-5xl">How a project runs</h2>
+      <section className="py-20 sm:py-28" aria-labelledby="proc-title">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <h2 id="proc-title" className="font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#12203A] sm:text-5xl">How a project runs</h2>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 0.06} className="border-t-2 border-[#1ea99b] pt-5">
-                <span className="font-display text-sm font-semibold text-[#12857a]">0{i + 1}</span>
-                <h3 className="mt-2 font-display text-xl font-semibold text-[#0e2343]">{s.title}</h3>
-                <p className="mt-1.5 leading-relaxed text-slate-600">{s.body}</p>
+              <Reveal as="li" key={s.title} delay={i * 0.06} className="border-t-2 border-[#0E7A70] pt-5">
+                <span className="font-display text-sm font-medium text-[#0E7A70]">0{i + 1}</span>
+                <h3 className="mt-2 font-display text-xl font-medium text-[#12203A]">{s.title}</h3>
+                <p className="mt-1.5 leading-relaxed text-[#3D4A5F]">{s.body}</p>
               </Reveal>
             ))}
           </ol>

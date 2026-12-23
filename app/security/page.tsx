@@ -69,22 +69,22 @@ export default function SecurityPage() {
         pose={{ src: "/assets/vita/vita-relax.webp", w: 725, h: 640, alt: "Vita relaxing" }}
       />
 
-      <section className="bg-white py-16 sm:py-20" aria-label="How we protect data">
-        <ul className="mx-auto grid max-w-[1320px] gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:px-12">
+      <section className="py-16 sm:py-20" aria-label="How we protect data">
+        <ul className="mx-auto grid max-w-[1280px] gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:px-10">
           {PILLARS.map(({ Icon, title, body }, i) => (
-            <Reveal as="li" key={title} delay={(i % 3) * 0.06} className="rounded-[20px] border border-slate-200 bg-white p-6">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#1ea99b]/10 text-[#12857a]"><Icon className="h-5 w-5" /></span>
-              <h2 className="mt-4 font-display text-lg font-bold text-[#0e2343]">{title}</h2>
-              <p className="mt-1.5 leading-relaxed text-slate-600">{body}</p>
+            <Reveal as="li" key={title} delay={(i % 3) * 0.06} className="border-t border-[#12203A] pt-6">
+              <span className="grid h-11 w-11 place-items-center rounded-md border border-[#D9D4CA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
+              <h2 className="mt-4 font-display text-lg font-medium text-[#12203A]">{title}</h2>
+              <p className="mt-1.5 leading-relaxed text-[#3D4A5F]">{body}</p>
             </Reveal>
           ))}
         </ul>
       </section>
 
-      <div id="details" className="scroll-mt-20 border-t border-slate-200 bg-white pt-16">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12">
-          <h2 className="font-display text-[2rem] font-bold tracking-[-0.03em] text-[#0e2343] sm:text-[2.6rem]">The details</h2>
-          <p className="mt-3 max-w-2xl text-slate-600">
+      <div id="details" className="scroll-mt-20 border-t border-[#D9D4CA] bg-white pt-16">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <h2 className="font-display text-[2rem] font-medium tracking-[-0.015em] text-[#12203A] sm:text-[2.6rem]">The details</h2>
+          <p className="mt-3 max-w-2xl text-[#3D4A5F]">
             How systems and data are protected in practice. We name a certificate only once it has been issued.
           </p>
         </div>
@@ -95,25 +95,25 @@ export default function SecurityPage() {
         />
       </div>
 
-      <section className="bg-[#f6f8fb] py-20 sm:py-24" aria-labelledby="docs-title">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-12">
-          <h2 id="docs-title" className="font-display text-[2rem] font-bold tracking-[-0.03em] text-[#0e2343] sm:text-[2.6rem]">Policies and documents</h2>
+      <section className="bg-[#F5F3EE] py-20 sm:py-24" aria-labelledby="docs-title">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <h2 id="docs-title" className="font-display text-[2rem] font-medium tracking-[-0.015em] text-[#12203A] sm:text-[2.6rem]">Policies and documents</h2>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {DOCS.map((d) => (
               <li key={d.href}>
-                <Link href={d.href} data-spot className="group flex h-full flex-col rounded-[20px] border border-slate-200 bg-white p-6 transition-colors hover:border-[#1ea99b]">
-                  <FileText className="h-5 w-5 text-[#12857a]" />
-                  <span className="mt-4 font-display text-xl font-bold text-[#0e2343]">{d.title}</span>
-                  <span className="mt-1 text-slate-600">{d.body}</span>
-                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-[#12857a]">Read<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+                <Link href={d.href} data-spot className="group flex h-full flex-col border-t border-[#12203A] pt-6 transition-colors hover:border-[#0E7A70]">
+                  <FileText className="h-5 w-5 text-[#0E7A70]" />
+                  <span className="mt-4 font-display text-xl font-medium text-[#12203A]">{d.title}</span>
+                  <span className="mt-1 text-[#3D4A5F]">{d.body}</span>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-[#0E7A70]">Read<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-col gap-4 rounded-[20px] border border-slate-200 bg-white p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+          <div className="mt-10 flex flex-col gap-4 border-t border-[#12203A] pt-6 sm:flex-row sm:items-center sm:justify-between sm:p-9">
             <div>
-              <p className="font-display text-xl font-bold text-[#0e2343]">For your IT team</p>
-              <p className="mt-1 max-w-xl text-slate-600">We share detailed security documentation with hospitals evaluating NexEagle. Write to us and we will send it.</p>
+              <p className="font-display text-xl font-medium text-[#12203A]">For your IT team</p>
+              <p className="mt-1 max-w-xl text-[#3D4A5F]">We share detailed security documentation with hospitals evaluating NexEagle. Write to us and we will send it.</p>
             </div>
             <a href={REQUEST_DOCS} className={`${btnPrimary} gap-2`}>
               <Download className="h-4 w-4" />

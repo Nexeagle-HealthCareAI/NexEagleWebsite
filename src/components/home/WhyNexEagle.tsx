@@ -33,7 +33,7 @@ const WhyNexEagle = () => {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-gradient-to-b from-slate-50 to-white">
+    <section className="py-24 md:py-32 bg-[#ECE8DF]">
       <div className="container px-6 md:px-8 lg:px-12">
         <div className="max-w-6xl mx-auto">
           
@@ -57,7 +57,7 @@ const WhyNexEagle = () => {
                   </div>
                   <div className="pt-2">
                     <h3 className="text-2xl font-bold text-slate-900 mb-3">{item.title}</h3>
-                    <p className="text-slate-600 leading-relaxed">{item.description}</p>
+                    <p className="text-[#3D4A5F] leading-relaxed">{item.description}</p>
                   </div>
                 </div>
               </div>
@@ -65,22 +65,22 @@ const WhyNexEagle = () => {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 pt-16 border-t border-slate-200">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 pt-16 border-t border-[#D9D4CA]">
             <div className="text-center">
               <div className="text-4xl font-bold text-slate-900 mb-2">4</div>
-              <div className="text-sm text-slate-600">Healthcare Products</div>
+              <div className="text-sm text-[#3D4A5F]">Healthcare Products</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-slate-900 mb-2">100+</div>
-              <div className="text-sm text-slate-600">Custom Projects</div>
+              <div className="text-sm text-[#3D4A5F]">Custom Projects</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-slate-900 mb-2">50+</div>
-              <div className="text-sm text-slate-600">Happy Clients</div>
+              <div className="text-sm text-[#3D4A5F]">Happy Clients</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-slate-900 mb-2">24/7</div>
-              <div className="text-sm text-slate-600">Support Available</div>
+              <div className="text-sm text-[#3D4A5F]">Support Available</div>
             </div>
           </div>
 

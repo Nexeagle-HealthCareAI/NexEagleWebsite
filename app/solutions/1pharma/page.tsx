@@ -37,7 +37,7 @@ const c: ProductConfig = {
   slug: "1pharma",
   name: "1Pharma",
   category: "Pharmacy & inventory",
-  dot: "bg-[#22a559]",
+  dot: "bg-[#0E7A70]",
   pose: { src: "/assets/vita/vita-present.webp", w: 753, h: 760, alt: "1Pharma Vita presenting" },
   h1: "Pharmacy software that knows the prescription before the patient arrives",
   sub: "Prescriptions arrive from the doctor's desk, stock and expiry look after themselves, and every sale lands on the right bill. For hospital pharmacies and medical stores.",

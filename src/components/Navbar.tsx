@@ -11,13 +11,13 @@ import { APPS, DOCTORDEKHO_URL } from "@/lib/site";
 import { NAV, type NavGroup, type NavLink } from "@/lib/nav";
 import { useSiteContent } from "@/components/SiteContentProvider";
 
-const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
+const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
 
 function Wordmark() {
   return (
     <span className="flex items-center gap-1.5">
       <Image src="/assets/logo.webp" alt="" width={44} height={44} priority className="h-10 w-10 object-contain" />
-      <span className="font-display text-[1.35rem] font-bold leading-none tracking-[-0.03em] text-[#0e2343]">NexEagle</span>
+      <span className="font-display text-[1.45rem] font-medium leading-none tracking-[-0.02em] text-[#12203A]">NexEagle</span>
     </span>
   );
 }
@@ -58,9 +58,9 @@ function Dropdown({ g, pathname }: { g: NavGroup; pathname: string }) {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-medium transition-colors xl:px-3.5",
+          "flex items-center gap-1 whitespace-nowrap rounded-[4px] px-3 py-2 text-[0.95rem] font-medium transition-colors xl:px-3.5",
           focusRing,
-          groupActive(g, pathname) ? "text-[#0e2343]" : "text-slate-600 hover:text-[#0e2343]"
+          groupActive(g, pathname) ? "text-[#12203A]" : "text-[#3D4A5F] hover:text-[#12203A]"
         )}
       >
         {g.name}
@@ -75,17 +75,17 @@ function Dropdown({ g, pathname }: { g: NavGroup; pathname: string }) {
             transition={{ duration: 0.16 }}
             className={cn("absolute left-0 top-full pt-3", wide ? "w-[36rem]" : "w-[22rem]")}
           >
-            <ul className={cn("grid gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_24px_60px_-24px_rgba(14,35,67,0.35)]", wide && "grid-cols-2")}>
+            <ul className={cn("grid gap-0 rounded-[4px] border border-[#C9C2B4] bg-[#F5F3EE] p-2", wide && "grid-cols-2")}>
               {links.map((l) => (
                 <li key={l.name}>
-                  <MenuLink l={l} className={cn("flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50", focusRing)}>
+                  <MenuLink l={l} className={cn("flex items-start gap-3 rounded-[2px] p-3 transition-colors hover:bg-[#ECE8DF]", focusRing)}>
                     {l.dot && <span aria-hidden className={cn("mt-2 h-2 w-2 shrink-0 rounded-full", l.dot)} />}
                     <span>
-                      <span className="flex items-center gap-1 font-display font-semibold text-[#0e2343]">
+                      <span className="flex items-center gap-1 font-display text-[1.1rem] font-medium text-[#12203A]">
                         {l.name}
-                        {l.external && <ArrowUpRight aria-hidden className="h-3.5 w-3.5 text-slate-400" />}
+                        {l.external && <ArrowUpRight aria-hidden className="h-3.5 w-3.5 text-[#8A93A3]" />}
                       </span>
-                      {l.line && <span className="block text-sm leading-snug text-slate-500">{l.line}</span>}
+                      {l.line && <span className="block text-sm leading-snug text-[#5A6578]">{l.line}</span>}
                     </span>
                   </MenuLink>
                 </li>
@@ -114,19 +114,19 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {notice.on && (
-        <div className="flex h-9 items-center justify-center bg-[#0e2343] px-4 text-center text-sm text-white" role="region" aria-label="Notice">
+        <div className="flex h-9 items-center justify-center bg-[#12203A] px-4 text-center text-sm text-white" role="region" aria-label="Notice">
           <p className="truncate !text-white">
             {notice.text}
             {notice.link && notice.linkText && (
               notice.link.startsWith("/")
-                ? <Link href={notice.link} className={cn("ml-2 font-semibold text-[#5fd6c9] underline-offset-2 hover:underline", focusRing)}>{notice.linkText} →</Link>
-                : <a href={notice.link} target="_blank" rel="noopener noreferrer" className={cn("ml-2 font-semibold text-[#5fd6c9] underline-offset-2 hover:underline", focusRing)}>{notice.linkText} →</a>
+                ? <Link href={notice.link} className={cn("ml-2 font-medium text-[#7FD1C7] hover:text-white", focusRing)}>{notice.linkText} →</Link>
+                : <a href={notice.link} target="_blank" rel="noopener noreferrer" className={cn("ml-2 font-medium text-[#7FD1C7] hover:text-white", focusRing)}>{notice.linkText} →</a>
             )}
           </p>
         </div>
       )}
-      <div className="border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
-      <nav className="mx-auto flex h-[4.5rem] max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12" aria-label="Main">
+      <div className="border-b border-[#D9D4CA] bg-[#F5F3EE]">
+      <nav className="mx-auto flex h-[4.5rem] max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10" aria-label="Main">
         <Link href="/" aria-label="NexEagle home" className={cn("rounded-lg", focusRing)}>
           <Wordmark />
         </Link>
@@ -140,9 +140,9 @@ export default function Navbar() {
                 href={g.href}
                 aria-current={groupActive(g, pathname) ? "page" : undefined}
                 className={cn(
-                  "whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-medium transition-colors xl:px-3.5",
+                  "whitespace-nowrap rounded-[4px] px-3 py-2 text-[0.95rem] font-medium transition-colors xl:px-3.5",
                   focusRing,
-                  groupActive(g, pathname) ? "text-[#0e2343]" : "text-slate-600 hover:text-[#0e2343]"
+                  groupActive(g, pathname) ? "text-[#12203A]" : "text-[#3D4A5F] hover:text-[#12203A]"
                 )}
               >
                 {g.name}
@@ -156,16 +156,16 @@ export default function Navbar() {
         <div className="hidden items-center gap-2 lg:flex">
           <a
             href={DOCTORDEKHO_URL}
-            className={cn("flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-medium text-slate-600 transition-colors hover:text-[#0e2343]", focusRing)}
+            className={cn("flex items-center gap-2 whitespace-nowrap rounded-[4px] px-3 py-2 text-[0.95rem] font-medium text-[#3D4A5F] transition-colors hover:text-[#12203A]", focusRing)}
           >
-            <Stethoscope aria-hidden className="h-4 w-4 text-[#12857a]" />
+            <Stethoscope aria-hidden className="h-4 w-4 text-[#0E7A70]" />
             <span className="hidden xl:inline">Patients: find a doctor</span>
             <span className="xl:hidden">Find a doctor</span>
           </a>
           <Link
             href="/contact"
             data-track="nav_demo"
-            className={cn("whitespace-nowrap rounded-xl bg-[#0e2343] px-5 py-2.5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-[#13305c]", focusRing)}
+            className={cn("whitespace-nowrap rounded-[4px] bg-[#12203A] px-5 py-2.5 text-[0.95rem] font-medium !text-[#F5F3EE] transition-colors hover:bg-[#1D3050]", focusRing)}
           >
             Book a demo
           </Link>
@@ -178,7 +178,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          className={cn("-mr-1 grid h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white text-[#0e2343] lg:hidden", focusRing)}
+          className={cn("-mr-1 grid h-11 w-11 place-items-center rounded-[4px] border border-[#C9C2B4] bg-transparent text-[#12203A] lg:hidden", focusRing)}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -193,7 +193,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className={cn("fixed inset-x-0 bottom-0 overflow-y-auto bg-white lg:hidden", notice.on ? "top-[6.75rem]" : "top-[4.5rem]")}
+            className={cn("fixed inset-x-0 bottom-0 overflow-y-auto bg-[#F5F3EE] lg:hidden", notice.on ? "top-[6.75rem]" : "top-[4.5rem]")}
           >
             <motion.div
               initial="hidden"
@@ -202,21 +202,21 @@ export default function Navbar() {
               className="mx-auto flex min-h-full max-w-xl flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-8"
             >
               {NAV.map((g) => (
-                <motion.div key={g.name} variants={item(reduce)} className="border-b border-slate-100 py-3">
+                <motion.div key={g.name} variants={item(reduce)} className="border-b border-[#E4DFD5] py-3">
                   {g.href ? (
-                    <Link href={g.href} className="block rounded-xl px-2 py-2 font-display text-xl font-semibold text-[#0e2343] active:bg-slate-50">
+                    <Link href={g.href} className="block rounded-[4px] px-2 py-2 font-display text-xl font-medium text-[#12203A] active:bg-[#ECE8DF]">
                       {g.name}
                     </Link>
                   ) : (
                     <>
-                      <p className="px-2 pb-1 text-sm font-medium text-slate-500">{g.name}</p>
+                      <p className="px-2 pb-1 text-sm font-medium text-[#5A6578]">{g.name}</p>
                       <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
                         {(g.links ?? []).map((l) => (
                           <li key={l.name}>
-                            <MenuLink l={l} className="flex min-h-11 items-center gap-2.5 rounded-xl px-2 py-2 text-[1.05rem] font-medium text-[#0e2343] active:bg-slate-50">
+                            <MenuLink l={l} className="flex min-h-11 items-center gap-2.5 rounded-[4px] px-2 py-2 text-[1.05rem] font-medium text-[#12203A] active:bg-[#ECE8DF]">
                               {l.dot && <span aria-hidden className={cn("h-2 w-2 shrink-0 rounded-full", l.dot)} />}
                               {l.name}
-                              {l.external && <ArrowUpRight aria-hidden className="h-4 w-4 text-slate-400" />}
+                              {l.external && <ArrowUpRight aria-hidden className="h-4 w-4 text-[#8A93A3]" />}
                             </MenuLink>
                           </li>
                         ))}
@@ -225,17 +225,17 @@ export default function Navbar() {
                   )}
                 </motion.div>
               ))}
-              <motion.p variants={item(reduce)} className="px-2 pb-1 pt-5 text-sm font-medium text-slate-500">Sign in</motion.p>
+              <motion.p variants={item(reduce)} className="px-2 pb-1 pt-5 text-sm font-medium text-[#5A6578]">Sign in</motion.p>
               <motion.div variants={item(reduce)} className="flex flex-wrap gap-2 px-1">
                 {APPS.map((a) => (
-                  <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-1 rounded-full border border-slate-200 px-4 font-semibold text-[#12857a] active:bg-slate-50">
+                  <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-1 rounded-[4px] border border-[#D9D4CA] px-4 font-medium text-[#0E7A70] active:bg-[#ECE8DF]">
                     {a.name}
                     <ArrowUpRight aria-hidden className="h-4 w-4" />
                   </a>
                 ))}
               </motion.div>
               <motion.div variants={item(reduce)} className="mt-auto pt-8">
-                <Link href="/contact" className="flex h-14 items-center justify-center rounded-xl bg-[#0e2343] font-semibold text-white">
+                <Link href="/contact" className="flex h-14 items-center justify-center rounded-[4px] bg-[#12203A] font-medium !text-[#F5F3EE]">
                   Book a demo
                 </Link>
               </motion.div>

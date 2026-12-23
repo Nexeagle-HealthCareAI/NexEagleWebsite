@@ -36,23 +36,23 @@ export default function LegalPage({
   }, [sections]);
 
   return (
-    <section className="bg-white pb-24 pt-4" aria-label="Contents">
-      <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
+    <section className="pb-24 pt-4" aria-label="Contents">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-10">
         {/* contents */}
         <nav aria-label="On this page" className="min-w-0 lg:col-span-4">
           <div className="lg:sticky lg:top-24">
-            {updated && <p className="mb-4 text-sm text-slate-500">Last updated {updated}</p>}
-            <p className="mb-2 text-sm font-semibold text-[#0e2343]">On this page</p>
-            <ol className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] lg:block lg:space-y-0.5 lg:overflow-visible lg:border-l lg:border-slate-200 lg:pb-0">
+            {updated && <p className="mb-4 text-sm text-[#5A6578]">Last updated {updated}</p>}
+            <p className="mb-2 text-sm font-semibold text-[#12203A]">On this page</p>
+            <ol className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] lg:block lg:space-y-0.5 lg:overflow-visible lg:border-l lg:border-[#D9D4CA] lg:pb-0">
               {sections.map((s, i) => (
                 <li key={s.id} className="shrink-0">
                   <a
                     href={`#${s.id}`}
-                    className={`block whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm transition-colors lg:-ml-px lg:whitespace-normal lg:rounded-none lg:border-0 lg:border-l-2 lg:px-4 lg:py-2 ${
-                      active === s.id ? "border-[#1ea99b] bg-[#1ea99b]/10 font-semibold text-[#0e2343] lg:bg-transparent" : "border-slate-200 text-slate-500 hover:text-[#0e2343] lg:border-transparent"
+                    className={`block whitespace-nowrap rounded-[4px] border px-3.5 py-1.5 text-sm transition-colors lg:-ml-px lg:whitespace-normal lg:rounded-none lg:border-0 lg:border-l-2 lg:px-4 lg:py-2 ${
+                      active === s.id ? "border-[#0E7A70] border border-[#D9D4CA] font-semibold text-[#12203A] lg:bg-transparent" : "border-[#D9D4CA] text-[#5A6578] hover:text-[#12203A] lg:border-transparent"
                     }`}
                   >
-                    <span className="mr-1.5 text-slate-400">{i + 1}.</span>
+                    <span className="mr-1.5 text-[#8A93A3]">{i + 1}.</span>
                     {s.title}
                   </a>
                 </li>
@@ -63,27 +63,27 @@ export default function LegalPage({
 
         {/* body */}
         <div className="min-w-0 lg:col-span-8">
-          {intro && <p className="mb-10 text-lg leading-relaxed text-slate-700">{intro}</p>}
+          {intro && <p className="mb-10 text-lg leading-relaxed text-[#2B3850]">{intro}</p>}
           {before}
           <div className="space-y-14">
             {sections.map((s, i) => (
               <article key={s.id} id={s.id} className="scroll-mt-24">
-                <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#0e2343] sm:text-[1.75rem]">
+                <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#12203A] sm:text-[1.75rem]">
                   <span className="mr-2 text-slate-300">{i + 1}.</span>
                   {s.title}
                 </h2>
-                {s.description && <p className="mt-2 text-slate-500">{s.description}</p>}
+                {s.description && <p className="mt-2 text-[#5A6578]">{s.description}</p>}
                 <div className="mt-5 space-y-5">
                   {s.content.map((c, k) => (
                     <div key={k}>
-                      {c.subtitle && <h3 className="font-display text-lg font-semibold text-[#0e2343]">{c.subtitle}</h3>}
-                      {c.text && <p className="mt-1.5 max-w-[44rem] leading-[1.75] text-slate-700">{c.text}</p>}
+                      {c.subtitle && <h3 className="font-display text-lg font-medium text-[#12203A]">{c.subtitle}</h3>}
+                      {c.text && <p className="mt-1.5 max-w-[44rem] leading-[1.75] text-[#2B3850]">{c.text}</p>}
                       {c.items && (
                         <ul className="mt-2.5 max-w-[44rem] space-y-2">
                           {c.items.map((it) => (
-                            <li key={it} className="flex gap-3 leading-relaxed text-slate-700">
-                              <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#1ea99b]" />
-                              <span className="text-slate-700">{it}</span>
+                            <li key={it} className="flex gap-3 leading-relaxed text-[#2B3850]">
+                              <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0E7A70]" />
+                              <span className="text-[#2B3850]">{it}</span>
                             </li>
                           ))}
                         </ul>
@@ -95,13 +95,13 @@ export default function LegalPage({
             ))}
           </div>
 
-          <div className="mt-16 flex flex-col gap-4 rounded-[1.5rem] bg-[#f4f8f8] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="mt-16 flex flex-col gap-4 rounded-lg bg-[#ECE8DF] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
-              <p className="font-display text-xl font-semibold text-[#0e2343]">{contact.title}</p>
-              <p className="mt-1 max-w-lg text-slate-600">{contact.body}</p>
-              <p className="mt-2 text-sm text-slate-500">NexEagle, Kolkata, West Bengal, India</p>
+              <p className="font-display text-xl font-medium text-[#12203A]">{contact.title}</p>
+              <p className="mt-1 max-w-lg text-[#3D4A5F]">{contact.body}</p>
+              <p className="mt-2 text-sm text-[#5A6578]">NexEagle, Kolkata, West Bengal, India</p>
             </div>
-            <a href={`mailto:${contact.email}`} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#0e2343] px-6 font-semibold text-white hover:bg-[#13305c]">
+            <a href={`mailto:${contact.email}`} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#12203A] px-6 font-medium text-white hover:bg-[#1D3050]">
               <Mail className="h-4 w-4" />
               <span className="text-white">{contact.email}</span>
             </a>

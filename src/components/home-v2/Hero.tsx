@@ -19,13 +19,13 @@ const StoryScene = dynamic(() => import("./StoryScene"), {
   ssr: false,
   loading: () => (
     <div className="absolute inset-0 grid place-items-center">
-      <div className="h-3/4 w-3/4 rounded-[45%] bg-[radial-gradient(closest-side,hsl(var(--brand-teal)/0.16),transparent)]" />
+      <div className="h-3/4 w-3/4 rounded-[45%] hidden" />
     </div>
   ),
 });
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const COLOR: Record<string, string> = { "Vita for patients": "#8a6fe0", "1HMS Vita": "#1ea99b", "1Rad Vita": "#1599db" };
+const COLOR: Record<string, string> = { "Vita for patients": "#0E7A70", "1HMS Vita": "#0E7A70", "1Rad Vita": "#2F5D8A" };
 
 const CAPTION: Record<Screen, string> = {
   find: "The patient describes the symptoms. Vita picks the right specialty, finds nearby doctors with free slots and books one.",
@@ -41,7 +41,7 @@ const DOORS = [
   { key: "patient", label: "A patient", href: DOCTORDEKHO_URL, Icon: User, external: true },
 ];
 const doorCls =
-  "inline-flex h-10 items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 text-[0.92rem] font-medium backdrop-blur transition-[border-color,background-color,transform] hover:border-[#1ea99b] hover:bg-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]";
+  "inline-flex h-10 items-center gap-2 rounded-full border border-[#D9D4CA] bg-white/80 px-4 text-[0.92rem] font-medium backdrop-blur transition-[border-color,background-color,transform] hover:border-[#0E7A70] hover:bg-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
 
 export default function Hero() {
   const [i, setI] = useState(0);
@@ -67,32 +67,32 @@ export default function Hero() {
 
   return (
     <section ref={ref} className="relative -mt-[4.5rem] overflow-hidden pt-[4.5rem]" aria-labelledby="hero-title">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_55%_at_74%_48%,hsl(var(--brand-teal)/0.13),transparent_70%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-transparent" />
 
-      <div className="relative mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-y-4 px-5 pb-10 pt-6 sm:px-8 md:pt-10 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:gap-x-6 lg:px-12 lg:pb-12 lg:pt-2">
+      <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-y-4 px-5 pb-10 pt-6 sm:px-8 md:pt-10 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:gap-x-6 lg:px-10 lg:pb-12 lg:pt-2">
         {/* Message */}
         <div className="relative z-10 lg:col-span-5">
-          <motion.p {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-[#1ea99b]/30 bg-white/70 px-3.5 py-1.5 text-[0.85rem] font-medium text-[#12857a] backdrop-blur">
-            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1ea99b] opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#1ea99b]" /></span>
+          <motion.p {...rise(0)} className="inline-flex items-center gap-2 rounded-full border border-[#0E7A70]/30 bg-white/70 px-3.5 py-1.5 text-[0.85rem] font-medium text-[#0E7A70] backdrop-blur">
+            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0E7A70] opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#0E7A70]" /></span>
             Vita, NexEagle&apos;s AI agent for hospitals
           </motion.p>
           <motion.h1
             id="hero-title"
             {...rise(0.06)}
-            className="mt-5 font-display text-[2.5rem] font-semibold leading-[1.0] tracking-[-0.035em] text-[#0e2343] sm:text-[3.3rem] xl:text-[3.6rem]"
+            className="mt-5 font-display text-[2.5rem] font-semibold leading-[1.0] tracking-[-0.035em] text-[#12203A] sm:text-[3.3rem] xl:text-[3.6rem]"
             style={{ fontVariationSettings: "'opsz' 96, 'wdth' 92" }}
           >
             Hospital software that does the paperwork itself.
           </motion.h1>
-          <motion.p {...rise(0.16)} className="mt-5 max-w-[33rem] text-[1.05rem] leading-relaxed text-slate-600 sm:text-lg">
+          <motion.p {...rise(0.16)} className="mt-5 max-w-[33rem] text-[1.05rem] leading-relaxed text-[#3D4A5F] sm:text-lg">
             Vita finds patients the right doctor, runs your front desk, wards and billing in 1HMS, and drafts radiology reports in 1Rad. Your doctors check and sign. Your staff stop typing.
           </motion.p>
           <motion.div {...rise(0.26)} className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="/contact"
               data-track="hero_book_demo"
-              className="inline-flex h-[3.25rem] items-center justify-center whitespace-nowrap rounded-full bg-[#0e2343] px-7 text-[0.98rem] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(14,35,67,0.6)] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#13305c] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]"
+              className="inline-flex h-[3.25rem] items-center justify-center whitespace-nowrap rounded-[4px] bg-[#12203A] px-7 text-[0.98rem] font-semibold text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#1D3050] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]"
             >
               Book a demo
             </Link>
@@ -101,7 +101,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               data-track="hero_whatsapp"
-              className="group inline-flex h-[3.25rem] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-slate-300/80 bg-white/70 px-6 text-[0.98rem] font-semibold text-[#0e2343] backdrop-blur transition-[border-color,color,transform] hover:border-[#25d366] hover:text-[#128c4a] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1ea99b]"
+              className="group inline-flex h-[3.25rem] items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-[#C9C2B4]/80 bg-white/70 px-6 text-[0.98rem] font-semibold text-[#12203A] backdrop-blur transition-[border-color,color,transform] hover:border-[#25d366] hover:text-[#128c4a] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]"
             >
               <MessageCircle className="h-4 w-4 text-[#25d366]" />
               Ask a quick question
@@ -110,19 +110,19 @@ export default function Hero() {
 
           {/* Doors: each visitor picks who they are and lands on a page written for them */}
           <motion.nav {...rise(0.36)} aria-label="Choose what describes you" className="mt-8">
-            <p className="text-sm font-medium text-slate-500">I&apos;m here as</p>
+            <p className="text-sm font-medium text-[#5A6578]">I&apos;m here as</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {DOORS.map((d) => (
                 <li key={d.label}>
                   {d.external ? (
                     <a href={d.href} data-track={`hero_door_${d.key}`} className={doorCls}>
-                      <d.Icon className="h-4 w-4 text-[#12857a]" />
-                      <span className="text-[#0e2343]">{d.label}</span>
+                      <d.Icon className="h-4 w-4 text-[#0E7A70]" />
+                      <span className="text-[#12203A]">{d.label}</span>
                     </a>
                   ) : (
                     <Link href={d.href} data-track={`hero_door_${d.key}`} className={doorCls}>
-                      <d.Icon className="h-4 w-4 text-[#12857a]" />
-                      <span className="text-[#0e2343]">{d.label}</span>
+                      <d.Icon className="h-4 w-4 text-[#0E7A70]" />
+                      <span className="text-[#12203A]">{d.label}</span>
                     </Link>
                   )}
                 </li>
@@ -130,9 +130,9 @@ export default function Hero() {
             </ul>
           </motion.nav>
 
-          <motion.p {...rise(0.44)} className="mt-6 flex max-w-[34rem] items-start gap-2 text-[0.92rem] leading-snug text-slate-500">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1ea99b]" />
-            <span className="text-slate-500">Running every day at Sparsh Hospital, Kishanganj and Glisan Super Speciality Hospital, Purnea. Data hosted in India.</span>
+          <motion.p {...rise(0.44)} className="mt-6 flex max-w-[34rem] items-start gap-2 text-[0.92rem] leading-snug text-[#5A6578]">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0E7A70]" />
+            <span className="text-[#5A6578]">Running every day at Sparsh Hospital, Kishanganj and Glisan Super Speciality Hospital, Purnea. Data hosted in India.</span>
           </motion.p>
         </div>
 
@@ -157,7 +157,7 @@ export default function Hero() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduce ? undefined : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.35, ease }}
-                  className="pointer-events-auto flex max-w-[560px] items-center gap-3 rounded-2xl border border-white/70 bg-white/85 px-3.5 py-2.5 shadow-[0_16px_40px_-24px_rgba(14,35,67,0.5)] backdrop-blur"
+                  className="pointer-events-auto flex max-w-[560px] items-center gap-3 rounded-lg border border-white/70 bg-white/85 px-3.5 py-2.5 backdrop-blur"
                 >
                   <Image src={avatarFor(stage.agent)} alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-full" />
                   <div className="min-w-0">
@@ -165,7 +165,7 @@ export default function Hero() {
                       <span className="h-1.5 w-1.5 rounded-full" style={{ background: COLOR[stage.agent] }} />
                       {stage.agent}
                     </p>
-                    <p className="text-[0.9rem] leading-snug text-[#0e2343]">{CAPTION[stage.key]}</p>
+                    <p className="text-[0.9rem] leading-snug text-[#12203A]">{CAPTION[stage.key]}</p>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -182,12 +182,12 @@ export default function Hero() {
                     type="button"
                     onClick={() => pick(s.key)}
                     aria-pressed={on}
-                    className={`relative flex items-center gap-2 overflow-hidden rounded-full border px-3.5 py-2 text-[0.85rem] font-semibold transition-colors ${on ? "border-[#0e2343] bg-[#0e2343] text-white" : "border-slate-200 bg-white/80 text-[#0e2343] hover:border-[#1ea99b]"}`}
+                    className={`relative flex items-center gap-2 overflow-hidden rounded-full border px-3.5 py-2 text-[0.85rem] font-semibold transition-colors ${on ? "border-[#12203A] bg-[#12203A] text-white" : "border-[#D9D4CA] bg-white/80 text-[#12203A] hover:border-[#0E7A70]"}`}
                   >
                     <span className="h-2 w-2 rounded-full" style={{ background: COLOR[s.agent] }} />
-                    <span className={on ? "text-white" : "text-[#0e2343]"}>{s.step}</span>
+                    <span className={on ? "text-white" : "text-[#12203A]"}>{s.step}</span>
                     {on && auto && (
-                      <motion.span key={i} className="absolute bottom-0 left-0 h-[2px] origin-left bg-[#1ea99b]" style={{ width: "100%" }} initial={{ scaleX: 0 }} animate={{ scaleX: inView ? 1 : 0 }} transition={{ duration: s.ms / 1000, ease: "linear" }} />
+                      <motion.span key={i} className="absolute bottom-0 left-0 h-[2px] origin-left bg-[#0E7A70]" style={{ width: "100%" }} initial={{ scaleX: 0 }} animate={{ scaleX: inView ? 1 : 0 }} transition={{ duration: s.ms / 1000, ease: "linear" }} />
                     )}
                   </button>
                 </li>

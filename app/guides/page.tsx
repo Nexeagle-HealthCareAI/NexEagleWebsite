@@ -48,17 +48,17 @@ export default function Page() {
         intro="Short, dated guides for hospital and diagnostic centre owners. Each one links to its sources and ends with the questions to ask any software vendor, including us."
         pose={{ src: "/assets/vita/vita-think.webp", w: 466, h: 640, alt: "Vita thinking" }}
       />
-      <section className="bg-white pb-24 pt-4" aria-label="Guides">
-        <ul className="mx-auto grid max-w-[1320px] gap-5 px-5 sm:px-8 md:grid-cols-3 lg:px-12">
+      <section className="pb-24 pt-4" aria-label="Guides">
+        <ul className="mx-auto grid max-w-[1280px] gap-5 px-5 sm:px-8 md:grid-cols-3 lg:px-10">
           {GUIDES.map((g, i) => (
             <Reveal as="li" key={g.slug} delay={i * 0.06}>
-              <Link href={`/guides/${g.slug}`} data-spot className="group flex h-full flex-col rounded-[1.75rem] border border-slate-200 p-7 transition-[border-color,box-shadow] hover:border-[#1ea99b]/60 hover:shadow-[0_30px_70px_-40px_rgba(14,35,67,0.45)]">
-                <span className="text-sm font-medium text-[#12857a]">{g.short}</span>
-                <span className="mt-3 font-display text-xl font-semibold leading-snug text-[#0e2343]">{g.title}</span>
-                <span className="mt-3 line-clamp-4 text-slate-600">{g.answer}</span>
+              <Link href={`/guides/${g.slug}`} data-spot className="group flex h-full flex-col rounded-lg border border-[#D9D4CA] p-7 transition-[border-color,box-shadow] hover:border-[#0E7A70]/60">
+                <span className="text-sm font-medium text-[#0E7A70]">{g.short}</span>
+                <span className="mt-3 font-display text-xl font-medium leading-snug text-[#12203A]">{g.title}</span>
+                <span className="mt-3 line-clamp-4 text-[#3D4A5F]">{g.answer}</span>
                 <span className="mt-auto flex items-center justify-between pt-6 text-sm">
-                  <span className="text-slate-500">Checked {fmt(g.checked)}</span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-[#12857a]">Read<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+                  <span className="text-[#5A6578]">Checked {fmt(g.checked)}</span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#0E7A70]">Read<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
                 </span>
               </Link>
             </Reveal>
