@@ -38,7 +38,7 @@ const c: AudienceConfig = {
     { before: "Studies sit on one workstation, and films and CDs cost money.", after: "Every study is in the cloud PACS and opens in a web browser." },
     { before: "The radiologist types each report from scratch.", after: "Vita drafts a structured first report and marks regions to check. The radiologist edits and signs." },
     { before: "Reporting waits until the radiologist is at the centre.", after: "Your radiologist can review and sign from anywhere." },
-    { before: "Referral payouts are worked out in a notebook.", after: "Each study is recorded against its referring doctor as it's billed." },
+    { before: "Reports are handed to referring doctors by hand or on WhatsApp.", after: "Each study is linked to its referring doctor, and the signed report can be shared from 1Rad." },
   ],
   products: [
     { name: "1Rad", href: "/solutions/1rad", line: "Cloud PACS, DICOM viewer, AI-drafted reports, referrals and billing", when: "Start with" },
