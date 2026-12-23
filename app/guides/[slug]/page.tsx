@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, ExternalLink, HelpCircle } from "lucide-react";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";

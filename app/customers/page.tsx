@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ExternalLink, MapPin, MessagesSquare, MonitorPlay, Users } from "lucide-react";
 import PageHero, { btnPrimary, btnSecondary, WHATSAPP } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Motion";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
-import { CUSTOMERS } from "@/lib/customers";
+import { getSiteContent } from "@/lib/siteContent";
 import { SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/cmsPageText";
 
@@ -33,7 +33,11 @@ const CHECKS = [
   { Icon: MessagesSquare, title: "Ask us anything", body: "Questions about setup, data, training or price get a straight answer, on a call or on WhatsApp." },
 ];
 
-export default function Page() {
+// The list comes from the CMS (Manage Website → Site content → Customers); the page is rebuilt at most every five minutes.
+export const revalidate = 300;
+
+export default async function Page() {
+  const CUSTOMERS = (await getSiteContent()).customers;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",

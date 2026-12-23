@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 
 function nameFor(a: HTMLAnchorElement): string | null {
   const href = a.getAttribute("href") || "";
-  if (href.startsWith("https://wa.me/")) return "whatsapp";
+  if (href.startsWith("https://wa.me/") || href.startsWith("/whatsapp")) return "whatsapp";
   if (href.startsWith("tel:")) return "call";
   if (href.startsWith("mailto:")) return "email";
   try {

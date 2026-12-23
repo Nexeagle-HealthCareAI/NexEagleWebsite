@@ -1,3 +1,4 @@
+import type { SiteContent } from "@/lib/siteContent";
 // What Vita (the support assistant) can answer instantly. Written answers only, so every reply is
 // accurate and approved; anything Vita can't match is handed to the NexEagle team.
 
@@ -188,4 +189,22 @@ export function matchTopic(text: string): Topic | null {
     if (score > 0 && (!best || score > best.score)) best = { topic, score };
   }
   return best?.topic ?? null;
+}
+
+/**
+ * The answer Vita gives, with the customers and contact details as published in the CMS (Manage Website → Site content)
+ * for the two topics that name them; every other answer is the approved text above.
+ */
+export function liveAnswer(topic: Topic, content: SiteContent): string {
+  if (topic.id === "where" && content.customers.length > 0) {
+    const names = content.customers.map((c) => (c.place ? `${c.name} in ${c.place}` : c.name));
+    const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+    return `NexEagle runs today at ${list}, in Bihar. The office is in ${content.contact.office.split(",")[0]}, and the team works on site with hospitals across India.`;
+  }
+  if (topic.id === "contact") {
+    const same = content.contact.phone.replace(/\D/g, "") === content.contact.whatsapp.replace(/\D/g, "");
+    const reach = same ? `call or WhatsApp us on ${content.contact.phone}` : `call us on ${content.contact.phone}, WhatsApp us on ${content.contact.whatsapp}`;
+    return `You can ${reach}, or email ${content.contact.email}. The office is in ${content.contact.office.split(",")[0]} (visits by appointment), open Monday to Friday 9 to 6 and Saturday 10 to 4.`;
+  }
+  return topic.answer;
 }

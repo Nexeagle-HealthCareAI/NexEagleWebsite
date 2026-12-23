@@ -6,7 +6,7 @@ import { ArrowUpRight, ChevronRight } from "lucide-react";
 import PageHero, { btnPrimary, btnSecondary } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Motion";
 import AgentsSection from "@/components/home-v2/AgentsSection";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { HMS_APP_URL, RAD_APP_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/cmsPageText";

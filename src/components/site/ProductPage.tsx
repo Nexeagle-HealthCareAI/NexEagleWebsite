@@ -6,7 +6,7 @@ import { AgentCard } from "@/components/home-v2/AgentsSection";
 import { StepCards } from "@/components/home-v2/PatientJourney";
 import type { Step } from "@/lib/journeySteps";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL } from "@/lib/site";
 import { Reveal, Float } from "./Motion";
@@ -37,7 +37,7 @@ export type ProductConfig = {
   app?: string;
 };
 
-const WHATSAPP = "https://wa.me/918074906808?text=";
+const WHATSAPP = "/whatsapp?text=";
 
 export default function ProductPage({ c }: { c: ProductConfig }) {
   const url = `${SITE_URL}/solutions/${c.slug}`;

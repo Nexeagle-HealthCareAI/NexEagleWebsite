@@ -19,6 +19,7 @@ function body(): string {
     "",
     "User-Agent: *",
     "Allow: /",
+    "Disallow: /whatsapp",
     "",
     // Named allow for AI crawlers and answer engines: the same as the wildcard rule, stated plainly.
     ...AI_AGENTS.map((a) => `User-Agent: ${a}`),

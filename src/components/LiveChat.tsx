@@ -1,5 +1,7 @@
 "use client";
 
+import { useSiteContent } from "@/components/SiteContentProvider";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageCircle, X, Send, RotateCcw, Loader2, AlertCircle } from "lucide-react";
 import * as signalR from "@microsoft/signalr";
@@ -25,8 +27,7 @@ const API_ORIGIN =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/v1\/?$/, "").replace(/\/$/, "") ||
   "https://cms-api.nexeagle.com";
 const CHAT_HUB_URL = API_ORIGIN.startsWith("http:") ? "/chathub" : `${API_ORIGIN}/chathub`;
-const SUPPORT_EMAIL = "info@nexeagle.com";
-const SUPPORT_WHATSAPP = `https://wa.me/918074906808?text=${encodeURIComponent("Hi NexEagle, I tried the live chat on your website and would like to talk to the team.")}`;
+const SUPPORT_WHATSAPP = `/whatsapp?text=${encodeURIComponent("Hi NexEagle, I tried the live chat on your website and would like to talk to the team.")}`;
 
 const KEY_GUEST_ID = "nex_eagle_guest_id";
 const KEY_NAME = "nex_eagle_guest_name";
@@ -83,6 +84,7 @@ function timeLabel(iso: string) {
 // `onUnread`: told how many team replies arrived while the panel was closed, so the owner of the
 // launcher can show a badge.
 export default function LiveChat({ embedded = false, visible = false, onBack, onUnread }: { embedded?: boolean; visible?: boolean; onBack?: () => void; onUnread?: (count: number) => void } = {}) {
+  const SUPPORT_EMAIL = useSiteContent().contact.email;
   const [isOpen, setIsOpen] = useState(embedded && visible);
   const [hasOpened, setHasOpened] = useState(embedded && visible);
   useEffect(() => {

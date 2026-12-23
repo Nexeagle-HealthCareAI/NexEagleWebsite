@@ -5,7 +5,7 @@ import { Bot, Check, Compass, Layers, PenTool, RefreshCw, Server } from "lucide-
 import PageHero, { btnPrimary, btnSecondary, WHATSAPP } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Motion";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { pageMetadata } from "@/lib/cmsPageText";
 

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { shareMeta } from "@/lib/seo";
 import PageHero from "@/components/site/PageHero";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
-import { FAQ } from "@/lib/homeContent";
+import { getSiteContent } from "@/lib/siteContent";
 import { SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/cmsPageText";
 
@@ -20,8 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/faqs", baseMetadata);
 }
 
-const GROUPS: { title: string; intro: string; items: { q: string; a: string }[] }[] = [
-  { title: "About NexEagle", intro: "Who we are, where we work and how to start.", items: FAQ },
+// "About NexEagle" comes from the CMS (Manage Website → Site content → Questions and answers); the product groups stay here.
+const PRODUCT_GROUPS: { title: string; intro: string; items: { q: string; a: string }[] }[] = [
   {
     title: "1HMS hospital software",
     intro: "OPD, IPD, prescriptions and billing.",
@@ -51,7 +51,8 @@ const GROUPS: { title: string; intro: string; items: { q: string; a: string }[] 
   },
 ];
 
-export default function Page() {
+export default async function Page() {
+  const GROUPS = [{ title: "About NexEagle", intro: "Who we are, where we work and how to start.", items: (await getSiteContent()).faqs }, ...PRODUCT_GROUPS];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

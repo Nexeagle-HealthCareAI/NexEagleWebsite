@@ -7,16 +7,19 @@ import { BookOpen, FileLock2, History, KeyRound, MapPin, Phone, Milestone, Serve
 import { Photo } from "./Photo";
 import { FlyingVita } from "./FlyingVita";
 import { useEffect, useState } from "react";
-import { CUSTOMERS } from "@/lib/customers";
+import { useSiteContent } from "@/components/SiteContentProvider";
 
 /* ── Live customers (real) ──────────────────────────────────────────────────────── */
-const CLIENTS = CUSTOMERS.map((c) => ({ name: c.name, place: c.place ?? c.type, url: c.url, logo: c.logo, initials: c.initials }));
-
+// From the CMS (Manage Website → Site content → Customers), passed down by the root layout.
 export function ClientsStrip() {
+  const { customers } = useSiteContent();
+  const CLIENTS = customers.map((c) => ({ name: c.name, place: c.place ?? c.type, url: c.url, logo: c.logo, initials: c.initials }));
+  const towns = Array.from(new Set(customers.map((c) => c.place).filter(Boolean)));
+  const where = towns.length === 0 ? "Bihar" : `${towns.length === 1 ? towns[0] : `${towns.slice(0, -1).join(", ")} and ${towns[towns.length - 1]}`}, Bihar`;
   return (
     <section aria-label="Hospitals using NexEagle" className="border-y border-slate-200/70 bg-white/60">
       <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-5 py-6 sm:px-8 lg:px-12">
-        <p className="shrink-0 text-sm text-slate-500">Running today in Kishanganj and Purnea, Bihar</p>
+        <p className="shrink-0 text-sm text-slate-500">Running today in {where}</p>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
           {CLIENTS.map((c) => (
             <li key={c.name}>
@@ -161,4 +164,4 @@ function CTAFlight() {
 }
 
 /* ── Closing call to action: the navy banner from redesign A, on every page ── */
-export { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
+// The closing band (ClosingA in home-a/HomeA) reads the CMS on the server, so pages import it from there.

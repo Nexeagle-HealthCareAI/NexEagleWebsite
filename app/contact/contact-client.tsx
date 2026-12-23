@@ -1,5 +1,8 @@
 "use client";
 
+import { useSiteContent } from "@/components/SiteContentProvider";
+import { telHref } from "@/lib/siteContent";
+
 import { trackEvent } from "@/lib/analytics";
 
 import { useState } from "react";
@@ -13,6 +16,7 @@ const ROLES = ["Hospital owner / director", "Doctor", "Administrator / manager",
 const field = "h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-[0.98rem] text-[#0e2343] outline-none transition-colors placeholder:text-slate-400 focus:border-[#1ea99b] focus:ring-4 focus:ring-[#1ea99b]/15";
 
 export default function ContactClient() {
+  const { contact } = useSiteContent();
   const [form, setForm] = useState({ name: "", phone: "", email: "", hospital: "", city: "", role: ROLES[0], message: "" });
   const [interests, setInterests] = useState<string[]>([]);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -25,7 +29,19 @@ export default function ContactClient() {
     e.preventDefault();
     setState("sending");
     try {
-      const res = await fetch("https://formsubmit.co/ajax/info@nexeagle.com", {
+      // The request goes to the CMS as a lead and, as before, to the team's inbox; either is enough.
+      const q = new URLSearchParams(window.location.search);
+      const cms = fetch("/api/demo-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name, phone: form.phone, email: form.email, organisation: form.hospital, city: form.city, page: "Book a demo",
+          message: [`Role: ${form.role}`, `Interested in: ${interests.join(", ") || "Not specified"}`, form.message].filter(Boolean).join("\n"),
+          landingPage: window.location.pathname, gclid: q.get("gclid") ?? undefined, gbraid: q.get("gbraid") ?? undefined, wbraid: q.get("wbraid") ?? undefined,
+          utmSource: q.get("utm_source") ?? undefined, utmMedium: q.get("utm_medium") ?? undefined, utmCampaign: q.get("utm_campaign") ?? undefined, utmTerm: q.get("utm_term") ?? undefined,
+        }),
+      }).then((r) => r.ok).catch(() => false);
+      const mail = fetch("https://formsubmit.co/ajax/info@nexeagle.com", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -39,8 +55,9 @@ export default function ContactClient() {
           interested_in: interests.join(", ") || "Not specified",
           message: form.message,
         }),
-      });
-      if (!res.ok) throw new Error();
+      }).then((r) => r.ok).catch(() => false);
+      const [savedInCms, emailed] = await Promise.all([cms, mail]);
+      if (!savedInCms && !emailed) throw new Error();
       setState("sent");
       trackEvent("demo_request", { role: form.role, exploring: interests.includes("Just exploring for now") });
     } catch {
@@ -114,18 +131,18 @@ export default function ContactClient() {
             </span>
             <span><span className="block font-display text-lg font-semibold text-[#0e2343]">WhatsApp us</span><span className="block text-sm text-slate-600">Fastest reply, in English or Hindi</span></span>
           </a>
-          <a href="tel:+918074906808" data-spot className="flex items-center gap-4 rounded-2xl border border-slate-200 p-5 transition-colors hover:border-[#1ea99b]">
+          <a href={telHref(contact.phone)} data-spot className="flex items-center gap-4 rounded-2xl border border-slate-200 p-5 transition-colors hover:border-[#1ea99b]">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1ea99b]/10 text-[#12857a]"><Phone className="h-5 w-5" /></span>
-            <span><span className="block font-display text-lg font-semibold text-[#0e2343]">+91 80749 06808</span><span className="block text-sm text-slate-600">Call us</span></span>
+            <span><span className="block font-display text-lg font-semibold text-[#0e2343]">{contact.phone}</span><span className="block text-sm text-slate-600">Call us</span></span>
           </a>
-          <a href="mailto:info@nexeagle.com" data-spot className="flex items-center gap-4 rounded-2xl border border-slate-200 p-5 transition-colors hover:border-[#1ea99b]">
+          <a href={`mailto:${contact.email}`} data-spot className="flex items-center gap-4 rounded-2xl border border-slate-200 p-5 transition-colors hover:border-[#1ea99b]">
             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1ea99b]/10 text-[#12857a]"><Mail className="h-5 w-5" /></span>
-            <span><span className="block font-display text-lg font-semibold text-[#0e2343]">info@nexeagle.com</span><span className="block text-sm text-slate-600">Email us</span></span>
+            <span><span className="block font-display text-lg font-semibold text-[#0e2343]">{contact.email}</span><span className="block text-sm text-slate-600">Email us</span></span>
           </a>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <div className="rounded-2xl bg-slate-50 p-5">
               <MapPin className="h-5 w-5 text-[#12857a]" />
-              <p className="mt-3 font-semibold text-[#0e2343]">Kolkata, West Bengal</p>
+              <p className="mt-3 font-semibold text-[#0e2343]">{contact.office.replace(/,\s*India$/i, "")}</p>
               <p className="mt-1 text-sm text-slate-600">Our team also works on site with hospitals in Bihar. Visits by appointment.</p>
             </div>
             <div className="rounded-2xl bg-slate-50 p-5">

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Motion";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Check, FileCheck2, History, MapPin, PenLine, UserCheck, Workflow, X } from "lucide-react";
 import AgentsSection from "@/components/home-v2/AgentsSection";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClosingCTA } from "@/components/home-v2/Sections";
+import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { Reveal, Float } from "@/components/site/Motion";
 import { FlyingVita } from "@/components/home-v2/FlyingVita";
