@@ -730,3 +730,16 @@
   [data-spot], [data-spot]::before, .spot-host::before { transition: none; }
   [data-spot]:active { transform: none; }
 }
+
+/* Touch screens: give standalone links a finger-sized tap area (at least 44px tall)
+   without changing the desktop layout. */
+@media (pointer: coarse), (max-width: 767px) {
+  footer ul > li + li { margin-top: 0 !important; }
+  footer ul a { display: inline-flex; align-items: center; min-height: 44px; }
+  a.inline-flex.font-medium,
+  main nav a.font-medium,
+  footer button,
+  section nav a.font-medium { min-height: 44px; display: inline-flex; align-items: center; }
+  nav a.shrink-0 { padding-block: 12px; }
+  footer a.self-start { display: inline-flex; align-items: center; min-height: 44px; }
+}

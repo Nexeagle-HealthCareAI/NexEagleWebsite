@@ -32,7 +32,7 @@ const CENTRE_DAY: Step = {
   title: "A referral walks in and the books stay straight",
   body: "Front desk registers the patient and the referring doctor, the study goes to the right machine's worklist, and the bill is made on the spot.",
   inn: { title: "Comes in", items: ["Referral from Dr. Ramesh", "Patient at the front desk", "CT chest ordered"] },
-  vita: { title: "Vita does", items: ["Registers and bills the study", "Sends it to the CT worklist", "Credits the referring doctor"] },
+  vita: { title: "Vita does", items: ["Registers and bills the study", "Sends it to the CT worklist", "Links the referring doctor"] },
   out: { title: "Your team gets", items: ["Study waiting in PACS", "Referring doctor on record", "Status on the operations board"] },
 };
 

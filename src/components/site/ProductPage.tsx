@@ -223,7 +223,7 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
         <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
           <div className="lg:col-span-4">
             <p className={`${mono} uppercase text-[#0E7A70]`}>03 · Works with</p>
-            <h2 id="ww-title" className="mt-3 font-display text-[2rem] font-medium leading-[1.1] text-[#12203A] sm:text-[2.4rem]">Works on the same patient record as</h2>
+            <h2 id="ww-title" className="mt-3 font-display text-[2rem] font-medium leading-[1.1] text-[#12203A] sm:text-[2.4rem]">Shares one patient record with</h2>
           </div>
           <ul className="border-t border-[#12203A] lg:col-span-7 lg:col-start-6">
             {c.worksWith.map((w) => (

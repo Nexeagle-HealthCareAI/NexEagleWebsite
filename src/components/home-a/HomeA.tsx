@@ -265,7 +265,7 @@ export async function ClosingA() {
             Book a demo
           </Link>
           <a href={WHATSAPP_URL("Hi NexEagle, I have a question about your hospital software.")} target="_blank" rel="noopener noreferrer" data-track="cta_whatsapp"
-            className={`${mono} text-[0.95rem] !text-[#F5F3EE] hover:!text-[#7FD1C7] ${ring}`}>
+            className={`${mono} inline-flex min-h-11 items-center text-[0.95rem] !text-[#F5F3EE] hover:!text-[#7FD1C7] ${ring}`}>
             WhatsApp {contact.whatsapp}
           </a>
           <Image src="/assets/vita/vita-coffee.webp" alt="" width={538} height={640} sizes="92px" className="mt-2 h-auto w-[84px]" />
@@ -322,9 +322,10 @@ export function OneRecord({ title = "One patient record, from the first search t
               </li>
             ))}
           </ol>
-          <div className="mt-6 min-w-[1040px] border-t-2 border-[#0E7A70] pt-2">
-            <p className={`${mono} uppercase text-[#0E7A70]`}>One record · typed once · every step sees it</p>
-          </div>
+        </div>
+        <p className={`${mono} mt-3 text-[#5A6578] lg:hidden`} aria-hidden="true">Swipe to see all eight steps →</p>
+        <div className="mt-4 border-t-2 border-[#0E7A70] pt-2" aria-hidden="true">
+          <p className={`${mono} uppercase text-[#0E7A70]`}>One record · typed once · every step sees it</p>
         </div>
         <ol className="sr-only">
           {CHAIN.map((c) => <li key={c.step}>{c.step} ({c.tag}): {c.line}</li>)}
