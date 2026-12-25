@@ -2,12 +2,12 @@
 
 > NexEagle is an Indian healthcare technology company whose products keep one patient record from a patient's search and booking on Doctor Dekho, through the hospital's OPD, wards, pharmacy and billing in 1HMS, to the radiology report in 1Rad, with Vita AI agents drafting the paperwork for clinicians to sign. It is built for hospitals and nursing homes of up to 100 beds and diagnostic centres in India, and is live in Kishanganj and Purnea, Bihar.
 
-In more detail: NexEagle is an Indian healthcare AI company. Its Vita AI agents help patients find the right doctor, book appointments and reach the clinic (on Doctor Dekho); automate the hospital workflow in 1HMS, its hospital management software and EMR; and in 1Rad, its cloud PACS, run AI vision analysis on scans and draft radiology reports for the radiologist to sign. 1Lab (LIS) and 1Pharma (pharmacy) share the same patient record.
+In more detail: NexEagle is an Indian healthcare AI company. Its Vita AI agents help patients find the right doctor, book appointments and reach the clinic (on Doctor Dekho); automate the hospital workflow in 1HMS, its hospital management software and EMR; and in 1Rad, its cloud PACS, run AI vision analysis on scans and draft radiology reports for the radiologist to sign. 1Lab (LIS) and 1Pharma (pharmacy) share the same patient record. NexMarket is its marketing CRM for hospitals: enquiries from WhatsApp, Google, Facebook, Instagram, field agents and health camps on one board, followed until the patient arrives.
 
 Every page on this site is also available as plain Markdown: add .md to its address, or use https://nexeagle.com/index.md for the homepage. The full list of Markdown pages, with a one-line summary of each, is at https://nexeagle.com/sitemap.md.
 
 Key facts:
-- Products: 1HMS (hospital management software / HMIS / EMR), 1Rad (cloud PACS, DICOM viewer, AI radiology reporting, teleradiology), 1Lab (laboratory information system), 1Pharma (pharmacy and inventory), Doctor Dekho (patient app: find a doctor, book, directions).
+- Products: 1HMS (hospital management software / HMIS / EMR), 1Rad (cloud PACS, DICOM viewer, AI radiology reporting, teleradiology), 1Lab (laboratory information system), 1Pharma (pharmacy and inventory), NexMarket (hospital marketing CRM and lead tracking), Doctor Dekho (patient app: find a doctor, book, directions).
 - AI agents: Vita for patients (symptom-based doctor matching, booking, WhatsApp confirmation, directions); 1HMS Vita (check-in from booking, OPD queue, AI scribe for notes and prescriptions, orders to lab/radiology/pharmacy, billing, follow-up reminders); 1Rad Vita (AI vision analysis, findings marked on the image, first-draft structured reports).
 - A qualified clinician always reviews and signs anything the AI drafts.
 - Built for hospitals and nursing homes of up to 100 beds, clinics and diagnostic centres in India, with enterprise plans for larger hospitals; English and Hindi; on-site setup and staff training.
@@ -22,6 +22,7 @@ Key facts:
 - [1Rad cloud PACS and AI radiology reporting](https://nexeagle.com/solutions/1rad): DICOM viewer, AI vision analysis, report drafting, teleradiology
 - [1Lab laboratory information system](https://nexeagle.com/solutions/1lab): samples from collection to approved result
 - [1Pharma pharmacy software](https://nexeagle.com/solutions/1pharma): prescriptions, stock, expiry and billing
+- [NexMarket hospital marketing CRM](https://nexeagle.com/solutions/nexmarket): leads from every channel, WhatsApp, Google reviews, ad results and field agents
 - [NexEagle AI](https://nexeagle.com/ai): how Vita AI agents work
 - [Doctor Dekho for clinics](https://nexeagle.com/solutions/doctor-dekho): patients describe symptoms, see fees and open slots, book, and get WhatsApp confirmation and directions
 - [Doctor Dekho app for patients](https://doctordekho.nexeagle.com): find a doctor and book with Vita

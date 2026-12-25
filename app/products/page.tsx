@@ -12,10 +12,10 @@ import { HMS_APP_URL, RAD_APP_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/cmsPageText";
 
 const baseMetadata: Metadata = {
-  title: { absolute: "Products: 1HMS, 1Rad, 1Lab, 1Pharma and Doctor Dekho | NexEagle" },
-  description: "Healthcare software for India: 1HMS hospital software, 1Rad cloud PACS, 1Lab, 1Pharma and Doctor Dekho patient booking, on one patient record.",
+  title: { absolute: "Products: 1HMS, 1Rad, 1Lab, 1Pharma, Doctor Dekho and NexMarket | NexEagle" },
+  description: "Healthcare software for India: 1HMS hospital software, 1Rad cloud PACS, 1Lab, 1Pharma, Doctor Dekho patient booking and NexMarket hospital marketing.",
   alternates: { canonical: "/products" },
-  ...shareMeta("/products", "Products: 1HMS, 1Rad, 1Lab, 1Pharma and Doctor Dekho | NexEagle", "Healthcare software for India: 1HMS hospital software, 1Rad cloud PACS, 1Lab, 1Pharma and Doctor Dekho patient booking, on one patient record."),
+  ...shareMeta("/products", "Products: 1HMS, 1Rad, 1Lab, 1Pharma, Doctor Dekho and NexMarket | NexEagle", "Healthcare software for India: 1HMS hospital software, 1Rad cloud PACS, 1Lab, 1Pharma, Doctor Dekho patient booking and NexMarket hospital marketing."),
 };
 
 // The title and description applied for this address in the CMS (Manage Website → Page text) replace the ones above.
@@ -28,6 +28,7 @@ const PRODUCTS = [
   { name: "1Rad", cat: "Cloud PACS & AI radiology reporting", line: "Browser DICOM viewer, AI vision analysis and drafted reports your radiologist signs.", href: "/solutions/1rad", dot: "bg-[#2F5D8A]", for: "Diagnostic centres, hospital radiology", app: RAD_APP_URL },
   { name: "1Lab", cat: "Laboratory information system", line: "Barcoded samples, analyser results, abnormal flags and pathologist approval.", href: "/solutions/1lab", dot: "bg-[#0E7A70]", for: "Pathology labs, hospital labs" },
   { name: "1Pharma", cat: "Pharmacy & inventory", line: "Prescriptions from the doctor, barcode dispensing, expiry alerts and billing.", href: "/solutions/1pharma", dot: "bg-[#0E7A70]", for: "Hospital pharmacies, medical stores" },
+  { name: "NexMarket", cat: "Hospital marketing CRM", line: "Every enquiry from WhatsApp, Google, Facebook, Instagram and field agents, followed until the patient arrives.", href: "/solutions/nexmarket", dot: "bg-[#B5552B]", for: "Hospitals, clinics, diagnostic centres" },
 ];
 
 export default function Page() {

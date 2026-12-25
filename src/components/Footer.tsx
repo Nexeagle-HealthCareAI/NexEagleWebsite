@@ -36,7 +36,7 @@ export default async function Footer() {
               <span className="font-display text-[1.7rem] font-medium tracking-[-0.02em] !text-[#F5F3EE]">NexEagle</span>
             </Link>
             <p className="mt-4 max-w-sm leading-relaxed !text-[#AEB8C7]">
-              Hospital software with Vita AI agents: 1HMS, 1Rad cloud PACS, 1Lab, 1Pharma and Doctor Dekho patient booking, on one patient record.
+              Hospital software with Vita AI agents: 1HMS, 1Rad cloud PACS, 1Lab, 1Pharma and Doctor Dekho patient booking, on one patient record, and NexMarket for hospital marketing.
             </p>
 
             <p className="mt-6 inline-flex items-center gap-2 border-y border-white/15 py-2 font-mono text-[0.8rem] tracking-[0.02em] !text-[#C9D1DD]">

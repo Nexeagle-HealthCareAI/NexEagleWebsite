@@ -235,3 +235,56 @@ export function BookingDemo() {
     </MotionConfig>
   );
 }
+
+/* NexMarket: enquiries from every channel land on one board; the reply is drafted in the patient's
+   language and a person approves it. Demo data only, no names. */
+const LEADS = [
+  { src: "WhatsApp", from: "Google ad", ask: "Pathri ka dard, doctor kab milenge?", place: "Katihar", stage: "New" },
+  { src: "Instagram", from: "Lead form", ask: "Prostate check-up ka kharcha?", place: "Purnea", stage: "Contacted" },
+  { src: "Google Maps", from: "Call", ask: "Asked for OPD timings", place: "Kishanganj", stage: "Booked" },
+  { src: "Field agent", from: "Village visit", ask: "Elderly patient, urine problem", place: "Araria", stage: "Arrived" },
+];
+const STAGE: Record<string, string> = {
+  New: "bg-[#ECE8DF] text-[#12203A]",
+  Contacted: "bg-[#ECE8DF] text-amber-700",
+  Booked: "bg-[#ECE8DF] text-[#0E7A70]",
+  Arrived: "bg-[#0E7A70] text-white",
+};
+
+export function LeadsDemo() {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, { once: true, margin: "-15% 0px" });
+  const [sent, setSent] = useState(false);
+  return (
+    <MotionConfig reducedMotion="user">
+      <div ref={ref} className="space-y-4 p-5">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-xs text-[#5A6578]">Today&apos;s enquiries, every channel</p>
+            <p className="font-display text-lg font-medium text-[#12203A]">Leads board</p>
+          </div>
+          <span className="rounded-full bg-[#ECE8DF] px-2.5 py-0.5 text-xs font-semibold text-[#5A6578]">Demo data</span>
+        </div>
+        <div className="overflow-hidden rounded-lg border border-[#D9D4CA] bg-white">
+          {LEADS.map((l, i) => (
+            <motion.div key={l.ask} initial={{ opacity: 0, x: 10 }} animate={seen ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.3 + i * 0.35 }}
+              className={`grid grid-cols-[1fr_auto] items-center gap-2 px-4 py-3 text-sm ${i ? "border-t border-[#E4DFD5]" : ""}`}>
+              <span className="min-w-0">
+                <span className="block truncate font-medium text-[#12203A]">{l.ask}</span>
+                <span className="block text-xs text-[#8A93A3]">{l.src} · {l.from} · {l.place}</span>
+              </span>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${i === 0 && sent ? STAGE.Contacted : STAGE[l.stage]}`}>{i === 0 && sent ? "Contacted" : l.stage}</span>
+            </motion.div>
+          ))}
+        </div>
+        <motion.div initial={{ opacity: 0 }} animate={seen ? { opacity: 1 } : {}} transition={{ delay: 2 }} className="rounded-md bg-[#ECE8DF] px-3 py-2 text-xs text-[#2B3850]">
+          <span className="font-semibold text-[#12203A]">Drafted reply, in Hindi: </span>
+          Namaste, doctor Mangal aur Shukravar ko OPD mein milte hain. Kaunsa din theek rahega?
+        </motion.div>
+        <button type="button" onClick={() => setSent((v) => !v)} className="h-11 w-full rounded-[4px] bg-[#12203A] text-sm font-medium text-white hover:bg-[#1D3050]">
+          {sent ? "Undo" : "Approve and send on WhatsApp"}
+        </button>
+      </div>
+    </MotionConfig>
+  );
+}

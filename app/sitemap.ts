@@ -12,6 +12,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: Metadata
   { path: "/solutions/1rad", priority: 0.9, changeFrequency: "weekly", updated: "2026-12-23" },
   { path: "/solutions/1lab", priority: 0.9, changeFrequency: "weekly", updated: "2026-10-31" },
   { path: "/solutions/1pharma", priority: 0.9, changeFrequency: "weekly", updated: "2026-10-31" },
+  { path: "/solutions/nexmarket", priority: 0.9, changeFrequency: "weekly", updated: "2026-12-26" },
   { path: "/solutions/doctor-dekho", priority: 0.9, changeFrequency: "monthly", updated: "2026-12-23" },
   { path: "/ai", priority: 0.9, changeFrequency: "weekly", updated: "2026-10-31" },
   { path: "/1000-doctors", priority: 0.8, changeFrequency: "monthly", updated: "2026-12-25" },
