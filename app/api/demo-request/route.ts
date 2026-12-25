@@ -5,7 +5,8 @@ export const dynamic = "force-dynamic";
 
 // POST /api/demo-request  ->  the contact page's form, as a lead in the CMS (website-leads/nexeagle: CMS → Google →
 // Leads and Sales leads), with the visitor's address so the CMS can limit repeats. The CMS checks every field again.
-const FIELDS = ["name", "phone", "email", "organisation", "city", "message", "page", "landingPage", "gclid", "gbraid", "wbraid", "utmSource", "utmMedium", "utmCampaign", "utmTerm", "website"] as const;
+// The 1,000-doctor drive page also sends the state and its link's code (utmContent, e.g. LI-0111).
+const FIELDS = ["name", "phone", "email", "organisation", "city", "state", "message", "page", "landingPage", "gclid", "gbraid", "wbraid", "utmSource", "utmMedium", "utmCampaign", "utmTerm", "utmContent", "website"] as const;
 
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
