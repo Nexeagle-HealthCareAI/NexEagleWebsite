@@ -64,6 +64,14 @@ export const TOPICS: Topic[] = [
     next: ["demo", "hms"],
   },
   {
+    id: "nexmarket",
+    label: "NexMarket",
+    keywords: ["nexmarket", "marketing", "leads", "lead", "crm", "more patients", "google reviews", "ads", "promotion", "patients online", "field agent"],
+    answer: "NexMarket is a marketing CRM for hospitals. Enquiries from WhatsApp, Google, Facebook, Instagram, your website, field agents and health camps land on one board, replies go out in the patient's own language, and you can see which channel actually brings patients to the hospital. Public posts and review replies are approved by a person first.",
+    link: { text: "See NexMarket", href: "/solutions/nexmarket" },
+    next: ["demo", "hms"],
+  },
+  {
     id: "patients",
     label: "Find a doctor",
     keywords: ["doctor", "appointment", "patient", "doctor dekho", "find a doctor", "symptom", "near me", "booking for me", "consult", "sick", "fever"],
@@ -167,7 +175,7 @@ TOPICS.push(
     id: "hello",
     label: "Hello",
     keywords: ["hello", "hi", "hey", "namaste", "good morning", "good evening"],
-    answer: "Hello! I can tell you about 1HMS, 1Rad, 1Lab and 1Pharma, pricing, setup, or how we protect patient data. What would you like to know?",
+    answer: "Hello! I can tell you about 1HMS, 1Rad, 1Lab, 1Pharma and NexMarket, pricing, setup, or how we protect patient data. What would you like to know?",
     next: ["hms", "rad", "pricing", "demo"],
   },
 );

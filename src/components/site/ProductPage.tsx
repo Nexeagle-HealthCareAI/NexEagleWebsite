@@ -47,6 +47,7 @@ const PRODUCTS = [
   { slug: "1lab", name: "1Lab" },
   { slug: "1pharma", name: "1Pharma" },
   { slug: "doctor-dekho", name: "Doctor Dekho" },
+  { slug: "nexmarket", name: "NexMarket" },
 ];
 
 export default function ProductPage({ c }: { c: ProductConfig }) {

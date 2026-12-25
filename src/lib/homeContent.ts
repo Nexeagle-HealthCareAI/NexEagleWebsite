@@ -3,12 +3,12 @@ import { PRICING_ANSWER } from "./pricing";
 // engines and AI answer engines always read the same, consistent statements about NexEagle.
 
 export const ENTITY_SUMMARY =
-  "NexEagle is an Indian healthcare AI company. Its Vita AI agents help patients find the right doctor, book appointments and reach the clinic (on Doctor Dekho); automate the hospital workflow in 1HMS, its hospital management software and EMR; and in 1Rad, its cloud PACS, run AI vision analysis on scans and draft radiology reports for the radiologist to sign. 1Lab (LIS) and 1Pharma (pharmacy) share the same patient record.";
+  "NexEagle is an Indian healthcare AI company. Its Vita AI agents help patients find the right doctor, book appointments and reach the clinic (on Doctor Dekho); automate the hospital workflow in 1HMS, its hospital management software and EMR; and in 1Rad, its cloud PACS, run AI vision analysis on scans and draft radiology reports for the radiologist to sign. 1Lab (LIS) and 1Pharma (pharmacy) share the same patient record, and NexMarket, its marketing CRM, follows every patient enquiry from WhatsApp, Google, social media and field agents until the patient arrives.";
 
 export const FAQ: { q: string; a: string }[] = [
   {
     q: "What is NexEagle?",
-    a: "NexEagle builds AI software for hospitals, clinics and diagnostic centres in India. Its products are 1HMS (hospital management software and EMR), 1Rad (cloud PACS with AI radiology reporting), 1Lab (laboratory information system) and 1Pharma (pharmacy and inventory), all sharing one patient record and run by Vita AI agents. Patients find and book its customers on Doctor Dekho.",
+    a: "NexEagle builds AI software for hospitals, clinics and diagnostic centres in India. Its products are 1HMS (hospital management software and EMR), 1Rad (cloud PACS with AI radiology reporting), 1Lab (laboratory information system) and 1Pharma (pharmacy and inventory), all sharing one patient record and run by Vita AI agents. Patients find and book its customers on Doctor Dekho, and NexMarket helps hospitals track every enquiry from first message to arrival.",
   },
   {
     q: "How much does NexEagle cost?",

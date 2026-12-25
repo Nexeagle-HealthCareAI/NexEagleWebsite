@@ -15,6 +15,7 @@ export const NAV: NavGroup[] = [
       { name: "Doctor Dekho", line: "Patients find and book your clinic", href: "/solutions/doctor-dekho", dot: "bg-[#e8774f]" },
       { name: "1Lab", line: "Lab information system", href: "/solutions/1lab", dot: "bg-[#0E7A70]" },
       { name: "1Pharma", line: "Pharmacy and inventory", href: "/solutions/1pharma", dot: "bg-[#0E7A70]" },
+      { name: "NexMarket", line: "Hospital marketing and leads", href: "/solutions/nexmarket", dot: "bg-[#B5552B]" },
       { name: "All products", line: "See how they fit together", href: "/products" },
     ],
   },
