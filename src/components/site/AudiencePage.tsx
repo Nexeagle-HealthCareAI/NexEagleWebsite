@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import RealScreen, { screenNote, screenTag, type Screen } from "./RealScreen";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
+import CmsPageExtras from "./CmsPageExtras";
+import { aboutSchema, getPageText, mergeFaq, pageSlots } from "@/lib/cmsPageText";
 import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL } from "@/lib/site";
@@ -39,6 +41,9 @@ export type AudienceConfig = {
 export default async function AudiencePage({ c }: { c: AudienceConfig }) {
   const CUSTOMERS = (await getSiteContent()).customers;
   const url = `${SITE_URL}/for/${c.slug}`;
+  // Set in the NexEagle CMS (Manage Website → Pages); nothing changes when the CMS has nothing or cannot be reached.
+  const cms = pageSlots(await getPageText(`/for/${c.slug}`));
+  const faq = mergeFaq(c.faq, cms.faq);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -56,9 +61,10 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
         name: c.schema.name,
         description: c.schema.description,
         audience: { "@type": "BusinessAudience", audienceType: c.schema.audience, geographicArea: { "@type": "Country", name: "India" } },
+        ...aboutSchema(cms),
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
-      { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     ],
   };
   const sites = c.proof.map((id) => CUSTOMERS.find((x) => x.id === id)).filter((x): x is (typeof CUSTOMERS)[number] => Boolean(x));
@@ -67,7 +73,7 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
   const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <AnalyticsTracker title={c.analyticsTitle} />
 
       {/* Hero */}
@@ -190,7 +196,8 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
         </div>
       </section>
 
-      <HomeFAQ items={c.faq} n="04 · QUESTIONS" title="Questions we hear" intro={`What ${c.schema.audience.toLowerCase()} usually ask before choosing NexEagle.`} />
+      <CmsPageExtras s={cms} />
+      <HomeFAQ items={faq} n="04 · QUESTIONS" title="Questions we hear" intro={`What ${c.schema.audience.toLowerCase()} usually ask before choosing NexEagle.`} />
       <ClosingCTA />
     </main>
   );

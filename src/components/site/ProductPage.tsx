@@ -5,6 +5,8 @@ import type { LucideIcon } from "lucide-react";
 import { ArrowUpRight } from "lucide-react";
 import type { Step } from "@/lib/journeySteps";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
+import CmsPageExtras from "./CmsPageExtras";
+import { aboutSchema, getPageText, mergeFaq, pageSlots } from "@/lib/cmsPageText";
 import { ClosingA as ClosingCTA } from "@/components/home-a/HomeA";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL } from "@/lib/site";
@@ -50,8 +52,11 @@ const PRODUCTS = [
   { slug: "nexmarket", name: "NexMarket" },
 ];
 
-export default function ProductPage({ c }: { c: ProductConfig }) {
+export default async function ProductPage({ c }: { c: ProductConfig }) {
   const url = `${SITE_URL}/solutions/${c.slug}`;
+  // Set in the NexEagle CMS (Manage Website → Pages); nothing changes when the CMS has nothing or cannot be reached.
+  const cms = pageSlots(await getPageText(`/solutions/${c.slug}`));
+  const faq = mergeFaq(c.faq, cms.faq);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -74,12 +79,13 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
         description: c.schema.description,
         ...(c.price?.amount ? { offers: { "@type": "Offer", price: c.price.amount, priceCurrency: "INR", description: `${c.price.per}, plus GST. ${c.price.note}` } } : {}),
         areaServed: { "@type": "Country", name: "India" },
+        ...aboutSchema(cms),
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
         "@type": "FAQPage",
         "@id": `${url}#faq`,
-        mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
     ],
   };
@@ -88,7 +94,7 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
   const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <AnalyticsTracker title={c.analyticsTitle} />
 
       {/* Product bar: the other products and this page's sections */}
@@ -240,8 +246,9 @@ export default function ProductPage({ c }: { c: ProductConfig }) {
         </div>
       </section>
 
+      <CmsPageExtras s={cms} />
       <div id="faq">
-        <HomeFAQ items={c.faq} n="04 · QUESTIONS" title={`${c.name} questions`} intro={`What teams usually ask before choosing ${c.name}.`} />
+        <HomeFAQ items={faq} n="04 · QUESTIONS" title={`${c.name} questions`} intro={`What teams usually ask before choosing ${c.name}.`} />
       </div>
       <ClosingCTA />
     </main>
