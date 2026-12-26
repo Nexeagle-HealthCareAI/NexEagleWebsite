@@ -177,7 +177,7 @@ export const ConnectedEcosystem = () => {
             className={`w-full rounded-lg lg:rounded-lg p-3 lg:p-5 bg-white/50 backdrop-hidden border-2 transition-all duration-700 flex flex-col items-center text-center select-none gap-2 ${
               isSyncing
                 ? "border-brand-sky shadow-brand-sky/20 scale-105"
-                : "border-[#D9D4CA] shadow-slate-100"
+                : "border-[#DCE4EA] shadow-slate-100"
             }`}
           >
             <div className="relative">
@@ -188,7 +188,7 @@ export const ConnectedEcosystem = () => {
                 </span>
               )}
               <div
-                className={`w-10 h-10 lg:w-12 lg:h-12 rounded-md bg-[#ECE8DF] flex items-center justify-center text-white shadow-brand-sky/25 transition-transform duration-500 ${
+                className={`w-10 h-10 lg:w-12 lg:h-12 rounded-md bg-[#E6EEF0] flex items-center justify-center text-white shadow-brand-sky/25 transition-transform duration-500 ${
                   isSyncing ? "scale-110 rotate-6" : ""
                 }`}
               >
@@ -196,7 +196,7 @@ export const ConnectedEcosystem = () => {
               </div>
             </div>
             <div>
-              <h3 className="text-sm lg:text-base font-black text-[#12203A] tracking-tight leading-tight">
+              <h3 className="text-sm lg:text-base font-black text-[#0A1A2F] tracking-tight leading-tight">
                 NexEagle OS
               </h3>
               <p className="text-[8px] lg:text-[10px] uppercase tracking-widest font-bold text-muted-foreground mt-0.5">
@@ -246,7 +246,7 @@ export const ConnectedEcosystem = () => {
                 }}
                 className={`p-2.5 lg:p-3.5 rounded-md lg:rounded-lg bg-white/40 backdrop-blur-xl border-2 transition-all duration-500 select-none ${
                   isActive
-                    ? "border-[#C9C2B4] scale-105"
+                    ? "border-[#C6D2DB] scale-105"
                     : "border-white/20"
                 }`}
               >
@@ -257,7 +257,7 @@ export const ConnectedEcosystem = () => {
                     <Icon className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-white" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-[10px] lg:text-xs font-bold text-[#12203A] leading-tight">
+                    <h4 className="text-[10px] lg:text-xs font-bold text-[#0A1A2F] leading-tight">
                       {mod.title}
                     </h4>
                     <div className="hidden lg:flex gap-1 mt-0.5">
@@ -288,18 +288,18 @@ export const ConnectedEcosystem = () => {
           className={`w-full max-w-sm rounded-lg p-5 bg-white/50 backdrop-hidden border-2 transition-all duration-500 flex items-center gap-4 ${
             isSyncing
               ? "border-brand-sky shadow-brand-sky/10"
-              : "border-[#D9D4CA] shadow-slate-100"
+              : "border-[#DCE4EA] shadow-slate-100"
           }`}
         >
           <div
-            className={`w-12 h-12 rounded-md bg-[#ECE8DF] flex items-center justify-center text-white transition-transform ${
+            className={`w-12 h-12 rounded-md bg-[#E6EEF0] flex items-center justify-center text-white transition-transform ${
               isSyncing ? "scale-110" : ""
             }`}
           >
             <ShieldCheck className="w-7 h-7 text-white" />
           </div>
           <div className="flex-1">
-            <h3 className="text-base font-black text-[#12203A] tracking-tight leading-none">
+            <h3 className="text-base font-black text-[#0A1A2F] tracking-tight leading-none">
               NexEagle OS
             </h3>
             <span className="text-[9px] uppercase tracking-widest font-bold text-[#8A93A3] mt-1 block">
@@ -341,7 +341,7 @@ export const ConnectedEcosystem = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -10 }}
               transition={{ duration: 0.4 }}
-              className="absolute inset-0 p-5 rounded-lg bg-white/40 backdrop-blur-xl border border-[#D9D4CA] flex flex-col justify-between"
+              className="absolute inset-0 p-5 rounded-lg bg-white/40 backdrop-blur-xl border border-[#DCE4EA] flex flex-col justify-between"
             >
               <div className="flex items-center gap-3">
                 <div
@@ -350,7 +350,7 @@ export const ConnectedEcosystem = () => {
                   <ActiveIcon className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-[#12203A] leading-tight">
+                  <h4 className="text-sm font-bold text-[#0A1A2F] leading-tight">
                     {activeModule.title}
                   </h4>
                   <p className="text-[10px] text-[#5A6578] mt-0.5">

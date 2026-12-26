@@ -86,16 +86,16 @@ export default function Page() {
           <ol className="relative space-y-6 before:absolute before:bottom-8 before:left-[1.35rem] before:top-8 before:w-px before:bg-[#0E7A70]/40 sm:before:left-[1.6rem]">
             {STEPS.map((s, i) => (
               <Reveal as="li" key={s.title} className="relative pl-14 sm:pl-20">
-                <span className="absolute left-0 top-6 grid h-11 w-11 place-items-center rounded-[4px] bg-[#12203A] font-display font-medium text-white ring-8 ring-white sm:h-[3.2rem] sm:w-[3.2rem] sm:text-lg">{i + 1}</span>
-                <div className="border-t border-[#12203A] pt-6 sm:pt-8 lg:grid lg:grid-cols-12 lg:gap-8">
+                <span className="absolute left-0 top-6 grid h-11 w-11 place-items-center rounded-[4px] bg-[#0A1A2F] font-display font-medium text-white ring-8 ring-white sm:h-[3.2rem] sm:w-[3.2rem] sm:text-lg">{i + 1}</span>
+                <div className="border-t border-[#0A1A2F] pt-6 sm:pt-8 lg:grid lg:grid-cols-12 lg:gap-8">
                   <div className="lg:col-span-7">
-                    <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#12203A]">{s.title}</h2>
+                    <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#0A1A2F]">{s.title}</h2>
                     <p className="mt-2 leading-relaxed text-[#3D4A5F]">{s.body}</p>
-                    <p className="mt-4 rounded-md bg-[#ECE8DF] px-4 py-3 text-sm text-[#2B3850]"><span className="font-semibold text-[#12203A]">From you: </span>{s.you}</p>
+                    <p className="mt-4 rounded-md bg-[#E6EEF0] px-4 py-3 text-sm text-[#2B3850]"><span className="font-semibold text-[#0A1A2F]">From you: </span>{s.you}</p>
                   </div>
                   <ul className="mt-5 space-y-2.5 lg:col-span-5 lg:mt-1">
                     {s.we.map((w) => (
-                      <li key={w} className="flex items-start gap-2.5 text-[#12203A]">
+                      <li key={w} className="flex items-start gap-2.5 text-[#0A1A2F]">
                         <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0E7A70] text-white"><Check className="h-3 w-3" strokeWidth={3.5} /></span>
                         {w}
                       </li>

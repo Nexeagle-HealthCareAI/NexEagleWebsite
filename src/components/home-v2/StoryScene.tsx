@@ -27,7 +27,7 @@ export const SCREENS: { key: Screen; step: string; agent: string; ms: number }[]
 
 // Where each set sits on the stage (world x), and the campus in the middle.
 const X = { home: -15, campus: 0, room: 12.5, rad: 25 };
-const ink = "#12203A";
+const ink = "#0A1A2F";
 // Frame-time cap: keeps motion smooth when a device stalls. '#fast' in the URL lifts it (for testing).
 const DT_CAP = typeof window !== "undefined" && window.location.hash.includes("fast") ? 10 : 0.1;
 const glow = (hex: string, k = 3.2) => new THREE.Color(hex).multiplyScalar(k);
@@ -305,7 +305,7 @@ function Monitor({ x = 0, z = -0.12, w = 0.52, h = 0.34, lit = true, color = "#0
       <mesh position={[0, 0.12 + h / 2, 0]} castShadow><boxGeometry args={[w, h, 0.03]} /><meshStandardMaterial color="#2b3a46" roughness={0.5} /></mesh>
       <mesh position={[0, 0.12 + h / 2, 0.017]}>
         <planeGeometry args={[w - 0.04, h - 0.04]} />
-        <meshStandardMaterial color={lit ? "#12203A" : "#111827"} emissive={lit ? color : "#000"} emissiveIntensity={lit ? 0.9 : 0} toneMapped={false} />
+        <meshStandardMaterial color={lit ? "#0A1A2F" : "#111827"} emissive={lit ? color : "#000"} emissiveIntensity={lit ? 0.9 : 0} toneMapped={false} />
       </mesh>
       {children}
     </group>
@@ -341,8 +341,8 @@ function Card({ pos, show, w = 230, children, df = 4.4 }: { pos: [number, number
 }
 
 const Bubble = ({ me, children }: { me?: boolean; children: React.ReactNode }) => (
-  <div className={`max-w-[92%] rounded-lg px-3 py-2 text-[12.5px] leading-snug ${me ? "ml-auto rounded-br-md bg-[#12203A] text-white" : "rounded-bl-md bg-[#ECE8DF] text-[#12203A]"}`}>
-    <span className={me ? "text-white" : "text-[#12203A]"}>{children}</span>
+  <div className={`max-w-[92%] rounded-lg px-3 py-2 text-[12.5px] leading-snug ${me ? "ml-auto rounded-br-md bg-[#0A1A2F] text-white" : "rounded-bl-md bg-[#E6EEF0] text-[#0A1A2F]"}`}>
+    <span className={me ? "text-white" : "text-[#0A1A2F]"}>{children}</span>
   </div>
 );
 
@@ -417,9 +417,9 @@ function HomeSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
       <Card pos={[2.05, 1.35, 1.2]} show={phase >= 3} w={236}>
         <div className="space-y-1.5">
           {docs.map((d) => (
-            <div key={d.n} className={`flex items-center justify-between gap-2 rounded-md border px-2.5 py-2 transition-colors ${phase >= 4 && d.pick ? "border-[#0E7A70] bg-[#effaf8]" : "border-[#D9D4CA] bg-white"}`}>
+            <div key={d.n} className={`flex items-center justify-between gap-2 rounded-md border px-2.5 py-2 transition-colors ${phase >= 4 && d.pick ? "border-[#0E7A70] bg-[#effaf8]" : "border-[#DCE4EA] bg-white"}`}>
               <div className="min-w-0">
-                <p className="text-[12px] font-semibold text-[#12203A]">{d.n}</p>
+                <p className="text-[12px] font-semibold text-[#0A1A2F]">{d.n}</p>
                 <p className="text-[10.5px] text-[#5A6578]">{d.s}</p>
               </div>
               <div className="shrink-0 text-right">
@@ -431,7 +431,7 @@ function HomeSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
         </div>
       </Card>
       <Card pos={[-1.7, 1.35, 1.1]} show={phase >= 5} w={200}>
-        <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#12203A]"><MapPin className="h-3.5 w-3.5 text-[#0E7A70]" />Token A-14, 11:30</p>
+        <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0A1A2F]"><MapPin className="h-3.5 w-3.5 text-[#0E7A70]" />Token A-14, 11:30</p>
         <p className="mt-0.5 text-[11px] text-[#5A6578]">Sent on WhatsApp with directions. Leave by 11:05.</p>
       </Card>
     </group>
@@ -510,17 +510,17 @@ function RoomSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
         <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#0E7A70]"><span className="h-1.5 w-1.5 rounded-full bg-[#0E7A70]" />1HMS Vita · working</p>
         <ol className="space-y-1">
           {HMS_STEPS.slice(0, n).map((s) => (
-            <li key={s.text} className="flex items-start gap-1.5 text-[11.5px] leading-snug text-[#12203A]">
+            <li key={s.text} className="flex items-start gap-1.5 text-[11.5px] leading-snug text-[#0A1A2F]">
               <span className="mt-[3px] grid h-3 w-3 shrink-0 place-items-center rounded-full bg-[#0E7A70] text-white"><Check className="h-2 w-2" strokeWidth={4} /></span>
-              <span className="text-[#12203A]">{s.text}</span>
+              <span className="text-[#0A1A2F]">{s.text}</span>
             </li>
           ))}
         </ol>
       </Card>
       <Card pos={[-1.9, 2.25, -0.3]} show={n >= 3 && n < 5} w={190}>
-        <p className="text-[11px] font-semibold text-[#12203A]">Prescription draft</p>
+        <p className="text-[11px] font-semibold text-[#0A1A2F]">Prescription draft</p>
         <p className="mt-0.5 text-[10.5px] leading-snug text-[#3D4A5F]">Amoxicillin 500 mg 1-0-1 × 5 days · Paracetamol 650 mg if fever · Chest X-ray PA</p>
-        <p className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${n >= 4 ? "bg-[#0E7A70] text-white" : "bg-[#ECE8DF] text-[#3D4A5F]"}`}><span className={n >= 4 ? "text-white" : "text-[#3D4A5F]"}>{n >= 4 ? "Signed by Dr. Kumar" : "Waiting for the doctor"}</span></p>
+        <p className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${n >= 4 ? "bg-[#0E7A70] text-white" : "bg-[#E6EEF0] text-[#3D4A5F]"}`}><span className={n >= 4 ? "text-white" : "text-[#3D4A5F]"}>{n >= 4 ? "Signed by Dr. Kumar" : "Waiting for the doctor"}</span></p>
       </Card>
     </group>
   );
@@ -605,30 +605,30 @@ function RadSet({ clock, animate }: { clock: ClockRef; animate: boolean }) {
       {/* the report, as a little document that flies to 1HMS once signed */}
       <group ref={report} visible={false}>
         <mesh castShadow><boxGeometry args={[0.34, 0.44, 0.02]} /><meshStandardMaterial color="#ffffff" /></mesh>
-        <mesh position={[0, 0.1, 0.012]}><planeGeometry args={[0.22, 0.03]} /><meshStandardMaterial color="#12203A" /></mesh>
+        <mesh position={[0, 0.1, 0.012]}><planeGeometry args={[0.22, 0.03]} /><meshStandardMaterial color="#0A1A2F" /></mesh>
         <mesh position={[0, 0.02, 0.012]}><planeGeometry args={[0.22, 0.02]} /><meshStandardMaterial color="#94a3b8" /></mesh>
         <mesh position={[0, -0.04, 0.012]}><planeGeometry args={[0.22, 0.02]} /><meshStandardMaterial color="#94a3b8" /></mesh>
         <mesh position={[0.06, -0.14, 0.012]}><circleGeometry args={[0.05, 16]} /><meshStandardMaterial color="#0E7A70" /></mesh>
       </group>
 
       <Card pos={[-1.6, 2.45, -0.3]} show={phase === 1} w={170}>
-        <p className="text-[11px] font-semibold text-[#12203A]">Chest X-ray in progress</p>
+        <p className="text-[11px] font-semibold text-[#0A1A2F]">Chest X-ray in progress</p>
         <p className="text-[10.5px] text-[#5A6578]">Study goes straight to 1Rad cloud PACS</p>
       </Card>
       <Card pos={[-0.3, 2.45, 0.4]} show={phase >= 3 && phase < 5} w={240}>
         <p className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-sky-700"><span className="h-1.5 w-1.5 rounded-full bg-[#2F5D8A]" />1Rad Vita · draft ready</p>
-        <div className="relative h-16 overflow-hidden rounded-lg bg-[#12203A]">
+        <div className="relative h-16 overflow-hidden rounded-lg bg-[#0A1A2F]">
           <div className="absolute left-[18%] top-[18%] h-[62%] w-[26%] rounded-full border border-white/30" />
           <div className="absolute left-[56%] top-[18%] h-[62%] w-[26%] rounded-full border border-white/30" />
           <div className={`absolute left-[58%] top-[52%] h-[24%] w-[18%] rounded-md border-2 border-[#0E7A70] transition-opacity duration-700 ${phase >= 2 ? "opacity-100" : "opacity-0"}`} />
           <span className="absolute right-1.5 top-1 rounded bg-[#0E7A70] px-1 text-[9px] font-semibold text-white">Possible opacity</span>
         </div>
         <p className={`mt-1.5 text-[10.5px] leading-snug text-[#3D4A5F] transition-opacity duration-500 ${phase >= 3 ? "opacity-100" : "opacity-0"}`}>
-          <span className="font-semibold text-[#12203A]">Draft impression:</span> patchy opacity, right lower zone, suggestive of consolidation. Clinical correlation advised.
+          <span className="font-semibold text-[#0A1A2F]">Draft impression:</span> patchy opacity, right lower zone, suggestive of consolidation. Clinical correlation advised.
         </p>
       </Card>
       <Card pos={[2.2, 2.35, 0.6]} show={phase >= 4} w={200}>
-        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#12203A]"><FileText className="h-3.5 w-3.5 text-[#0E7A70]" />{phase >= 5 ? "Report sent to 1HMS" : "Radiologist reviewed and signed"}</p>
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0A1A2F]"><FileText className="h-3.5 w-3.5 text-[#0E7A70]" />{phase >= 5 ? "Report sent to 1HMS" : "Radiologist reviewed and signed"}</p>
         <p className="mt-0.5 text-[10.5px] text-[#5A6578]">{phase >= 5 ? "Dr. Kumar sees it on the patient's record" : "Dr. Mehta edited one line and signed"}</p>
       </Card>
     </group>
@@ -777,8 +777,8 @@ export default function StoryScene({ screen, onPick }: { screen: Screen; onPick:
         gl={{ antialias: false, alpha: false, powerPreference: "high-performance", stencil: false }}
       >
         <PerformanceMonitor onIncline={() => setDpr(Math.min(1.75, window.devicePixelRatio))} onDecline={() => { setDpr(1); setLow(true); }} flipflops={2} onFallback={() => { setDpr(1); setLow(true); }} />
-        <color attach="background" args={["#F5F3EE"]} />
-        <fog attach="fog" args={["#F5F3EE", 16, 40]} />
+        <color attach="background" args={["#F3F7F6"]} />
+        <fog attach="fog" args={["#F3F7F6", 16, 40]} />
         <Ticker clock={clock} screen={screen} />
         <Director clock={clock} pointer={pointer} />
         <Lighting />

@@ -72,11 +72,11 @@ export default async function Page() {
         <div className="mx-auto grid max-w-[1280px] gap-5 px-5 sm:px-8 md:grid-cols-3 lg:px-10">
           {CUSTOMERS.map((c, i) => (
             <Reveal key={c.id} delay={i * 0.06}>
-              <article data-spot className="flex h-full flex-col border-t border-[#12203A] pt-6">
-                <span className="grid h-20 w-20 place-items-center overflow-hidden rounded-lg border border-[#E4DFD5] bg-white">
-                  {c.logo ? <Image src={c.logo} alt={`${c.name} logo`} width={80} height={80} className="h-16 w-16 object-contain" /> : <span className="font-display text-2xl font-medium text-[#12203A]">{c.initials}</span>}
+              <article data-spot className="flex h-full flex-col border-t border-[#0A1A2F] pt-6">
+                <span className="grid h-20 w-20 place-items-center overflow-hidden rounded-lg border border-[#E2EAEE] bg-white">
+                  {c.logo ? <Image src={c.logo} alt={`${c.name} logo`} width={80} height={80} className="h-16 w-16 object-contain" /> : <span className="font-display text-2xl font-medium text-[#0A1A2F]">{c.initials}</span>}
                 </span>
-                <h2 className="mt-6 font-display text-2xl font-medium leading-tight tracking-[-0.02em] text-[#12203A]">{c.name}</h2>
+                <h2 className="mt-6 font-display text-2xl font-medium leading-tight tracking-[-0.02em] text-[#0A1A2F]">{c.name}</h2>
                 <p className="mt-2 flex items-center gap-1.5 text-[#5A6578]">
                   <MapPin className="h-4 w-4" />
                   <span className="text-[#5A6578]">{[c.place, c.state].filter(Boolean).join(", ") || c.type}</span>
@@ -86,28 +86,28 @@ export default async function Page() {
                 {c.story?.profile && <p className="mt-5 text-[#2B3850]">{c.story.profile}</p>}
                 {c.story?.uses && (
                   <ul className="mt-4 flex flex-wrap gap-2">
-                    {c.story.uses.map((u) => <li key={u} className="border-b border-[#C9C2B4] py-1 font-mono text-[0.8rem] text-[#12203A]">{u}</li>)}
+                    {c.story.uses.map((u) => <li key={u} className="border-b border-[#C6D2DB] py-1 font-mono text-[0.8rem] text-[#0A1A2F]">{u}</li>)}
                   </ul>
                 )}
                 {c.story?.metrics && (
                   <dl className="mt-6 grid grid-cols-2 gap-4">
                     {c.story.metrics.map((m) => (
-                      <div key={m.label} className="rounded-md bg-[#ECE8DF] p-3">
+                      <div key={m.label} className="rounded-md bg-[#E6EEF0] p-3">
                         <dt className="text-xs text-[#5A6578]">{m.label}</dt>
-                        <dd className="mt-1 font-display text-lg font-medium text-[#12203A]">{m.before} → {m.after}</dd>
+                        <dd className="mt-1 font-display text-lg font-medium text-[#0A1A2F]">{m.before} → {m.after}</dd>
                       </div>
                     ))}
                   </dl>
                 )}
                 {c.story?.quote && (
                   <blockquote className="mt-6 border-l-2 border-[#0E7A70] pl-4">
-                    <p className="text-[#12203A]">“{c.story.quote.text}”</p>
+                    <p className="text-[#0A1A2F]">“{c.story.quote.text}”</p>
                     <footer className="mt-2 text-sm text-[#5A6578]">{c.story.quote.name}, {c.story.quote.role}</footer>
                   </blockquote>
                 )}
 
                 {c.url && (
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-semibold text-[#0E7A70] hover:text-[#12203A]">
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-8 text-sm font-semibold text-[#0E7A70] hover:text-[#0A1A2F]">
                     {c.url.includes("facebook.com") ? "Facebook page" : "Visit website"}
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
@@ -118,14 +118,14 @@ export default async function Page() {
         </div>
       </section>
 
-      <section className="bg-[#ECE8DF] py-20 sm:py-28" aria-labelledby="check-title">
+      <section className="bg-[#E6EEF0] py-20 sm:py-28" aria-labelledby="check-title">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-          <h2 id="check-title" className="max-w-2xl font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#12203A] sm:text-5xl">Check us before you commit</h2>
+          <h2 id="check-title" className="max-w-2xl font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#0A1A2F] sm:text-5xl">Check us before you commit</h2>
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {CHECKS.map(({ Icon, title, body }, i) => (
-              <Reveal as="li" key={title} delay={i * 0.06} className="border-t border-[#C9C2B4] pt-6">
-                <span className="grid h-11 w-11 place-items-center rounded-md border border-[#D9D4CA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
-                <h3 className="mt-5 font-display text-xl font-medium text-[#12203A]">{title}</h3>
+              <Reveal as="li" key={title} delay={i * 0.06} className="border-t border-[#C6D2DB] pt-6">
+                <span className="grid h-11 w-11 place-items-center rounded-md border border-[#DCE4EA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
+                <h3 className="mt-5 font-display text-xl font-medium text-[#0A1A2F]">{title}</h3>
                 <p className="mt-2 leading-relaxed text-[#3D4A5F]">{body}</p>
               </Reveal>
             ))}

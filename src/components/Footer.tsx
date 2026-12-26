@@ -33,7 +33,7 @@ export default async function Footer() {
           <div className="lg:col-span-4">
             <Link href="/" className={`inline-flex items-center gap-2 ${ring}`}>
               <Image src="/assets/logo.webp" alt="" width={44} height={44} className="h-10 w-10 object-contain" />
-              <span className="font-display text-[1.7rem] font-medium tracking-[-0.02em] !text-[#F5F3EE]">NexEagle</span>
+              <span className="font-display text-[1.7rem] font-medium tracking-[-0.02em] !text-[#F3F7F6]">NexEagle</span>
             </Link>
             <p className="mt-4 max-w-sm leading-relaxed !text-[#AEB8C7]">
               Hospital software with Vita AI agents: 1HMS, 1Rad cloud PACS, 1Lab, 1Pharma and Doctor Dekho patient booking, on one patient record, and NexMarket for hospital marketing.
@@ -79,7 +79,7 @@ export default async function Footer() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="mr-1 font-mono text-[0.8rem] uppercase !text-[#AEB8C7]">Sign in</span>
             {APPS.map((a) => (
-              <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-9 items-center gap-1 rounded-[4px] border border-white/25 px-3.5 text-sm font-medium !text-[#F5F3EE] transition-colors hover:border-white/60 ${ring}`}>
+              <a key={a.href} href={a.href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-9 items-center gap-1 rounded-[4px] border border-white/25 px-3.5 text-sm font-medium !text-[#F3F7F6] transition-colors hover:border-white/60 ${ring}`}>
                 {a.name}
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>

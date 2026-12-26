@@ -20,16 +20,16 @@ export default function PageHero({
   // Direction B: a mono label line (where you are, then what this is), a serif headline, the intro beside it on wide
   // screens, and Vita standing at the right edge on the rule, not as a centrepiece.
   return (
-    <section className="relative border-b border-[#D9D4CA]" aria-labelledby="page-title">
+    <section className="relative border-b border-[#DCE4EA]" aria-labelledby="page-title">
       <div className="mx-auto grid max-w-[1280px] gap-x-6 gap-y-8 px-5 pb-12 pt-10 sm:px-8 lg:grid-cols-12 lg:px-10 lg:pb-16 lg:pt-16">
         <div className="lg:col-span-7">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[0.8rem] uppercase tracking-[0.04em] text-[#5A6578]">
-            <Link href="/" className="-my-2 inline-block py-2 hover:text-[#12203A]">Home</Link>
+            <Link href="/" className="-my-2 inline-block py-2 hover:text-[#0A1A2F]">Home</Link>
             <span aria-hidden="true">/</span>
-            <span className="text-[#12203A]">{crumb}</span>
+            <span className="text-[#0A1A2F]">{crumb}</span>
             {eyebrow && eyebrow !== crumb && <><span aria-hidden="true">·</span><span className="text-[#0E7A70]">{eyebrow}</span></>}
           </nav>
-          <h1 id="page-title" className="mt-6 max-w-[46rem] font-display text-[2.5rem] font-medium leading-[1.04] tracking-[-0.022em] text-[#12203A] sm:text-[3.3rem] xl:text-[3.9rem]">
+          <h1 id="page-title" className="mt-6 max-w-[46rem] font-display text-[2.5rem] font-medium leading-[1.04] tracking-[-0.022em] text-[#0A1A2F] sm:text-[3.3rem] xl:text-[3.9rem]">
             {title}
           </h1>
         </div>
@@ -46,6 +46,6 @@ export default function PageHero({
   );
 }
 
-export const btnPrimary = "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-[4px] bg-[#12203A] px-6 font-medium !text-[#F5F3EE] transition-colors hover:bg-[#1D3050] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
-export const btnSecondary = "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-[4px] border border-[#12203A] bg-transparent px-6 font-medium text-[#12203A] transition-colors hover:bg-[#12203A] hover:!text-[#F5F3EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
+export const btnPrimary = "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-[#0A1A2F] px-6 font-semibold !text-[#F3F7F6] transition-colors hover:bg-[#14294A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
+export const btnSecondary = "inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full border border-[#0A1A2F] bg-transparent px-6 font-medium text-[#0A1A2F] transition-colors hover:bg-[#0A1A2F] hover:!text-[#F3F7F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
 export { WHATSAPP_URL as WHATSAPP } from "@/lib/nav";

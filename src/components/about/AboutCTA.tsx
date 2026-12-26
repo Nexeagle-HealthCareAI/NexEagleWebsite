@@ -4,13 +4,13 @@ import Link from "next/link";
 
 const AboutCTA = () => {
   return (
-    <section className="py-24 md:py-32 bg-[#ECE8DF] relative overflow-hidden">
+    <section className="py-24 md:py-32 bg-[#E6EEF0] relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute top-1/2 left-1/4 w-[400px] h-[400px] bg-brand-teal/5 pointer-events-none rounded-full blur-[100px] z-0"></div>
 
       <div className="container relative z-10 px-6 md:px-8 lg:px-12 max-w-5xl mx-auto">
         {/* Full-width horizontal Join Our Team card */}
-        <div className="relative p-10 md:p-14 rounded-3xl bg-[#ECE8DF] text-white overflow-hidden shadow-teal-900/10 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="relative p-10 md:p-14 rounded-3xl bg-[#E6EEF0] text-white overflow-hidden shadow-teal-900/10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="absolute inset-0 bg-transparent bg-[size:32px_32px]"></div>
           
           <div className="relative z-10 space-y-4 max-w-2xl text-center md:text-left">
@@ -28,7 +28,7 @@ const AboutCTA = () => {
             <Button
               asChild
               size="lg"
-              className="px-8 py-6 text-base font-semibold bg-white text-slate-900 hover:bg-[#ECE8DF] rounded-full shadow-black/5 hover:translate-y-[-2px] transition-all duration-300"
+              className="px-8 py-6 text-base font-semibold bg-white text-slate-900 hover:bg-[#E6EEF0] rounded-full shadow-black/5 hover:translate-y-[-2px] transition-all duration-300"
             >
               <Link href="/careers">
                 View Open Positions

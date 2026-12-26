@@ -403,7 +403,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Doctor",
     question: "Why am I spending more time documenting than treating patients?",
     insight: "Administrative tasks continue to consume valuable clinical time, reducing focus on patient care.",
-    badgeStyle: "bg-[#ECE8DF] text-teal-700 border-teal-100/80",
+    badgeStyle: "bg-[#E6EEF0] text-teal-700 border-teal-100/80",
     textColor: "text-teal-600",
     illustration: DoctorIllustration
   },
@@ -412,7 +412,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Administrator",
     question: "Why do we still need multiple systems to manage a single patient journey?",
     insight: "Disconnected systems create inefficiencies, duplicate work and fragmented experiences.",
-    badgeStyle: "bg-[#ECE8DF] text-blue-700 border-blue-100/80",
+    badgeStyle: "bg-[#E6EEF0] text-blue-700 border-blue-100/80",
     textColor: "text-blue-600",
     illustration: AdminIllustration
   },
@@ -421,8 +421,8 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "CEO",
     question: "Patient volumes are growing. Why isn't operational efficiency improving with them?",
     insight: "Growth without connected workflows often increases complexity instead of productivity.",
-    badgeStyle: "bg-[#ECE8DF] text-[#12203A] border-[#D9D4CA]",
-    textColor: "text-[#12203A]",
+    badgeStyle: "bg-[#E6EEF0] text-[#0A1A2F] border-[#DCE4EA]",
+    textColor: "text-[#0A1A2F]",
     illustration: CeoIllustration
   },
   {
@@ -430,7 +430,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Lab Director",
     question: "Why are clinicians still waiting for reports that should already be available?",
     insight: "Disconnected diagnostic workflows can delay critical information and decision-making.",
-    badgeStyle: "bg-[#ECE8DF] text-[#0E7A70] border-[#C9C2B4]/80",
+    badgeStyle: "bg-[#E6EEF0] text-[#0E7A70] border-[#C6D2DB]/80",
     textColor: "text-[#0E7A70]",
     illustration: LabIllustration
   },
@@ -439,7 +439,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Radiology Head",
     question: "Why does imaging data still feel disconnected from the rest of patient care?",
     insight: "Clinical decisions improve when imaging workflows integrate seamlessly with care delivery.",
-    badgeStyle: "bg-[#ECE8DF] text-cyan-700 border-cyan-100/80",
+    badgeStyle: "bg-[#E6EEF0] text-cyan-700 border-cyan-100/80",
     textColor: "text-cyan-600",
     illustration: RadiologyIllustration
   },
@@ -448,7 +448,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Operations",
     question: "Why can't I get a complete picture of what's happening across departments?",
     insight: "Leaders need real-time visibility across clinical, operational and financial workflows.",
-    badgeStyle: "bg-[#ECE8DF] text-emerald-700 border-emerald-100/80",
+    badgeStyle: "bg-[#E6EEF0] text-emerald-700 border-emerald-100/80",
     textColor: "text-emerald-600",
     illustration: OperationsIllustration
   }
@@ -561,7 +561,7 @@ export const HealthcareChallenges = () => {
   };
 
   return (
-    <section id="challenges" className="py-24 md:py-32 bg-[#ECE8DF] relative overflow-hidden">
+    <section id="challenges" className="py-24 md:py-32 bg-[#E6EEF0] relative overflow-hidden">
       
       {/* Background radial glows */}
       <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-brand-teal/5 rounded-full blur-[160px] pointer-events-none z-0"></div>
@@ -640,7 +640,7 @@ export const HealthcareChallenges = () => {
                       initial="initial"
                       animate="animate"
                       exit="exit"
-                      className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight bg-[#ECE8DF] bg-clip-text text-transparent font-extrabold"
+                      className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight bg-[#E6EEF0] bg-clip-text text-transparent font-extrabold"
                     >
                       {titleWords[titleIndex]}
                     </motion.span>
@@ -652,7 +652,7 @@ export const HealthcareChallenges = () => {
                       transition={{ duration: 0.6, ease: "easeOut" }}
                       className="flex items-center justify-center flex-wrap text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight select-none py-4"
                     >
-                      <span className="bg-[#ECE8DF] bg-clip-text text-transparent drop-shadow-sm font-black">
+                      <span className="bg-[#E6EEF0] bg-clip-text text-transparent drop-shadow-sm font-black">
                         Now Connected
                       </span>
 
@@ -664,8 +664,8 @@ export const HealthcareChallenges = () => {
                             transition={{ type: "spring", stiffness: 120, damping: 20, delay: 0.2 }}
                             className="overflow-hidden flex items-center whitespace-nowrap"
                           >
-                            <span className="text-[#12203A] ml-3 sm:ml-4 font-extrabold">with</span>
-                            <span className="bg-[#ECE8DF] bg-clip-text text-transparent ml-3 sm:ml-4 font-black drop-shadow-sm">
+                            <span className="text-[#0A1A2F] ml-3 sm:ml-4 font-extrabold">with</span>
+                            <span className="bg-[#E6EEF0] bg-clip-text text-transparent ml-3 sm:ml-4 font-black drop-shadow-sm">
                               NexEagle.
                             </span>
                           </motion.span>
@@ -701,7 +701,7 @@ export const HealthcareChallenges = () => {
                     
                     <a 
                       href="#ecosystem"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-[#ECE8DF] text-[#2B3850] font-semibold text-sm sm:text-base border border-[#D9D4CA] transition-all duration-300 hover:-translate-y-0.5"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-[#E6EEF0] text-[#2B3850] font-semibold text-sm sm:text-base border border-[#DCE4EA] transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <span>Explore Solutions</span>
                     </a>
@@ -719,10 +719,10 @@ export const HealthcareChallenges = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 1.2, ease: [0.16, 1, 0.3, 1] as const }}
-                className="pt-16 border-t border-[#E4DFD5]"
+                className="pt-16 border-t border-[#E2EAEE]"
               >
                 <div className="text-center mb-8 w-full flex flex-col items-center justify-center">
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#12203A] tracking-tight text-center w-full">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#0A1A2F] tracking-tight text-center w-full">
                     Struggles Healthcare Leaders Face Every Day
                   </h3>
                   <p className="text-xs sm:text-sm text-[#8A93A3] font-light mt-1 text-center mx-auto block w-full">
@@ -732,14 +732,14 @@ export const HealthcareChallenges = () => {
 
                 {/* Navigation Horizontal Pills */}
                 <div className="flex justify-center mb-8 w-full">
-                  <div className="flex items-center gap-2 p-1.5 bg-[#ECE8DF]/80 backdrop-blur-md rounded-lg border border-[#D9D4CA] overflow-x-auto max-w-full scrollbar-none snap-x">
+                  <div className="flex items-center gap-2 p-1.5 bg-[#E6EEF0]/80 backdrop-blur-md rounded-lg border border-[#DCE4EA] overflow-x-auto max-w-full scrollbar-none snap-x">
                     {stakeholders.map((sh, idx) => (
                       <button
                         key={idx}
                         onClick={() => handleTabClick(idx)}
                         className={`px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all duration-300 shrink-0 snap-align-center ${
                           activeIndex === idx
-                            ? "bg-white text-slate-900 border border-[#D9D4CA]"
+                            ? "bg-white text-slate-900 border border-[#DCE4EA]"
                             : "text-[#5A6578] hover:text-slate-900 hover:bg-white/40"
                         }`}
                       >
@@ -761,8 +761,8 @@ export const HealthcareChallenges = () => {
                 </div>
 
                 {/* Central Glassmorphism Card */}
-                <div className="relative w-full rounded-[2.5rem] bg-white/40 backdrop-blur-xl border border-[#D9D4CA] overflow-hidden">
-                  <div className="absolute inset-0 bg-[#ECE8DF] pointer-events-none z-0"></div>
+                <div className="relative w-full rounded-[2.5rem] bg-white/40 backdrop-blur-xl border border-[#DCE4EA] overflow-hidden">
+                  <div className="absolute inset-0 bg-[#E6EEF0] pointer-events-none z-0"></div>
                   
                   <div className="relative z-10 p-8 sm:p-12 md:p-16 min-h-[420px] flex items-center justify-center">
                     <AnimatePresence mode="wait">
@@ -845,7 +845,7 @@ export const HealthcareChallenges = () => {
                               transition={{ duration: 0.8, delay: 2.8 }}
                               className="space-y-8"
                             >
-                              <h4 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-[#ECE8DF] tracking-tight">
+                              <h4 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-[#E6EEF0] tracking-tight">
                                 NexEagle Connects Them.
                               </h4>
                               
@@ -889,7 +889,7 @@ export const HealthcareChallenges = () => {
                   
                   {/* Progress Line */}
                   {!isPaused && activeIndex < 6 && (
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#ECE8DF]">
+                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#E6EEF0]">
                       <motion.div 
                         key={activeIndex}
                         initial={{ width: 0 }}

@@ -33,7 +33,7 @@ const WhyNexEagle = () => {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-[#ECE8DF]">
+    <section className="py-24 md:py-32 bg-[#E6EEF0]">
       <div className="container px-6 md:px-8 lg:px-12">
         <div className="max-w-6xl mx-auto">
           
@@ -65,7 +65,7 @@ const WhyNexEagle = () => {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 pt-16 border-t border-[#D9D4CA]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 pt-16 border-t border-[#DCE4EA]">
             <div className="text-center">
               <div className="text-4xl font-bold text-slate-900 mb-2">4</div>
               <div className="text-sm text-[#3D4A5F]">Healthcare Products</div>

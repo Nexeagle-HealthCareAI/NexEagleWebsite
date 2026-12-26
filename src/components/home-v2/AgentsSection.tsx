@@ -62,18 +62,18 @@ const AGENTS = [
 ] as const;
 
 const TONE = {
-  violet: { chip: "bg-[#ECE8DF] text-[#0E7A70]", dot: "bg-[#0E7A70]" },
-  teal: { chip: "border border-[#D9D4CA] text-[#0E7A70]", dot: "bg-[#0E7A70]" },
-  sky: { chip: "bg-[#ECE8DF] text-sky-700", dot: "bg-[#2F5D8A]" },
+  violet: { chip: "bg-[#E6EEF0] text-[#0E7A70]", dot: "bg-[#0E7A70]" },
+  teal: { chip: "border border-[#DCE4EA] text-[#0E7A70]", dot: "bg-[#0E7A70]" },
+  sky: { chip: "bg-[#E6EEF0] text-sky-700", dot: "bg-[#2F5D8A]" },
 } as const;
 
 export function AgentCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div data-md="skip" className="overflow-hidden rounded-lg border border-[#D9D4CA] bg-white">
-      <div className="flex items-center gap-3 border-b border-[#E4DFD5] px-5 py-3.5">
+    <div data-md="skip" className="overflow-hidden rounded-lg border border-[#DCE4EA] bg-white">
+      <div className="flex items-center gap-3 border-b border-[#E2EAEE] px-5 py-3.5">
         <Image src={avatarFor(title)} alt="" width={40} height={40} className="h-10 w-10 rounded-full" />
         <div className="flex-1 leading-tight">
-          <p className="font-display font-semibold text-[#12203A]">{title}</p>
+          <p className="font-display font-semibold text-[#0A1A2F]">{title}</p>
           <p className="text-xs text-[#5A6578]">Activity log, sample patient</p>
         </div>
         <span className="flex items-center gap-1.5 text-xs text-emerald-600">
@@ -106,7 +106,7 @@ export function LogList({ log }: { log: Log[] }) {
           >
             <Check className="h-3 w-3" strokeWidth={3.5} />
           </motion.span>
-          <span className="text-[0.92rem] leading-snug text-[#12203A]">{l.a}</span>
+          <span className="text-[0.92rem] leading-snug text-[#0A1A2F]">{l.a}</span>
         </motion.li>
       ))}
     </ol>
@@ -153,8 +153,8 @@ export function RadDemo() {
       </div>
       <div className="flex flex-col">
         <div className="flex items-center justify-between">
-          <p className="font-display font-semibold text-[#12203A]">Report draft</p>
-          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${signed ? "bg-[#ECE8DF] text-emerald-700" : "bg-[#ECE8DF] text-sky-700"}`}>
+          <p className="font-display font-semibold text-[#0A1A2F]">Report draft</p>
+          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${signed ? "bg-[#E6EEF0] text-emerald-700" : "bg-[#E6EEF0] text-sky-700"}`}>
             {signed ? "Signed" : done ? "Ready for review" : n ? "Drafting…" : "Analysing images…"}
           </span>
         </div>
@@ -166,7 +166,7 @@ export function RadDemo() {
           type="button"
           disabled={!done}
           onClick={() => setSigned((v) => !v)}
-          className="mt-4 h-11 rounded-[4px] bg-[#12203A] px-5 text-sm font-medium text-white transition-[opacity,background-color] hover:bg-[#1D3050] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+          className="mt-4 h-11 rounded-[4px] bg-[#0A1A2F] px-5 text-sm font-medium text-white transition-[opacity,background-color] hover:bg-[#14294A] disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
         >
           {signed ? "Undo signature" : "Approve and sign as radiologist"}
         </button>
@@ -184,12 +184,12 @@ export default function AgentsSection() {
   const a = AGENTS[tab];
 
   return (
-    <section id="agents" className="scroll-mt-20 bg-[#ECE8DF] py-20 sm:py-28" aria-labelledby="agents-title">
+    <section id="agents" className="scroll-mt-20 bg-[#E6EEF0] py-20 sm:py-28" aria-labelledby="agents-title">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid items-end gap-8 lg:grid-cols-12">
           <div className="flex items-end gap-5 lg:col-span-7">
             <Image src="/assets/vita/vita-happy.webp" alt="Vita, NexEagle's AI agent, with wings open" width={1006} height={760} sizes="200px" className="hidden h-auto w-[170px] shrink-0 sm:block lg:w-[200px]" />
-            <h2 id="agents-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#12203A] sm:text-5xl">
+            <h2 id="agents-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0A1A2F] sm:text-5xl">
               Three Vita agents, one patient record
             </h2>
           </div>
@@ -209,8 +209,8 @@ export default function AgentsSection() {
               onClick={() => setTab(i)}
               className="relative shrink-0 rounded-full px-5 py-2.5 text-[0.98rem] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0E7A70]"
             >
-              {tab === i && <motion.span layoutId="agent-tab" className="absolute inset-0 rounded-full bg-[#12203A]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-              <span className={`relative flex items-center gap-2 ${tab === i ? "text-white" : "text-[#3D4A5F] hover:text-[#12203A]"}`}>
+              {tab === i && <motion.span layoutId="agent-tab" className="absolute inset-0 rounded-full bg-[#0A1A2F]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+              <span className={`relative flex items-center gap-2 ${tab === i ? "text-white" : "text-[#3D4A5F] hover:text-[#0A1A2F]"}`}>
                 <span className={`h-2 w-2 rounded-full ${TONE[x.tone].dot}`} />
                 {x.name}
               </span>
@@ -229,11 +229,11 @@ export default function AgentsSection() {
               className="lg:col-span-5 lg:pt-4"
             >
               <span className={`inline-block rounded-full px-3 py-1 text-sm ${TONE[a.tone].chip}`}>{a.where}</span>
-              <h3 className="mt-4 font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.025em] text-[#12203A] sm:text-3xl">{a.name}</h3>
+              <h3 className="mt-4 font-display text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.025em] text-[#0A1A2F] sm:text-3xl">{a.name}</h3>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-[#3D4A5F]">{a.lead}</p>
               <ul className="mt-6 space-y-3">
                 {a.points.map((p) => (
-                  <li key={p} className="flex items-start gap-3 text-[1rem] text-[#12203A]">
+                  <li key={p} className="flex items-start gap-3 text-[1rem] text-[#0A1A2F]">
                     <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0E7A70]/12 text-[#0E7A70]">
                       <Check className="h-3.5 w-3.5" strokeWidth={3} />
                     </span>
@@ -242,9 +242,9 @@ export default function AgentsSection() {
                 ))}
               </ul>
               {a.cta.external ? (
-                <a href={a.cta.href} className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#C9C2B4] bg-white px-6 font-medium text-[#12203A] transition-colors hover:border-[#12203A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]">{a.cta.label}</a>
+                <a href={a.cta.href} className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#C6D2DB] bg-white px-6 font-medium text-[#0A1A2F] transition-colors hover:border-[#0A1A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]">{a.cta.label}</a>
               ) : (
-                <Link href={a.cta.href} className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#C9C2B4] bg-white px-6 font-medium text-[#12203A] transition-colors hover:border-[#12203A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]">{a.cta.label}</Link>
+                <Link href={a.cta.href} className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#C6D2DB] bg-white px-6 font-medium text-[#0A1A2F] transition-colors hover:border-[#0A1A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]">{a.cta.label}</Link>
               )}
               {a.id === "hms" && (
                 <p className="mt-4 text-sm text-[#5A6578]">

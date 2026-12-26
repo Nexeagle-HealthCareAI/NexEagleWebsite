@@ -1,6 +1,6 @@
 const TrustedBy = () => {
   return (
-    <section className="py-12 bg-[#ECE8DF] border-y border-[#D9D4CA]">
+    <section className="py-12 bg-[#E6EEF0] border-y border-[#DCE4EA]">
       <div className="container px-6 md:px-8 lg:px-12">
         <div className="max-w-6xl mx-auto">
           <p className="text-center text-sm font-semibold text-[#3D4A5F] mb-8">
@@ -42,7 +42,7 @@ const TrustedBy = () => {
               <span className="text-sm font-semibold text-[#2B3850]">100+ projects delivered</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-[#ECE8DF]"></div>
+              <div className="w-2 h-2 rounded-full bg-[#E6EEF0]"></div>
               <span className="text-sm font-semibold text-[#2B3850]">Any industry welcome</span>
             </div>
           </div>

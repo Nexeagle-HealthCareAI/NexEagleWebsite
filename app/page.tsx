@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
-import { ClosingA, GoLiveAndData, HeroA, LiveSites, OneRecord, StartWhereYouWork, StatsBand, VitaAgentsA } from "@/components/home-a/HomeA";
+import { AudienceB, ClosingB, HeroB, RecordB, TrustB, VitaB } from "@/components/home-b/HomeB";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL, DOCTORDEKHO_URL } from "@/lib/site";
 import { ENTITY_SUMMARY } from "@/lib/homeContent";
@@ -128,15 +128,13 @@ export default async function HomePage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AnalyticsTracker title="NexEagle - AI-Powered Healthcare Operating System" />
-      <HeroA />
-      <StatsBand />
-      <OneRecord />
-      <StartWhereYouWork />
-      <VitaAgentsA />
-      <GoLiveAndData />
-      <LiveSites />
-      <HomeFAQ items={faqs} n="06" />
-      <ClosingA />
+      <HeroB />
+      <AudienceB />
+      <RecordB />
+      <VitaB />
+      <TrustB />
+      <div className="bg-[#EAF2F1]"><HomeFAQ items={faqs} /></div>
+      <ClosingB />
     </main>
   );
 }

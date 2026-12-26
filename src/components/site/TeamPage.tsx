@@ -30,11 +30,11 @@ function Person({ m }: { m: Member }) {
       </div>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div>
-          <p className="font-display text-lg font-medium leading-tight text-[#12203A]">{m.name}</p>
+          <p className="font-display text-lg font-medium leading-tight text-[#0A1A2F]">{m.name}</p>
           <p className="mt-0.5 text-sm font-medium text-[#0E7A70]">{m.role}</p>
         </div>
         {m.linkedin && (
-          <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`} className="grid h-9 w-9 shrink-0 place-items-center rounded-[4px] border border-[#D9D4CA] text-[#5A6578] transition-colors hover:border-[#0a66c2] hover:text-[#0a66c2]">
+          <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`} className="grid h-9 w-9 shrink-0 place-items-center rounded-[4px] border border-[#DCE4EA] text-[#5A6578] transition-colors hover:border-[#0a66c2] hover:text-[#0a66c2]">
             <Linkedin className="h-4 w-4" />
           </a>
         )}
@@ -63,9 +63,9 @@ export default function TeamPage({ only, title, intro }: { only?: Member["group"
         const people = TEAM.filter((m) => m.group === g.key);
         if (!people.length) return null;
         return (
-          <section key={g.key} className="border-t border-[#D9D4CA] py-16 sm:py-20" aria-labelledby={`g-${g.key}`}>
+          <section key={g.key} className="border-t border-[#DCE4EA] py-16 sm:py-20" aria-labelledby={`g-${g.key}`}>
             <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-              <h2 id={`g-${g.key}`} className="font-display text-2xl font-medium tracking-[-0.02em] text-[#12203A] sm:text-3xl">{g.title}</h2>
+              <h2 id={`g-${g.key}`} className="font-display text-2xl font-medium tracking-[-0.02em] text-[#0A1A2F] sm:text-3xl">{g.title}</h2>
               <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
                 {people.map((m) => <Person key={m.name} m={m} />)}
               </ul>
@@ -76,13 +76,13 @@ export default function TeamPage({ only, title, intro }: { only?: Member["group"
 
       {!only && (
         <>
-          <section id="why" className="scroll-mt-20 border-t border-[#D9D4CA] py-16" aria-labelledby="why-title">
+          <section id="why" className="scroll-mt-20 border-t border-[#DCE4EA] py-16" aria-labelledby="why-title">
             <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-10">
               <div>
                 <p className="font-mono text-[0.8rem] uppercase tracking-[0.02em] text-[#0E7A70]">Why NexEagle</p>
-                <h2 id="why-title" className="mt-3 max-w-3xl font-display text-[2rem] font-medium leading-[1.08] text-[#12203A] sm:text-[2.6rem]">One patient record, from the first search to the signed report</h2>
+                <h2 id="why-title" className="mt-3 max-w-3xl font-display text-[2rem] font-medium leading-[1.08] text-[#0A1A2F] sm:text-[2.6rem]">One patient record, from the first search to the signed report</h2>
               </div>
-              <Link href="/why-nexeagle" className="font-medium text-[#12203A] hover:text-[#0E7A70]">Five facts you can check →</Link>
+              <Link href="/why-nexeagle" className="font-medium text-[#0A1A2F] hover:text-[#0E7A70]">Five facts you can check →</Link>
             </div>
           </section>
           <ClientsStrip />

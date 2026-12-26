@@ -52,9 +52,9 @@ export default function Page() {
         <ul className="mx-auto grid max-w-[1280px] gap-5 px-5 sm:px-8 md:grid-cols-3 lg:px-10">
           {GUIDES.map((g, i) => (
             <Reveal as="li" key={g.slug} delay={i * 0.06}>
-              <Link href={`/guides/${g.slug}`} data-spot className="group flex h-full flex-col rounded-lg border border-[#D9D4CA] p-7 transition-[border-color,box-shadow] hover:border-[#0E7A70]/60">
+              <Link href={`/guides/${g.slug}`} data-spot className="group flex h-full flex-col rounded-lg border border-[#DCE4EA] p-7 transition-[border-color,box-shadow] hover:border-[#0E7A70]/60">
                 <span className="text-sm font-medium text-[#0E7A70]">{g.short}</span>
-                <span className="mt-3 font-display text-xl font-medium leading-snug text-[#12203A]">{g.title}</span>
+                <span className="mt-3 font-display text-xl font-medium leading-snug text-[#0A1A2F]">{g.title}</span>
                 <span className="mt-3 line-clamp-4 text-[#3D4A5F]">{g.answer}</span>
                 <span className="mt-auto flex items-center justify-between pt-6 text-sm">
                   <span className="text-[#5A6578]">Checked {fmt(g.checked)}</span>

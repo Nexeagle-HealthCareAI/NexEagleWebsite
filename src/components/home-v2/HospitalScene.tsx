@@ -21,7 +21,7 @@ export const C = {
   glassDeep: "#0E7A70",
   sky: "#2F5D8A",
   iris: "#0E7A70",
-  ink: "#12203A",
+  ink: "#0A1A2F",
   path: "#c6d9dc",
   green: "#0E7A70",
 };

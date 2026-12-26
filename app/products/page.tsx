@@ -47,9 +47,9 @@ export default function Page() {
         <div className="mx-auto grid max-w-[1280px] gap-5 px-5 sm:grid-cols-2 sm:px-8 lg:px-10">
           {PRODUCTS.map((p, i) => (
             <Reveal key={p.name} delay={(i % 2) * 0.08}>
-              <article data-spot className="group relative flex h-full flex-col border-t border-[#12203A] pt-6 transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-[#0E7A70]/60 sm:p-9">
+              <article data-spot className="group relative flex h-full flex-col border-t border-[#0A1A2F] pt-6 transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-[#0E7A70]/60 sm:p-9">
                 <span className="flex items-center gap-2 text-sm font-medium text-[#5A6578]"><span className={`h-2.5 w-2.5 rounded-full ${p.dot}`} />{p.cat}</span>
-                <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.015em] text-[#12203A]">
+                <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.015em] text-[#0A1A2F]">
                   <Link href={p.href} className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none">{p.name}</Link>
                 </h2>
                 <span className="mt-3 text-lg leading-relaxed text-[#3D4A5F]">{p.line}</span>
@@ -57,7 +57,7 @@ export default function Page() {
                 <span className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
                   <span className="inline-flex items-center gap-1 font-semibold text-[#0E7A70]">Explore {p.name}<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
                   {"app" in p && p.app && (
-                    <a href={p.app} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex items-center gap-1 rounded-[4px] border border-[#D9D4CA] px-3.5 py-1.5 text-sm font-semibold text-[#12203A] transition-colors hover:border-[#0E7A70] hover:text-[#0E7A70]">
+                    <a href={p.app} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex items-center gap-1 rounded-[4px] border border-[#DCE4EA] px-3.5 py-1.5 text-sm font-semibold text-[#0A1A2F] transition-colors hover:border-[#0E7A70] hover:text-[#0E7A70]">
                       Open {p.name}
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>

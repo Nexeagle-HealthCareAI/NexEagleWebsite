@@ -36,7 +36,7 @@ const features: Feature[] = [
     shortTitle: "ABDM Integration",
     description: "Connect to India's national digital health ecosystem in one click. Instantly generate ABHA IDs for your patients, safely access unified medical histories, and process insurance claims faster.",
     icon: <ShieldCheck className="w-5 h-5" />,
-    accentColor: "text-indigo-600 bg-[#ECE8DF] border-indigo-100",
+    accentColor: "text-indigo-600 bg-[#E6EEF0] border-indigo-100",
   },
   {
     id: 4,
@@ -44,7 +44,7 @@ const features: Feature[] = [
     shortTitle: "Analytics & KPIs",
     description: "Maintain complete control over your facility's operations. Access real-time analytics, track daily KPIs, monitor outpatient queues, and optimize healthcare delivery from one central dashboard.",
     icon: <CalendarClock className="w-5 h-5" />,
-    accentColor: "text-amber-600 bg-[#ECE8DF] border-amber-100",
+    accentColor: "text-amber-600 bg-[#E6EEF0] border-amber-100",
   },
 ];
 
@@ -77,7 +77,7 @@ export const FeaturesSection = () => {
   }, [activeTab]);
 
   return (
-    <section id="features" className="py-20 lg:py-28 bg-[#ECE8DF] relative overflow-hidden select-none">
+    <section id="features" className="py-20 lg:py-28 bg-[#E6EEF0] relative overflow-hidden select-none">
       {/* Background elements */}
       <div className="absolute top-1/3 right-0 w-96 h-96 bg-brand-teal/5 rounded-full blur-[120px] pointer-events-none -z-10" />
       <div className="absolute bottom-1/3 left-0 w-96 h-96 bg-brand-sky/5 rounded-full blur-[120px] pointer-events-none -z-10" />
@@ -109,8 +109,8 @@ export const FeaturesSection = () => {
                   onClick={() => setActiveTab(idx)}
                   className={`text-left p-6 rounded-3xl border transition-all duration-300 relative group flex gap-4 ${
                     isActive 
-                      ? "bg-white border-[#D9D4CA] shadow-soft" 
-                      : "bg-transparent border-transparent hover:bg-[#ECE8DF]/50"
+                      ? "bg-white border-[#DCE4EA] shadow-soft" 
+                      : "bg-transparent border-transparent hover:bg-[#E6EEF0]/50"
                   }`}
                 >
                   {/* Left Active Line Indicator */}
@@ -128,7 +128,7 @@ export const FeaturesSection = () => {
                     <span className={`text-[10px] uppercase font-bold tracking-widest ${isActive ? "text-brand-teal" : "text-[#8A93A3]"}`}>
                       {item.shortTitle}
                     </span>
-                    <h3 className={`text-base sm:text-lg font-bold leading-tight font-display ${isActive ? "text-slate-900" : "text-[#5A6578] group-hover:text-[#12203A]"}`}>
+                    <h3 className={`text-base sm:text-lg font-bold leading-tight font-display ${isActive ? "text-slate-900" : "text-[#5A6578] group-hover:text-[#0A1A2F]"}`}>
                       {item.title}
                     </h3>
                     {isActive && (
@@ -226,7 +226,7 @@ export const FeaturesSection = () => {
                 {/* 3. ABDM Integration Simulation */}
                 {activeTab === 2 && (
                   <div className="space-y-4 animate-[fadeIn_0.3s_ease-out]">
-                    <div className="max-w-sm mx-auto bg-[#ECE8DF] border border-indigo-900/50 rounded-3xl p-5 relative overflow-hidden">
+                    <div className="max-w-sm mx-auto bg-[#E6EEF0] border border-indigo-900/50 rounded-3xl p-5 relative overflow-hidden">
                       <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-full blur-[20px] pointer-events-none" />
                       
                       <div className="flex justify-between items-start mb-6">

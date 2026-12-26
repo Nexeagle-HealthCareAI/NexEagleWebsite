@@ -23,10 +23,10 @@ export const avatarFor = (agent: string) =>
 
 function Header({ agent, live = true }: { agent: string; live?: boolean }) {
   return (
-    <div className="flex items-center gap-2.5 border-b border-[#E4DFD5] px-4 py-3">
+    <div className="flex items-center gap-2.5 border-b border-[#E2EAEE] px-4 py-3">
       <Image src={avatarFor(agent)} alt="" width={36} height={36} className="h-9 w-9 rounded-full" />
       <div className="min-w-0 flex-1 leading-tight">
-        <p className="font-display text-[0.95rem] font-semibold text-[#12203A]">{agent}</p>
+        <p className="font-display text-[0.95rem] font-semibold text-[#0A1A2F]">{agent}</p>
         <p className="text-[11px] text-[#5A6578]">{live ? "Working now" : "Done"}</p>
       </div>
       <span className="relative flex h-2.5 w-2.5">
@@ -47,7 +47,7 @@ function anim(i: number, base = 0.25, gap = 0.9) {
 }
 
 const Bubble = ({ me, children, i }: { me?: boolean; children: React.ReactNode; i: number }) => (
-  <motion.div {...anim(i)} className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-[13px] leading-snug ${me ? "ml-auto rounded-br-md bg-[#12203A] text-white" : "rounded-bl-md bg-[#ECE8DF] text-[#12203A]"}`}>
+  <motion.div {...anim(i)} className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-[13px] leading-snug ${me ? "ml-auto rounded-br-md bg-[#0A1A2F] text-white" : "rounded-bl-md bg-[#E6EEF0] text-[#0A1A2F]"}`}>
     {children}
   </motion.div>
 );
@@ -62,9 +62,9 @@ function FindPanel() {
       <Bubble me i={0}><span className="!text-white">Fever and cough for 3 days. My chest hurts when I breathe.</span></Bubble>
       <Bubble i={1}>That should be seen today by a general physician. Two good options near you:</Bubble>
       {docs.map((d, i) => (
-        <motion.div key={d.n} {...anim(i + 2, 0.25, 0.6)} className="flex items-center justify-between gap-2 rounded-md border border-[#12203A] bg-transparent px-3 py-2.5">
+        <motion.div key={d.n} {...anim(i + 2, 0.25, 0.6)} className="flex items-center justify-between gap-2 rounded-md border border-[#0A1A2F] bg-transparent px-3 py-2.5">
           <div className="min-w-0">
-            <p className="text-[13px] font-semibold text-[#12203A]">{d.n}</p>
+            <p className="text-[13px] font-semibold text-[#0A1A2F]">{d.n}</p>
             <p className="text-[11px] text-[#5A6578]">{d.s}, {d.d}, {d.f}</p>
           </div>
           <div className="shrink-0 text-right">
@@ -87,7 +87,7 @@ function BookPanel() {
           <CalendarCheck className="h-4 w-4" />
           <span className="text-[12px] font-semibold">Appointment confirmed</span>
         </div>
-        <p className="mt-2 font-display text-lg font-semibold text-[#12203A]">Token A-14</p>
+        <p className="mt-2 font-display text-lg font-semibold text-[#0A1A2F]">Token A-14</p>
         <p className="text-[12px] text-[#3D4A5F]">Dr. A. Kumar, City Care Hospital</p>
         <p className="text-[12px] text-[#3D4A5F]">Today, 11:30</p>
       </motion.div>
@@ -100,7 +100,7 @@ function GoPanel() {
   return (
     <div className="space-y-2.5 p-4">
       <Bubble i={0}>Leave by 11:05 to be on time. It&apos;s 3.4 km, about 12 minutes.</Bubble>
-      <motion.div {...anim(1)} className="overflow-hidden rounded-lg border border-[#D9D4CA] bg-[#f3f7f7]">
+      <motion.div {...anim(1)} className="overflow-hidden rounded-lg border border-[#DCE4EA] bg-[#f3f7f7]">
         <svg viewBox="0 0 260 120" className="block h-[120px] w-full" aria-hidden>
           <path d="M0 30 H260 M0 80 H260 M60 0 V120 M170 0 V120" stroke="#dde6e7" strokeWidth="10" />
           <motion.path
@@ -114,7 +114,7 @@ function GoPanel() {
         </svg>
         <div className="flex items-center justify-between px-3 py-2.5">
           <span className="flex items-center gap-1.5 text-[12px] text-[#3D4A5F]"><MapPin className="h-3.5 w-3.5 text-[#0E7A70]" />City Care Hospital</span>
-          <span className="flex items-center gap-1 rounded-full bg-[#12203A] px-2.5 py-1 text-[11px] font-semibold text-white"><Navigation className="h-3 w-3" />12 min</span>
+          <span className="flex items-center gap-1 rounded-full bg-[#0A1A2F] px-2.5 py-1 text-[11px] font-semibold text-white"><Navigation className="h-3 w-3" />12 min</span>
         </div>
       </motion.div>
       <motion.p {...anim(3)} className="text-center text-[11px] text-[#5A6578]">Arriving 11:24. The hospital already knows you&apos;re coming.</motion.p>
@@ -126,7 +126,7 @@ function LogPanel({ items, gap }: { items: string[]; gap: number }) {
   return (
     <ul className="space-y-2 p-4">
       {items.map((t, i) => (
-        <motion.li key={t} {...anim(i, 0.3, gap)} className="flex items-start gap-2.5 rounded-md bg-[#ECE8DF] px-3 py-2.5">
+        <motion.li key={t} {...anim(i, 0.3, gap)} className="flex items-start gap-2.5 rounded-md bg-[#E6EEF0] px-3 py-2.5">
           <motion.span
             initial={{ scale: 0.4, backgroundColor: "#cbd5e1" }}
             animate={{ scale: 1, backgroundColor: "#0E7A70" }}
@@ -135,7 +135,7 @@ function LogPanel({ items, gap }: { items: string[]; gap: number }) {
           >
             <Check className="h-3 w-3" strokeWidth={3.5} />
           </motion.span>
-          <span className="text-[12.5px] leading-snug text-[#12203A]">{t}</span>
+          <span className="text-[12.5px] leading-snug text-[#0A1A2F]">{t}</span>
         </motion.li>
       ))}
     </ul>
@@ -174,10 +174,10 @@ function RadPanel() {
         ))}
         <span className="absolute bottom-2 left-2 text-[10px] text-white/70">Chest PA, sample study</span>
       </div>
-      <motion.div {...anim(0, 2.6)} className="rounded-md border border-[#D9D4CA] bg-white p-3 text-[12px] leading-relaxed text-[#3D4A5F]">
-        <p><b className="text-[#12203A]">Draft impression:</b> Patchy opacity in the right lower zone, suggestive of consolidation. Clinical correlation advised.</p>
+      <motion.div {...anim(0, 2.6)} className="rounded-md border border-[#DCE4EA] bg-white p-3 text-[12px] leading-relaxed text-[#3D4A5F]">
+        <p><b className="text-[#0A1A2F]">Draft impression:</b> Patchy opacity in the right lower zone, suggestive of consolidation. Clinical correlation advised.</p>
       </motion.div>
-      <motion.div {...anim(1, 2.6)} className="flex items-center justify-between rounded-md bg-[#12203A] px-3 py-2.5">
+      <motion.div {...anim(1, 2.6)} className="flex items-center justify-between rounded-md bg-[#0A1A2F] px-3 py-2.5">
         <span className="text-[12px] font-semibold text-white">Waiting for radiologist to sign</span>
         <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] text-white">Draft</span>
       </motion.div>
@@ -188,7 +188,7 @@ function RadPanel() {
 export function StagePanel({ stage }: { stage: Stage }) {
   const s = STAGES.find((x) => x.key === stage)!;
   return (
-    <div className="overflow-hidden rounded-[1.4rem] border border-[#D9D4CA] bg-white/95 backdrop-blur">
+    <div className="overflow-hidden rounded-[1.4rem] border border-[#DCE4EA] bg-white/95 backdrop-blur">
       <Header agent={s.agent} />
       <MotionConfig reducedMotion="user">
       <div key={stage} className="min-h-[19.5rem]">

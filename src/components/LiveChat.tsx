@@ -369,7 +369,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
       <button
         ref={launcherRef}
         onClick={open}
-        className="fixed bottom-[6rem] right-4 sm:right-6 lg:bottom-6 z-50 flex h-14 items-center gap-2 rounded-[4px] bg-[#12203A] pl-4 pr-5 text-white transition hover:bg-[#1D3050] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0E7A70]/40"
+        className="fixed bottom-[6rem] right-4 sm:right-6 lg:bottom-6 z-50 flex h-14 items-center gap-2 rounded-[4px] bg-[#0A1A2F] pl-4 pr-5 text-white transition hover:bg-[#14294A] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0E7A70]/40"
         aria-label={unread > 0 ? `Chat with us, ${unread} new message${unread === 1 ? "" : "s"}` : "Chat with us"}
       >
         <MessageCircle className="h-6 w-6" aria-hidden="true" />
@@ -397,14 +397,14 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
     <div
       role="dialog"
       aria-label="Chat with NexEagle Support"
-      className="fixed inset-0 z-50 flex flex-col bg-white sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[600px] sm:max-h-[calc(100vh-3rem)] sm:w-[380px] sm:rounded-lg sm:border sm:border-[#D9D4CA] sm:shadow-2xl"
+      className="fixed inset-0 z-50 flex flex-col bg-white sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[600px] sm:max-h-[calc(100vh-3rem)] sm:w-[380px] sm:rounded-lg sm:border sm:border-[#DCE4EA] sm:shadow-2xl"
     >
       {/* Header */}
-      <div className="flex items-center gap-3 bg-[#12203A] px-4 py-3 text-white sm:rounded-t-2xl">
+      <div className="flex items-center gap-3 bg-[#0A1A2F] px-4 py-3 text-white sm:rounded-t-2xl">
         <div className="relative">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-base font-bold text-[#12203A]">N</div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-base font-bold text-[#0A1A2F]">N</div>
           <span
-            className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#12203A] ${agentOnline ? "bg-green-400" : "bg-slate-300"}`}
+            className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#0A1A2F] ${agentOnline ? "bg-green-400" : "bg-slate-300"}`}
             aria-hidden="true"
           />
         </div>
@@ -424,7 +424,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
       {!registered ? (
         // ── First visit: who are you? ─────────────────────────────────────────────────────────────
         <form
-          className="flex flex-1 flex-col justify-center gap-4 overflow-y-auto bg-[#ECE8DF] p-6"
+          className="flex flex-1 flex-col justify-center gap-4 overflow-y-auto bg-[#E6EEF0] p-6"
           onSubmit={(e) => {
             e.preventDefault();
             register();
@@ -443,7 +443,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
               required
               autoFocus
               autoComplete="name"
-              className="h-11 w-full rounded-md border border-[#C9C2B4] bg-white px-3 text-base text-slate-900 outline-none focus:border-[#0E7A70] focus:ring-2 focus:ring-[#0E7A70]/15"
+              className="h-11 w-full rounded-md border border-[#C6D2DB] bg-white px-3 text-base text-slate-900 outline-none focus:border-[#0E7A70] focus:ring-2 focus:ring-[#0E7A70]/15"
             />
           </label>
           <label className="space-y-1 text-sm font-medium text-[#2B3850]">
@@ -456,13 +456,13 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
               onChange={(e) => setEmail(e.target.value)}
               maxLength={150}
               autoComplete="email"
-              className="h-11 w-full rounded-md border border-[#C9C2B4] bg-white px-3 text-base text-slate-900 outline-none focus:border-[#0E7A70] focus:ring-2 focus:ring-[#0E7A70]/15"
+              className="h-11 w-full rounded-md border border-[#C6D2DB] bg-white px-3 text-base text-slate-900 outline-none focus:border-[#0E7A70] focus:ring-2 focus:ring-[#0E7A70]/15"
             />
           </label>
           <button
             type="submit"
             disabled={!name.trim()}
-            className="h-11 rounded-[4px] bg-[#12203A] font-medium text-white transition hover:bg-[#1D3050] disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-11 rounded-[4px] bg-[#0A1A2F] font-medium text-white transition hover:bg-[#14294A] disabled:cursor-not-allowed disabled:opacity-50"
           >
             Start chat
           </button>
@@ -477,7 +477,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
           {connState !== "connected" && connState !== "idle" && (
             <div
               className={`flex items-center gap-2 px-4 py-2 text-xs ${
-                connState === "failed" ? "bg-red-50 text-red-700" : "bg-[#ECE8DF] text-amber-800"
+                connState === "failed" ? "bg-red-50 text-red-700" : "bg-[#E6EEF0] text-amber-800"
               }`}
               role="status"
             >
@@ -504,9 +504,9 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
           )}
 
           {/* Messages */}
-          <div ref={scrollRef} className="flex-1 space-y-2 overflow-y-auto bg-[#ECE8DF] px-4 py-4" aria-live="polite">
+          <div ref={scrollRef} className="flex-1 space-y-2 overflow-y-auto bg-[#E6EEF0] px-4 py-4" aria-live="polite">
             {historyLoaded && messages.length === 0 && !sessionEnded && (
-              <div className="rounded-lg border border-[#D9D4CA] bg-white p-4 text-sm text-[#2B3850]">
+              <div className="rounded-lg border border-[#DCE4EA] bg-white p-4 text-sm text-[#2B3850]">
                 <p className="font-semibold text-slate-900">Hi {name.trim().split(" ")[0] || "there"} 👋</p>
                 <p className="mt-1">
                   {agentOnline
@@ -519,7 +519,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
                       key={q}
                       onClick={() => send(q)}
                       disabled={!canSend}
-                      className="rounded-full border border-[#0E7A70]/30 border border-[#D9D4CA] px-3 py-1.5 text-xs font-medium text-[#0E7A70] transition hover:bg-[#0E7A70]/20 disabled:opacity-50"
+                      className="rounded-full border border-[#0E7A70]/30 border border-[#DCE4EA] px-3 py-1.5 text-xs font-medium text-[#0E7A70] transition hover:bg-[#0E7A70]/20 disabled:opacity-50"
                     >
                       {q}
                     </button>
@@ -536,7 +536,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
                   {!mine && firstOfRun && <span className="mb-0.5 ml-1 text-[11px] font-medium text-[#5A6578]">{m.senderType === "Vita" ? "Vita · AI assistant" : "NexEagle Support"}</span>}
                   <div
                     className={`max-w-[85%] whitespace-pre-wrap break-words rounded-lg px-3.5 py-2 text-sm leading-relaxed ${
-                      mine ? "rounded-br-md bg-[#12203A] text-white" : "rounded-bl-md border border-[#D9D4CA] bg-white text-[#12203A]"
+                      mine ? "rounded-br-md bg-[#0A1A2F] text-white" : "rounded-bl-md border border-[#DCE4EA] bg-white text-[#0A1A2F]"
                     } ${m.status === "failed" ? "opacity-60" : ""}`}
                   >
                     {m.messageText}
@@ -554,7 +554,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
 
             {agentTyping && (
               <div className="flex items-center gap-2 text-xs text-[#5A6578]" aria-label="Support is typing">
-                <span className="flex gap-1 rounded-lg border border-[#12203A] bg-transparent px-3 py-2">
+                <span className="flex gap-1 rounded-lg border border-[#0A1A2F] bg-transparent px-3 py-2">
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:150ms]" />
                   <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:300ms]" />
@@ -563,12 +563,12 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
             )}
 
             {sessionEnded && (
-              <div className="rounded-lg border border-[#D9D4CA] bg-white p-4 text-center text-sm text-[#2B3850]">
+              <div className="rounded-lg border border-[#DCE4EA] bg-white p-4 text-center text-sm text-[#2B3850]">
                 <p>This chat has ended. Thanks for talking to us!</p>
                 <button
                   onClick={startNewChat}
                   disabled={connState !== "connected"}
-                  className="mt-3 rounded-[4px] bg-[#12203A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1D3050] disabled:opacity-50"
+                  className="mt-3 rounded-[4px] bg-[#0A1A2F] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14294A] disabled:opacity-50"
                 >
                   Start a new chat
                 </button>
@@ -579,7 +579,7 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
           {/* Composer */}
           {!sessionEnded && (
             <form
-              className="border-t border-[#D9D4CA] bg-white p-3 sm:rounded-b-2xl"
+              className="border-t border-[#DCE4EA] bg-white p-3 sm:rounded-b-2xl"
               onSubmit={(e) => {
                 e.preventDefault();
                 send(draft);
@@ -600,12 +600,12 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
                   placeholder={canSend ? "Write a message…" : connState === "failed" ? "Chat is not connected" : "Connecting…"}
                   disabled={!canSend}
                   aria-label="Message"
-                  className="max-h-[120px] min-h-[44px] flex-1 resize-none rounded-md border border-[#C9C2B4] px-3 py-2.5 text-base text-slate-900 outline-none focus:border-[#0E7A70] focus:ring-2 focus:ring-[#0E7A70]/15 disabled:bg-[#ECE8DF] sm:text-sm"
+                  className="max-h-[120px] min-h-[44px] flex-1 resize-none rounded-md border border-[#C6D2DB] px-3 py-2.5 text-base text-slate-900 outline-none focus:border-[#0E7A70] focus:ring-2 focus:ring-[#0E7A70]/15 disabled:bg-[#E6EEF0] sm:text-sm"
                 />
                 <button
                   type="submit"
                   disabled={!canSend || !draft.trim()}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#12203A] text-white transition hover:bg-[#1D3050] disabled:opacity-40"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#0A1A2F] text-white transition hover:bg-[#14294A] disabled:opacity-40"
                   aria-label="Send message"
                 >
                   <Send className="h-5 w-5" />

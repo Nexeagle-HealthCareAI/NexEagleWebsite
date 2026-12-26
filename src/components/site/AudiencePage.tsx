@@ -81,10 +81,10 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
         <div className="mx-auto grid max-w-[1280px] gap-x-6 gap-y-8 px-5 pb-12 pt-10 sm:px-8 lg:grid-cols-12 lg:px-10 lg:pt-16">
           <div className="lg:col-span-7">
             <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-2 uppercase text-[#5A6578] ${mono}`}>
-              <Link href="/" className="-my-2 inline-block py-2 hover:text-[#12203A]">Home</Link><span aria-hidden="true">/</span>
-              <span className="text-[#12203A]">{c.crumb}</span><span aria-hidden="true">·</span><span className="text-[#0E7A70]">{c.eyebrow}</span>
+              <Link href="/" className="-my-2 inline-block py-2 hover:text-[#0A1A2F]">Home</Link><span aria-hidden="true">/</span>
+              <span className="text-[#0A1A2F]">{c.crumb}</span><span aria-hidden="true">·</span><span className="text-[#0E7A70]">{c.eyebrow}</span>
             </nav>
-            <h1 id="a-title" className="mt-6 font-display text-[2.5rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#12203A] sm:text-[3.3rem] xl:text-[3.8rem]">{c.h1}</h1>
+            <h1 id="a-title" className="mt-6 font-display text-[2.5rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#0A1A2F] sm:text-[3.3rem] xl:text-[3.8rem]">{c.h1}</h1>
           </div>
           <div className="flex flex-col justify-end gap-6 lg:col-span-4 lg:col-start-9">
             <p className="text-[1.05rem] leading-relaxed text-[#3D4A5F] sm:text-lg">{c.sub}</p>
@@ -92,8 +92,8 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
               <Link href="/contact" className={btnPrimary}>Book a demo</Link>
               <a href={WHATSAPP(`Hi NexEagle, I'm interested in NexEagle for ${c.schema.audience.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" className={btnSecondary}>Ask on WhatsApp</a>
             </div>
-            <ul className={`border-t border-[#D9D4CA] ${mono} text-[#3D4A5F]`}>
-              {c.points.map((p) => <li key={p} className="border-b border-[#D9D4CA] py-2.5">{p}</li>)}
+            <ul className={`border-t border-[#DCE4EA] ${mono} text-[#3D4A5F]`}>
+              {c.points.map((p) => <li key={p} className="border-b border-[#DCE4EA] py-2.5">{p}</li>)}
             </ul>
           </div>
         </div>
@@ -103,13 +103,13 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
             <Image src={c.pose.src} alt={c.pose.alt} width={c.pose.w} height={c.pose.h} sizes="120px" className="hidden h-auto w-[112px] lg:block" />
           </figcaption>
           {c.screen ? (
-            <div className="order-1 border border-[#D9D4CA] bg-white lg:order-2 lg:col-span-7 lg:col-start-6">
-              <p className="flex items-baseline justify-between border-b border-[#E4DFD5] px-4 py-2.5 font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]"><span className="text-[#12203A]">{c.agentTitle}</span><span>{screenTag(c.screen)}</span></p>
+            <div className="order-1 border border-[#DCE4EA] bg-white lg:order-2 lg:col-span-7 lg:col-start-6">
+              <p className="flex items-baseline justify-between border-b border-[#E2EAEE] px-4 py-2.5 font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]"><span className="text-[#0A1A2F]">{c.agentTitle}</span><span>{screenTag(c.screen)}</span></p>
               <RealScreen s={c.screen} priority />
             </div>
           ) : (
-            <div className="order-1 border border-[#D9D4CA] bg-white p-4 sm:p-6 lg:order-2 lg:col-span-7 lg:col-start-6">
-              <p className="mb-4 flex items-baseline justify-between font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]"><span className="text-[#12203A]">{c.agentTitle}</span><span>EXAMPLE</span></p>
+            <div className="order-1 border border-[#DCE4EA] bg-white p-4 sm:p-6 lg:order-2 lg:col-span-7 lg:col-start-6">
+              <p className="mb-4 flex items-baseline justify-between font-mono text-[0.8rem] tracking-[0.02em] text-[#5A6578]"><span className="text-[#0A1A2F]">{c.agentTitle}</span><span>EXAMPLE</span></p>
               {c.demo}
             </div>
           )}
@@ -117,22 +117,22 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
       </section>
 
       {/* Before and after, as a two-column ledger */}
-      <section className="border-t border-[#D9D4CA] py-20 sm:py-24" aria-labelledby="chg-title">
+      <section className="border-t border-[#DCE4EA] py-20 sm:py-24" aria-labelledby="chg-title">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <p className={`${mono} uppercase text-[#0E7A70]`}>01 · What changes</p>
-          <h2 id="chg-title" className="mt-3 max-w-3xl font-display text-[2.1rem] font-medium leading-[1.08] tracking-[-0.015em] text-[#12203A] sm:text-[2.75rem]">{c.changesTitle}</h2>
+          <h2 id="chg-title" className="mt-3 max-w-3xl font-display text-[2.1rem] font-medium leading-[1.08] tracking-[-0.015em] text-[#0A1A2F] sm:text-[2.75rem]">{c.changesTitle}</h2>
           <table className="mt-10 w-full border-collapse text-left">
             <thead className="hidden sm:table-header-group">
-              <tr className={`${mono} border-y border-[#12203A] uppercase`}>
+              <tr className={`${mono} border-y border-[#0A1A2F] uppercase`}>
                 <th scope="col" className="w-1/2 px-2 py-2.5 font-normal text-[#5A6578]">Today</th>
                 <th scope="col" className="px-2 py-2.5 font-normal text-[#0E7A70]">With NexEagle</th>
               </tr>
             </thead>
             <tbody>
               {c.changes.map((x) => (
-                <tr key={x.before} className="grid border-b border-[#D9D4CA] sm:table-row">
+                <tr key={x.before} className="grid border-b border-[#DCE4EA] sm:table-row">
                   <td className="px-2 pb-1 pt-4 text-[#5A6578] sm:py-5">{x.before}</td>
-                  <td className="px-2 pb-4 pt-1 font-medium text-[#12203A] sm:py-5">{x.after}</td>
+                  <td className="px-2 pb-4 pt-1 font-medium text-[#0A1A2F] sm:py-5">{x.after}</td>
                 </tr>
               ))}
             </tbody>
@@ -141,21 +141,21 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
       </section>
 
       {/* Products */}
-      <section className="border-y border-[#D9D4CA] bg-[#ECE8DF] py-20 sm:py-24" aria-labelledby="prod-title">
+      <section className="border-y border-[#DCE4EA] bg-[#E6EEF0] py-20 sm:py-24" aria-labelledby="prod-title">
         <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
           <div className="lg:col-span-4">
             <p className={`${mono} uppercase text-[#0E7A70]`}>02 · Products</p>
-            <h2 id="prod-title" className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] text-[#12203A] sm:text-[2.75rem]">What you would use</h2>
+            <h2 id="prod-title" className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] text-[#0A1A2F] sm:text-[2.75rem]">What you would use</h2>
             <p className="mt-4 text-[1.05rem] leading-relaxed text-[#3D4A5F]">Start with one product and add the rest later. They all share the same patient record.</p>
           </div>
-          <ul className="border-t border-[#12203A] lg:col-span-7 lg:col-start-6">
+          <ul className="border-t border-[#0A1A2F] lg:col-span-7 lg:col-start-6">
             {c.products.map((p) => (
-              <li key={p.name} className="border-b border-[#C9C2B4]">
-                <Link href={p.href} className={`group grid gap-1 px-1 py-5 hover:bg-[#E4DFD5] sm:grid-cols-[8.5rem_10rem_1fr_2rem] sm:items-baseline sm:gap-4 sm:px-2 ${ring}`}>
+              <li key={p.name} className="border-b border-[#C6D2DB]">
+                <Link href={p.href} className={`group grid gap-1 px-1 py-5 hover:bg-[#E2EAEE] sm:grid-cols-[8.5rem_10rem_1fr_2rem] sm:items-baseline sm:gap-4 sm:px-2 ${ring}`}>
                   <span className={`${mono} uppercase ${p.when === "Start with" ? "text-[#0E7A70]" : "text-[#5A6578]"}`}>{p.when}</span>
-                  <span className="font-display text-[1.5rem] text-[#12203A]">{p.name}</span>
+                  <span className="font-display text-[1.5rem] text-[#0A1A2F]">{p.name}</span>
                   <span className="text-[#3D4A5F]">{p.line}</span>
-                  <span aria-hidden="true" className="hidden text-right text-[#12203A] group-hover:text-[#0E7A70] sm:block">→</span>
+                  <span aria-hidden="true" className="hidden text-right text-[#0A1A2F] group-hover:text-[#0E7A70] sm:block">→</span>
                 </Link>
               </li>
             ))}
@@ -168,26 +168,26 @@ export default async function AudiencePage({ c }: { c: AudienceConfig }) {
         <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
           <div className="lg:col-span-5">
             <p className={`${mono} uppercase text-[#0E7A70]`}>03 · In use today</p>
-            <h2 id="proof-title" className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] text-[#12203A] sm:text-[2.75rem]">{c.proofTitle}</h2>
+            <h2 id="proof-title" className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] text-[#0A1A2F] sm:text-[2.75rem]">{c.proofTitle}</h2>
             <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-[#3D4A5F]">Ask us to put you in touch with a team that uses NexEagle every day, and judge it from them.</p>
-            <Link href="/customers" className={`mt-6 inline-flex font-medium text-[#12203A] hover:text-[#0E7A70] ${ring}`}>All customers →</Link>
+            <Link href="/customers" className={`mt-6 inline-flex font-medium text-[#0A1A2F] hover:text-[#0E7A70] ${ring}`}>All customers →</Link>
             {c.towns && (
               <p className="mt-4 text-[#3D4A5F]">
                 By town:{" "}
                 {c.towns.map((t, i) => (
-                  <span key={t.href}>{i > 0 && " · "}<Link href={t.href} className={`font-medium text-[#12203A] hover:text-[#0E7A70] ${ring}`}>{t.name}</Link></span>
+                  <span key={t.href}>{i > 0 && " · "}<Link href={t.href} className={`font-medium text-[#0A1A2F] hover:text-[#0E7A70] ${ring}`}>{t.name}</Link></span>
                 ))}
               </p>
             )}
           </div>
-          <ul className="border-t border-[#12203A] lg:col-span-6 lg:col-start-7">
+          <ul className="border-t border-[#0A1A2F] lg:col-span-6 lg:col-start-7">
             {sites.map((s) => (
-              <li key={s.id} className="flex items-center gap-5 border-b border-[#D9D4CA] py-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden border border-[#D9D4CA] bg-white">
-                  {s.logo ? <Image src={s.logo} alt="" width={48} height={48} className="h-10 w-10 object-contain" /> : <span className="font-mono text-sm text-[#12203A]">{s.initials}</span>}
+              <li key={s.id} className="flex items-center gap-5 border-b border-[#DCE4EA] py-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden border border-[#DCE4EA] bg-white">
+                  {s.logo ? <Image src={s.logo} alt="" width={48} height={48} className="h-10 w-10 object-contain" /> : <span className="font-mono text-sm text-[#0A1A2F]">{s.initials}</span>}
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-display text-[1.3rem] text-[#12203A]">{s.name}</span>
+                  <span className="block font-display text-[1.3rem] text-[#0A1A2F]">{s.name}</span>
                   <span className={`${mono} text-[#3D4A5F]`}>{s.place ? `${s.place} · ` : ""}{s.type}</span>
                 </span>
               </li>
