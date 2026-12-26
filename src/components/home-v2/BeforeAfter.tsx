@@ -26,7 +26,7 @@ export default function BeforeAfter() {
     <section className="bg-white py-20 sm:py-28" aria-labelledby="ba-title">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
-          <h2 id="ba-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#12203A] sm:text-5xl">
+          <h2 id="ba-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0A1A2F] sm:text-5xl">
             A patient&apos;s day, before and after
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#3D4A5F]">
@@ -35,7 +35,7 @@ export default function BeforeAfter() {
         </div>
 
         {/* phones: switch between the two days */}
-        <div role="tablist" aria-label="Compare" className="mt-8 inline-flex rounded-full bg-[#ECE8DF] p-1 lg:hidden">
+        <div role="tablist" aria-label="Compare" className="mt-8 inline-flex rounded-full bg-[#E6EEF0] p-1 lg:hidden">
           {(["before", "after"] as const).map((v) => (
             <button
               key={v}
@@ -44,18 +44,18 @@ export default function BeforeAfter() {
               onClick={() => setView(v)}
               className="relative rounded-full px-5 py-2 text-sm font-semibold"
             >
-              {view === v && <motion.span layoutId="ba-pill" className={`absolute inset-0 rounded-full ${v === "after" ? "bg-[#0E7A70]" : "bg-[#12203A]"}`} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+              {view === v && <motion.span layoutId="ba-pill" className={`absolute inset-0 rounded-full ${v === "after" ? "bg-[#0E7A70]" : "bg-[#0A1A2F]"}`} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
               <span className={`relative ${view === v ? "text-white" : "text-[#3D4A5F]"}`}>{v === "before" ? "On paper" : "With Vita"}</span>
             </button>
           ))}
         </div>
 
-        <div className="mt-6 overflow-hidden rounded-lg border border-[#D9D4CA] lg:mt-12">
+        <div className="mt-6 overflow-hidden rounded-lg border border-[#DCE4EA] lg:mt-12">
           {/* column heads (large screens) */}
-          <div className="hidden grid-cols-[10rem_1fr_1fr] bg-[#ECE8DF] text-sm font-semibold lg:grid">
+          <div className="hidden grid-cols-[10rem_1fr_1fr] bg-[#E6EEF0] text-sm font-semibold lg:grid">
             <span className="px-6 py-4 text-[#5A6578]">Moment</span>
-            <span className="border-l border-[#D9D4CA] px-6 py-4 text-[#5A6578]">On paper</span>
-            <span className="flex items-center gap-2 border-l border-[#D9D4CA] border border-[#D9D4CA] px-6 py-4 text-[#0E7A70]">With Vita</span>
+            <span className="border-l border-[#DCE4EA] px-6 py-4 text-[#5A6578]">On paper</span>
+            <span className="flex items-center gap-2 border-l border-[#DCE4EA] border border-[#DCE4EA] px-6 py-4 text-[#0E7A70]">With Vita</span>
           </div>
           <ul>
             {ROWS.map((r, i) => (
@@ -65,17 +65,17 @@ export default function BeforeAfter() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-8% 0px" }}
                 transition={{ duration: 0.45, ease, delay: i * 0.06 }}
-                className="grid grid-cols-1 border-t border-[#D9D4CA] first:border-t-0 lg:grid-cols-[10rem_1fr_1fr] lg:first:border-t"
+                className="grid grid-cols-1 border-t border-[#DCE4EA] first:border-t-0 lg:grid-cols-[10rem_1fr_1fr] lg:first:border-t"
               >
-                <span className="px-5 pt-4 font-display text-lg font-semibold text-[#12203A] lg:px-6 lg:py-5">{r.when}</span>
+                <span className="px-5 pt-4 font-display text-lg font-semibold text-[#0A1A2F] lg:px-6 lg:py-5">{r.when}</span>
 
                 {/* large screens: both columns */}
-                <span className="hidden items-start gap-3 border-l border-[#D9D4CA] px-6 py-5 text-[#5A6578] lg:flex">
-                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#ECE8DF] text-rose-500"><X className="h-3 w-3" strokeWidth={3} /></span>
+                <span className="hidden items-start gap-3 border-l border-[#DCE4EA] px-6 py-5 text-[#5A6578] lg:flex">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#E6EEF0] text-rose-500"><X className="h-3 w-3" strokeWidth={3} /></span>
                   <span className="text-[#5A6578]">{r.before}</span>
                 </span>
                 <motion.span
-                  className="hidden items-start gap-3 border-l border-[#D9D4CA] bg-[#0E7A70]/[0.04] px-6 py-5 lg:flex"
+                  className="hidden items-start gap-3 border-l border-[#DCE4EA] bg-[#0E7A70]/[0.04] px-6 py-5 lg:flex"
                   initial={reduce ? false : { backgroundColor: "rgba(30,169,155,0)" }}
                   whileInView={{ backgroundColor: "rgba(30,169,155,0.06)" }}
                   viewport={{ once: true }}
@@ -90,7 +90,7 @@ export default function BeforeAfter() {
                   >
                     <Check className="h-3 w-3" strokeWidth={3.5} />
                   </motion.span>
-                  <span className="font-medium text-[#12203A]">{r.after}</span>
+                  <span className="font-medium text-[#0A1A2F]">{r.after}</span>
                 </motion.span>
 
                 {/* phones: the chosen day */}
@@ -107,9 +107,9 @@ export default function BeforeAfter() {
                       {view === "after" ? (
                         <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0E7A70] text-white"><Check className="h-3 w-3" strokeWidth={3.5} /></span>
                       ) : (
-                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#ECE8DF] text-rose-500"><X className="h-3 w-3" strokeWidth={3} /></span>
+                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#E6EEF0] text-rose-500"><X className="h-3 w-3" strokeWidth={3} /></span>
                       )}
-                      <span className={view === "after" ? "font-medium text-[#12203A]" : "text-[#5A6578]"}>{view === "after" ? r.after : r.before}</span>
+                      <span className={view === "after" ? "font-medium text-[#0A1A2F]" : "text-[#5A6578]"}>{view === "after" ? r.after : r.before}</span>
                     </motion.span>
                   </AnimatePresence>
                 </span>

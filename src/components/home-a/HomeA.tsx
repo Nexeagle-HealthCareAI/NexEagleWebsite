@@ -4,6 +4,7 @@ import { DOCTORDEKHO_URL } from "@/lib/site";
 import { getSiteContent, homeNumbers, liveSites } from "@/lib/siteContent";
 import { WHATSAPP_DEFAULT, WHATSAPP_URL } from "@/lib/nav";
 import RealScreen, { SCREENS } from "@/components/site/RealScreen";
+import { ClosingB } from "@/components/home-b/HomeB";
 
 // Homepage, Direction B ("editorial", Dec 2026): serif headings, numbered sections, ruled lists and tables instead of
 // rows of icon cards, Vita beside the words. Server components: every word is in the first HTML for search engines and
@@ -12,9 +13,9 @@ import RealScreen, { SCREENS } from "@/components/site/RealScreen";
 
 export const wrap = "mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10";
 const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
-const btnDark = `inline-flex min-h-12 items-center justify-center rounded-[4px] bg-[#12203A] px-6 font-medium !text-[#F5F3EE] transition-colors hover:bg-[#1D3050] ${ring}`;
-const btnLine = `inline-flex min-h-12 items-center justify-center rounded-[4px] border border-[#12203A] px-6 font-medium text-[#12203A] transition-colors hover:bg-[#12203A] hover:!text-[#F5F3EE] ${ring}`;
-const more = `inline-flex w-fit items-center gap-1.5 font-medium text-[#12203A] hover:text-[#0E7A70] ${ring}`;
+const btnDark = `inline-flex min-h-12 items-center justify-center rounded-[4px] bg-[#0A1A2F] px-6 font-medium !text-[#F3F7F6] transition-colors hover:bg-[#14294A] ${ring}`;
+const btnLine = `inline-flex min-h-12 items-center justify-center rounded-[4px] border border-[#0A1A2F] px-6 font-medium text-[#0A1A2F] transition-colors hover:bg-[#0A1A2F] hover:!text-[#F3F7F6] ${ring}`;
+const more = `inline-flex w-fit items-center gap-1.5 font-medium text-[#0A1A2F] hover:text-[#0E7A70] ${ring}`;
 export const mono = "font-mono text-[0.8rem] tracking-[0.02em]";
 
 /** A section's number and heading, the way every section on the site opens. */
@@ -22,7 +23,7 @@ export function SectionHead({ n, id, title, intro, className = "" }: { n: string
   return (
     <div className={className}>
       <p className={`${mono} text-[#0E7A70]`}>{n}</p>
-      <h2 id={id} className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] tracking-[-0.015em] text-[#12203A] sm:text-[2.75rem]">{title}</h2>
+      <h2 id={id} className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] tracking-[-0.015em] text-[#0A1A2F] sm:text-[2.75rem]">{title}</h2>
       {intro && <p className="mt-4 max-w-[34rem] text-[1.05rem] leading-relaxed text-[#3D4A5F]">{intro}</p>}
     </div>
   );
@@ -41,7 +42,7 @@ export async function HeroA() {
       <div className={`${wrap} grid items-end gap-x-6 gap-y-14 pb-14 pt-12 sm:pt-16 lg:grid-cols-12 lg:pb-16 lg:pt-20`}>
         <div className="lg:col-span-6">
           <p className={`${mono} uppercase text-[#0E7A70]`}>Healthcare AI<span className="hidden font-mono uppercase text-[#0E7A70] sm:inline"> · Built in India</span> · Live in Bihar</p>
-          <h1 id="hero-title" className="mt-6 font-display text-[2.7rem] font-medium leading-[1.04] tracking-[-0.025em] text-[#12203A] sm:text-[3.6rem] lg:text-[4.1rem]">
+          <h1 id="hero-title" className="mt-6 font-display text-[2.7rem] font-medium leading-[1.04] tracking-[-0.025em] text-[#0A1A2F] sm:text-[3.6rem] lg:text-[4.1rem]">
             Healthcare technology for India&apos;s hospitals, clinics and patients
           </h1>
           <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-[#3D4A5F] sm:text-[1.2rem]">
@@ -58,8 +59,8 @@ export async function HeroA() {
         </div>
 
         <figure className="relative m-0 lg:col-span-5 lg:col-start-8" data-md="skip">
-          <div className="border border-[#D9D4CA] bg-white">
-            <p className={`${mono} flex items-baseline justify-between border-b border-[#E4DFD5] px-4 py-2.5 text-[#5A6578]`}><span className="text-[#12203A]">1HMS · OPD today</span><span>REAL SCREEN · DEMO PATIENTS</span></p>
+          <div className="border border-[#DCE4EA] bg-white">
+            <p className={`${mono} flex items-baseline justify-between border-b border-[#E2EAEE] px-4 py-2.5 text-[#5A6578]`}><span className="text-[#0A1A2F]">1HMS · OPD today</span><span>REAL SCREEN · DEMO PATIENTS</span></p>
             <RealScreen s={SCREENS.opd} priority sizes="(min-width: 1024px) 560px, 100vw" />
           </div>
           <Image src="/assets/vita/vita-present.webp" alt="" width={753} height={760} sizes="110px" priority className="pointer-events-none absolute -left-[122px] bottom-10 hidden h-auto w-[106px] lg:block" />
@@ -75,12 +76,12 @@ export async function StatsBand() {
   const stats = homeNumbers(await getSiteContent()).map((n) => [n.value, n.label] as const);
   if (stats.length === 0) return null;
   return (
-    <section aria-label="NexEagle in numbers" className="border-y border-[#D9D4CA]">
+    <section aria-label="NexEagle in numbers" className="border-y border-[#DCE4EA]">
       <dl className={`${wrap} grid ${stats.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : stats.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
         {stats.map(([n, l], i) => (
-          <div key={l} className={`flex flex-col-reverse py-7 sm:py-8 ${i > 0 ? "border-t border-[#D9D4CA] sm:border-l sm:border-t-0 sm:pl-8" : ""}`}>
+          <div key={l} className={`flex flex-col-reverse py-7 sm:py-8 ${i > 0 ? "border-t border-[#DCE4EA] sm:border-l sm:border-t-0 sm:pl-8" : ""}`}>
             <dt className={`${mono} mt-2.5 text-[#3D4A5F]`}>{l}</dt>
-            <dd className="font-display text-[2.6rem] leading-none text-[#12203A] sm:text-[3.2rem]">{n}</dd>
+            <dd className="font-display text-[2.6rem] leading-none text-[#0A1A2F] sm:text-[3.2rem]">{n}</dd>
           </div>
         ))}
       </dl>
@@ -98,18 +99,18 @@ const AUDIENCE = [
 /** A ruled list of links: the site's replacement for rows of icon cards. */
 export function IndexList({ items, label }: { items: { title: string; body: string; cta: string; href: string; external?: boolean }[]; label: string }) {
   return (
-    <ul className="border-t border-[#12203A]" aria-label={label}>
+    <ul className="border-t border-[#0A1A2F]" aria-label={label}>
       {items.map((a) => {
         const inner = (
           <>
-            <span className="font-display text-[1.5rem] leading-tight text-[#12203A] sm:text-[1.65rem]">{a.title}</span>
+            <span className="font-display text-[1.5rem] leading-tight text-[#0A1A2F] sm:text-[1.65rem]">{a.title}</span>
             <span className="text-[15px] leading-relaxed text-[#3D4A5F] sm:text-base">{a.body}</span>
-            <span className="font-medium text-[#12203A] group-hover:text-[#0E7A70] sm:text-right">{a.cta} →</span>
+            <span className="font-medium text-[#0A1A2F] group-hover:text-[#0E7A70] sm:text-right">{a.cta} →</span>
           </>
         );
-        const cls = `group grid gap-2 px-1 py-5 transition-colors hover:bg-[#ECE8DF] sm:grid-cols-[13rem_1fr_9rem] sm:items-baseline sm:gap-6 sm:px-2 ${ring}`;
+        const cls = `group grid gap-2 px-1 py-5 transition-colors hover:bg-[#E6EEF0] sm:grid-cols-[13rem_1fr_9rem] sm:items-baseline sm:gap-6 sm:px-2 ${ring}`;
         return (
-          <li key={a.title} className="border-b border-[#D9D4CA]">
+          <li key={a.title} className="border-b border-[#DCE4EA]">
             {a.external ? <a href={a.href} className={cls}>{inner}</a> : <Link href={a.href} className={cls}>{inner}</Link>}
           </li>
         );
@@ -141,7 +142,7 @@ export function VitaAgentsA() {
   return (
     <section className="pb-20 sm:pb-24" aria-labelledby="agents-title">
       <div className={wrap}>
-        <div className="flex flex-wrap items-end gap-5 border-b border-[#12203A] pb-5">
+        <div className="flex flex-wrap items-end gap-5 border-b border-[#0A1A2F] pb-5">
           <Image src="/assets/vita/vita-think.webp" alt="Vita, NexEagle's AI agent" width={466} height={640} sizes="84px" className="h-auto w-[68px] sm:w-[84px]" />
           <SectionHead n="02" id="agents-title" title="Three Vita agents, one patient record" className="flex-1" />
           <Link href="/ai" className={`${more} mb-1`}>How Vita works →</Link>
@@ -151,9 +152,9 @@ export function VitaAgentsA() {
         </p>
         <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6">
           {STEPS.map((s) => (
-            <li key={s.tag} className="border-t border-[#D9D4CA] pt-5">
+            <li key={s.tag} className="border-t border-[#DCE4EA] pt-5">
               <p className={`${mono} uppercase text-[#5A6578]`}>{s.tag}</p>
-              <h3 className="mt-3 font-display text-[1.6rem] font-medium leading-tight text-[#12203A]">{s.title}</h3>
+              <h3 className="mt-3 font-display text-[1.6rem] font-medium leading-tight text-[#0A1A2F]">{s.title}</h3>
               <p className="mt-3 leading-relaxed text-[#3D4A5F]">{s.body}</p>
             </li>
           ))}
@@ -178,26 +179,26 @@ const DATA = [
 
 export function GoLiveAndData() {
   return (
-    <section className="border-y border-[#D9D4CA] bg-[#ECE8DF]" aria-label="Going live and data protection">
+    <section className="border-y border-[#DCE4EA] bg-[#E6EEF0]" aria-label="Going live and data protection">
       <div className={`${wrap} grid gap-14 py-20 sm:py-24 lg:grid-cols-2 lg:gap-0`}>
         <div className="lg:pr-12">
           <SectionHead n="03" title="Going live is our job" />
-          <ol className="mt-8 border-t border-[#C9C2B4]">
+          <ol className="mt-8 border-t border-[#C6D2DB]">
             {GO_LIVE.map((s, i) => (
-              <li key={s} className="flex gap-5 border-b border-[#C9C2B4] py-4 text-[#12203A]">
+              <li key={s} className="flex gap-5 border-b border-[#C6D2DB] py-4 text-[#0A1A2F]">
                 <span className={`${mono} w-6 pt-1 text-[#5A6578]`}>{i + 1}</span>{s}
               </li>
             ))}
           </ol>
           <Link href="/how-it-works" className={`${more} mt-6`}>See how going live works →</Link>
         </div>
-        <div className="lg:border-l lg:border-[#C9C2B4] lg:pl-12">
+        <div className="lg:border-l lg:border-[#C6D2DB] lg:pl-12">
           <SectionHead n="04" title="Your patients' data stays in India" />
-          <dl className="mt-8 grid grid-cols-[minmax(0,12rem)_1fr] border-t border-[#C9C2B4]">
+          <dl className="mt-8 grid grid-cols-[minmax(0,12rem)_1fr] border-t border-[#C6D2DB]">
             {DATA.map(([t, d]) => (
               <div key={t} className="contents">
-                <dt className="border-b border-[#C9C2B4] py-4 pr-4 font-medium text-[#12203A]">{t}</dt>
-                <dd className="border-b border-[#C9C2B4] py-4 text-[#3D4A5F]">{d}</dd>
+                <dt className="border-b border-[#C6D2DB] py-4 pr-4 font-medium text-[#0A1A2F]">{t}</dt>
+                <dd className="border-b border-[#C6D2DB] py-4 text-[#3D4A5F]">{d}</dd>
               </div>
             ))}
           </dl>
@@ -225,7 +226,7 @@ export async function LiveSites({ n = "05" }: { n?: string }) {
           <table className="w-full border-collapse text-left">
             <caption className={`${mono} pb-2.5 text-left uppercase text-[#5A6578]`}>Live sites</caption>
             <thead>
-              <tr className={`${mono} border-y border-[#12203A] text-[#3D4A5F]`}>
+              <tr className={`${mono} border-y border-[#0A1A2F] text-[#3D4A5F]`}>
                 <th scope="col" className="px-2 py-2.5 font-normal">Site</th>
                 <th scope="col" className="px-2 py-2.5 font-normal">Town</th>
                 <th scope="col" className="hidden px-2 py-2.5 font-normal sm:table-cell">Kind</th>
@@ -233,11 +234,11 @@ export async function LiveSites({ n = "05" }: { n?: string }) {
             </thead>
             <tbody>
               {customers.map((c) => (
-                <tr key={c.id} className="border-b border-[#D9D4CA]">
-                  <th scope="row" className="px-2 py-4 font-display text-[1.2rem] font-normal text-[#12203A]">
+                <tr key={c.id} className="border-b border-[#DCE4EA]">
+                  <th scope="row" className="px-2 py-4 font-display text-[1.2rem] font-normal text-[#0A1A2F]">
                     {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0E7A70]">{c.name}</a> : c.name}
                   </th>
-                  <td className="px-2 py-4 text-[#12203A]">{c.place ?? <span className="text-[#5A6578]">–</span>}</td>
+                  <td className="px-2 py-4 text-[#0A1A2F]">{c.place ?? <span className="text-[#5A6578]">–</span>}</td>
                   <td className="hidden px-2 py-4 text-[#3D4A5F] sm:table-cell">{c.type}</td>
                 </tr>
               ))}
@@ -249,44 +250,9 @@ export async function LiveSites({ n = "05" }: { n?: string }) {
   );
 }
 
+// Every page's closing banner now uses the Direction B design.
 export async function ClosingA() {
-  const { contact } = await getSiteContent();
-  return (
-    <section className="bg-[#12203A]" aria-labelledby="closing-title">
-      <div className={`${wrap} grid items-end gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:gap-6`}>
-        <div className="lg:col-span-7">
-          <h2 id="closing-title" className="font-display text-[2.3rem] font-medium leading-[1.05] tracking-[-0.02em] !text-[#F5F3EE] sm:text-[3.4rem]">
-            See NexEagle running in a hospital like yours.
-          </h2>
-          <p className="mt-5 text-lg !text-[#C9D1DD]">A 30-minute demo around your own workflow, or ask us anything on WhatsApp first.</p>
-        </div>
-        <div className="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9">
-          <Link href="/contact" data-track="cta_demo" className={`inline-flex min-h-12 items-center justify-center rounded-[4px] bg-[#F5F3EE] px-6 font-medium !text-[#12203A] hover:bg-white ${ring}`}>
-            Book a demo
-          </Link>
-          <a href={WHATSAPP_URL("Hi NexEagle, I have a question about your hospital software.")} target="_blank" rel="noopener noreferrer" data-track="cta_whatsapp"
-            className={`${mono} inline-flex min-h-11 items-center text-[0.95rem] !text-[#F5F3EE] hover:!text-[#7FD1C7] ${ring}`}>
-            WhatsApp {contact.whatsapp}
-          </a>
-          <Image src="/assets/vita/vita-coffee.webp" alt="" width={538} height={640} sizes="92px" className="mt-2 h-auto w-[84px]" />
-        </div>
-        <nav aria-label="Not ready for a demo yet?" className="border-t border-white/15 pt-6 lg:col-span-12">
-          <p className={`${mono} uppercase !text-[#C9D1DD]`}>Not ready for a demo yet?</p>
-          <ul className="mt-4 flex flex-col gap-3 sm:flex-row sm:gap-10">
-            {[
-              { key: "guide", label: "Read a 5-minute guide", href: "/guides" },
-              { key: "golive", label: "See how going live works", href: "/how-it-works" },
-              { key: "reference", label: "Talk to a hospital that uses it", href: "/customers" },
-            ].map((st) => (
-              <li key={st.key}>
-                <Link href={st.href} data-track={`cta_step_${st.key}`} className={`font-medium !text-[#F5F3EE] hover:!text-[#7FD1C7] ${ring}`}>{st.label} →</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </section>
-  );
+  return <ClosingB />;
 }
 
 const CHAIN = [
@@ -312,11 +278,11 @@ export function OneRecord({ title = "One patient record, from the first search t
             {CHAIN.map((c, i) => (
               <li key={c.step} className="relative pr-4">
                 <div className="flex items-center gap-2">
-                  <span className={`${mono} grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#12203A] text-[#12203A]`}>{i + 1}</span>
-                  {i < CHAIN.length - 1 && <span aria-hidden="true" className="h-px flex-1 bg-[#12203A]" />}
-                  {i < CHAIN.length - 1 && <span aria-hidden="true" className="-ml-2 text-[#12203A]">›</span>}
+                  <span className={`${mono} grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[#0A1A2F] text-[#0A1A2F]`}>{i + 1}</span>
+                  {i < CHAIN.length - 1 && <span aria-hidden="true" className="h-px flex-1 bg-[#0A1A2F]" />}
+                  {i < CHAIN.length - 1 && <span aria-hidden="true" className="-ml-2 text-[#0A1A2F]">›</span>}
                 </div>
-                <p className="mt-4 font-display text-[1.35rem] leading-tight text-[#12203A]">{c.step}</p>
+                <p className="mt-4 font-display text-[1.35rem] leading-tight text-[#0A1A2F]">{c.step}</p>
                 <p className={`${mono} mt-1 uppercase text-[#0E7A70]`}>{c.tag}</p>
                 <p className="mt-2 text-[14px] leading-snug text-[#3D4A5F]">{c.line}</p>
               </li>

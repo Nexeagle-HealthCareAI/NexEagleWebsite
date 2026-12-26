@@ -70,7 +70,7 @@ const RadiologistAnimation = () => {
   }, []);
 
   return (
-    <div className="w-full max-w-4xl mx-auto p-4 sm:p-8 rounded-3xl bg-[#ECE8DF]/50 border border-border relative overflow-hidden">
+    <div className="w-full max-w-4xl mx-auto p-4 sm:p-8 rounded-3xl bg-[#E6EEF0]/50 border border-border relative overflow-hidden">
       
       <div className="flex flex-col items-center relative z-10 space-y-2">
         
@@ -97,7 +97,7 @@ const RadiologistAnimation = () => {
               {step === 1 && <span className="flex h-2 w-2 rounded-full bg-red-500 animate-pulse" />}
             </div>
             
-            <div className="bg-[#ECE8DF]/80 rounded-md p-4 min-h-[100px] border border-[#D9D4CA] relative">
+            <div className="bg-[#E6EEF0]/80 rounded-md p-4 min-h-[100px] border border-[#DCE4EA] relative">
               <p className="text-[#2B3850] italic font-medium leading-relaxed">
                 &quot;{typedText}{step === 1 && <span className="animate-pulse">|</span>}&quot;
               </p>
@@ -190,21 +190,21 @@ const RadiologistAnimation = () => {
           <div className="flex-1 w-full space-y-3">
             <h3 className="font-bold text-lg text-foreground text-center sm:text-left">3. Auto-Generated Radiology Report</h3>
             
-            <div className="bg-white border-2 border-[#D9D4CA] rounded-lg p-6 min-h-[200px] relative overflow-hidden font-sans">
+            <div className="bg-white border-2 border-[#DCE4EA] rounded-lg p-6 min-h-[200px] relative overflow-hidden font-sans">
               {step === 3 ? (
                 <div className="opacity-0 animate-[fadeIn_0.8s_ease-out_forwards]">
                   
                   {/* Clinic Header */}
                   <div className="flex justify-between items-start border-b-2 border-slate-800 pb-4 mb-4">
                     <div>
-                      <h4 className="font-bold text-[#12203A] text-lg uppercase tracking-wide">Apex Diagnostics</h4>
+                      <h4 className="font-bold text-[#0A1A2F] text-lg uppercase tracking-wide">Apex Diagnostics</h4>
                       <p className="text-xs text-[#5A6578]">24/7 Advanced Imaging Center</p>
                     </div>
                     <Printer className="w-5 h-5 text-[#8A93A3]" />
                   </div>
 
                   {/* Patient Details */}
-                  <div className="grid grid-cols-2 gap-2 text-xs text-[#2B3850] mb-6 border-b border-[#D9D4CA] pb-4">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-[#2B3850] mb-6 border-b border-[#DCE4EA] pb-4">
                     <div><span className="font-semibold">Patient Name:</span> Mr. Rahul Sharma</div>
                     <div><span className="font-semibold">Date:</span> 31-May-2026</div>
                     <div><span className="font-semibold">Age/Sex:</span> 45 Yrs / Male</div>
@@ -216,7 +216,7 @@ const RadiologistAnimation = () => {
                     <h4 className="font-bold text-slate-900 underline underline-offset-4 text-base">X-RAY CHEST (PA VIEW)</h4>
                   </div>
 
-                  <div className="space-y-3 text-sm text-[#12203A] mb-8">
+                  <div className="space-y-3 text-sm text-[#0A1A2F] mb-8">
                     <p><span className="font-semibold">Clinical Profile:</span> Mild cough.</p>
                     <p className="font-semibold">Observations:</p>
                     <ul className="list-disc pl-5 space-y-1">
@@ -229,13 +229,13 @@ const RadiologistAnimation = () => {
                   </div>
                   
                   {/* Impression */}
-                  <div className="bg-[#ECE8DF] border border-[#D9D4CA] p-3 rounded mb-8">
+                  <div className="bg-[#E6EEF0] border border-[#DCE4EA] p-3 rounded mb-8">
                     <p className="text-sm"><span className="font-bold text-slate-900">IMPRESSION:</span> <span className="font-semibold">NORMAL STUDY OF THE CHEST.</span></p>
                   </div>
 
                   {/* Signature */}
                   <div className="text-right text-sm">
-                    <p className="font-bold text-[#12203A]">Dr. A. Verma</p>
+                    <p className="font-bold text-[#0A1A2F]">Dr. A. Verma</p>
                     <p className="text-[#5A6578] text-xs">MD (Radiodiagnosis)</p>
                     <p className="text-[#5A6578] text-xs">Consultant Radiologist</p>
                     <p className="text-brand-teal text-xs font-semibold mt-1 flex items-center justify-end gap-1">
@@ -246,10 +246,10 @@ const RadiologistAnimation = () => {
                 </div>
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-[#8A93A3] space-y-4 p-8">
-                  <div className="w-full h-3 bg-[#ECE8DF] rounded-full"></div>
-                  <div className="w-3/4 h-3 bg-[#ECE8DF] rounded-full"></div>
-                  <div className="w-5/6 h-3 bg-[#ECE8DF] rounded-full"></div>
-                  <div className="w-1/2 h-3 bg-[#ECE8DF] rounded-full mt-4"></div>
+                  <div className="w-full h-3 bg-[#E6EEF0] rounded-full"></div>
+                  <div className="w-3/4 h-3 bg-[#E6EEF0] rounded-full"></div>
+                  <div className="w-5/6 h-3 bg-[#E6EEF0] rounded-full"></div>
+                  <div className="w-1/2 h-3 bg-[#E6EEF0] rounded-full mt-4"></div>
                 </div>
               )}
             </div>

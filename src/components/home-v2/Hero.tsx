@@ -41,7 +41,7 @@ const DOORS = [
   { key: "patient", label: "A patient", href: DOCTORDEKHO_URL, Icon: User, external: true },
 ];
 const doorCls =
-  "inline-flex h-10 items-center gap-2 rounded-full border border-[#D9D4CA] bg-white/80 px-4 text-[0.92rem] font-medium backdrop-blur transition-[border-color,background-color,transform] hover:border-[#0E7A70] hover:bg-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
+  "inline-flex h-10 items-center gap-2 rounded-full border border-[#DCE4EA] bg-white/80 px-4 text-[0.92rem] font-medium backdrop-blur transition-[border-color,background-color,transform] hover:border-[#0E7A70] hover:bg-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
 
 export default function Hero() {
   const [i, setI] = useState(0);
@@ -80,7 +80,7 @@ export default function Hero() {
           <motion.h1
             id="hero-title"
             {...rise(0.06)}
-            className="mt-5 font-display text-[2.5rem] font-semibold leading-[1.0] tracking-[-0.035em] text-[#12203A] sm:text-[3.3rem] xl:text-[3.6rem]"
+            className="mt-5 font-display text-[2.5rem] font-semibold leading-[1.0] tracking-[-0.035em] text-[#0A1A2F] sm:text-[3.3rem] xl:text-[3.6rem]"
             style={{ fontVariationSettings: "'opsz' 96, 'wdth' 92" }}
           >
             Hospital software that does the paperwork itself.
@@ -92,7 +92,7 @@ export default function Hero() {
             <Link
               href="/contact"
               data-track="hero_book_demo"
-              className="inline-flex h-[3.25rem] items-center justify-center whitespace-nowrap rounded-[4px] bg-[#12203A] px-7 text-[0.98rem] font-semibold text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#1D3050] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]"
+              className="inline-flex h-[3.25rem] items-center justify-center whitespace-nowrap rounded-[4px] bg-[#0A1A2F] px-7 text-[0.98rem] font-semibold text-white transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#14294A] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]"
             >
               Book a demo
             </Link>
@@ -101,7 +101,7 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               data-track="hero_whatsapp"
-              className="group inline-flex h-[3.25rem] items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-[#C9C2B4]/80 bg-white/70 px-6 text-[0.98rem] font-semibold text-[#12203A] backdrop-blur transition-[border-color,color,transform] hover:border-[#25d366] hover:text-[#128c4a] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]"
+              className="group inline-flex h-[3.25rem] items-center justify-center gap-2 whitespace-nowrap rounded-[4px] border border-[#C6D2DB]/80 bg-white/70 px-6 text-[0.98rem] font-semibold text-[#0A1A2F] backdrop-blur transition-[border-color,color,transform] hover:border-[#25d366] hover:text-[#128c4a] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]"
             >
               <MessageCircle className="h-4 w-4 text-[#25d366]" />
               Ask a quick question
@@ -117,12 +117,12 @@ export default function Hero() {
                   {d.external ? (
                     <a href={d.href} data-track={`hero_door_${d.key}`} className={doorCls}>
                       <d.Icon className="h-4 w-4 text-[#0E7A70]" />
-                      <span className="text-[#12203A]">{d.label}</span>
+                      <span className="text-[#0A1A2F]">{d.label}</span>
                     </a>
                   ) : (
                     <Link href={d.href} data-track={`hero_door_${d.key}`} className={doorCls}>
                       <d.Icon className="h-4 w-4 text-[#0E7A70]" />
-                      <span className="text-[#12203A]">{d.label}</span>
+                      <span className="text-[#0A1A2F]">{d.label}</span>
                     </Link>
                   )}
                 </li>
@@ -165,7 +165,7 @@ export default function Hero() {
                       <span className="h-1.5 w-1.5 rounded-full" style={{ background: COLOR[stage.agent] }} />
                       {stage.agent}
                     </p>
-                    <p className="text-[0.9rem] leading-snug text-[#12203A]">{CAPTION[stage.key]}</p>
+                    <p className="text-[0.9rem] leading-snug text-[#0A1A2F]">{CAPTION[stage.key]}</p>
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -182,10 +182,10 @@ export default function Hero() {
                     type="button"
                     onClick={() => pick(s.key)}
                     aria-pressed={on}
-                    className={`relative flex items-center gap-2 overflow-hidden rounded-full border px-3.5 py-2 text-[0.85rem] font-semibold transition-colors ${on ? "border-[#12203A] bg-[#12203A] text-white" : "border-[#D9D4CA] bg-white/80 text-[#12203A] hover:border-[#0E7A70]"}`}
+                    className={`relative flex items-center gap-2 overflow-hidden rounded-full border px-3.5 py-2 text-[0.85rem] font-semibold transition-colors ${on ? "border-[#0A1A2F] bg-[#0A1A2F] text-white" : "border-[#DCE4EA] bg-white/80 text-[#0A1A2F] hover:border-[#0E7A70]"}`}
                   >
                     <span className="h-2 w-2 rounded-full" style={{ background: COLOR[s.agent] }} />
-                    <span className={on ? "text-white" : "text-[#12203A]"}>{s.step}</span>
+                    <span className={on ? "text-white" : "text-[#0A1A2F]"}>{s.step}</span>
                     {on && auto && (
                       <motion.span key={i} className="absolute bottom-0 left-0 h-[2px] origin-left bg-[#0E7A70]" style={{ width: "100%" }} initial={{ scaleX: 0 }} animate={{ scaleX: inView ? 1 : 0 }} transition={{ duration: s.ms / 1000, ease: "linear" }} />
                     )}

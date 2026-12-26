@@ -13,16 +13,16 @@ import { STEPS, type Col, type Step } from "@/lib/journeySteps";
 export type { Col, Step };
 
 const TONE = {
-  inn: { panel: "bg-[#ECE8DF]", head: "text-[#5A6578]", on: "ring-slate-300" },
+  inn: { panel: "bg-[#E6EEF0]", head: "text-[#5A6578]", on: "ring-slate-300" },
   vita: { panel: "bg-[#0E7A70]", head: "text-white/85", on: "ring-white" },
-  out: { panel: "bg-[#12203A]", head: "text-white/70", on: "ring-[#7FD1C7]" },
+  out: { panel: "bg-[#0A1A2F]", head: "text-white/70", on: "ring-[#7FD1C7]" },
 } as const;
 
 /* Dots travelling along the arrow between two columns */
 function Flow({ vertical = false }: { vertical?: boolean }) {
   return (
     <div className={`relative flex shrink-0 items-center justify-center ${vertical ? "h-8 w-full" : "h-full w-8"}`} aria-hidden>
-      <span className={`absolute ${vertical ? "left-1/2 top-0 h-full w-0 -translate-x-1/2 border-l border-dashed" : "left-0 top-1/2 h-0 w-full -translate-y-1/2 border-t border-dashed"} border-[#C9C2B4]`} />
+      <span className={`absolute ${vertical ? "left-1/2 top-0 h-full w-0 -translate-x-1/2 border-l border-dashed" : "left-0 top-1/2 h-0 w-full -translate-y-1/2 border-t border-dashed"} border-[#C6D2DB]`} />
       {[0, 1, 2].map((k) => (
         <motion.span
           key={k}
@@ -61,10 +61,10 @@ function Column({ col, tone, from, lit, avatar }: { col: Col; tone: keyof typeof
               transition={{ duration: 0.35 }}
               className={`relative flex items-center gap-2 rounded-md bg-white px-2.5 py-2 text-[12px] leading-snug sm:text-[12.5px] ${now ? `ring-2 ${t.on}` : ""}`}
             >
-              <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full transition-colors duration-300 ${on ? (dark ? "bg-[#0E7A70] text-white" : "bg-[#12203A] text-white") : "bg-slate-200 text-transparent"}`}>
+              <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full transition-colors duration-300 ${on ? (dark ? "bg-[#0E7A70] text-white" : "bg-[#0A1A2F] text-white") : "bg-slate-200 text-transparent"}`}>
                 <Check className="h-2.5 w-2.5" strokeWidth={4} />
               </span>
-              <span className="min-w-0 text-[#12203A]">{it}</span>
+              <span className="min-w-0 text-[#0A1A2F]">{it}</span>
               {now && (
                 <motion.span className="pointer-events-none absolute inset-0 rounded-md" initial={{ boxShadow: "0 0 0 0 rgba(79,209,193,0.6)" }} animate={{ boxShadow: "0 0 0 12px rgba(79,209,193,0)" }} transition={{ duration: 0.9 }} />
               )}
@@ -116,14 +116,14 @@ function Card({ s, i, n, progress }: { s: Step; i: number; n: number; progress: 
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="origin-top rounded-lg border border-[#D9D4CA] bg-white p-5 sm:p-8 lg:grid lg:min-h-[25rem] lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10"
+        className="origin-top rounded-lg border border-[#DCE4EA] bg-white p-5 sm:p-8 lg:grid lg:min-h-[25rem] lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10"
       >
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[#12203A] font-display text-sm font-semibold text-white">{i + 1}</span>
-            <span className="rounded-full border border-[#D9D4CA] px-3 py-1 text-sm font-medium text-[#0E7A70]">{s.agent}</span>
+            <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[#0A1A2F] font-display text-sm font-semibold text-white">{i + 1}</span>
+            <span className="rounded-full border border-[#DCE4EA] px-3 py-1 text-sm font-medium text-[#0E7A70]">{s.agent}</span>
           </div>
-          <h3 className="mt-5 font-display text-[1.6rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[#12203A] sm:text-[2rem]">{s.title}</h3>
+          <h3 className="mt-5 font-display text-[1.6rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0A1A2F] sm:text-[2rem]">{s.title}</h3>
           <p className="mt-3 leading-relaxed text-[#3D4A5F]">{s.body}</p>
         </div>
         <div className="mt-6 lg:col-span-8 lg:mt-0">
@@ -162,7 +162,7 @@ export default function PatientJourney() {
       <MotionConfig reducedMotion="user">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 id="journey-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#12203A] sm:text-5xl">
+            <h2 id="journey-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0A1A2F] sm:text-5xl">
               What it looks like inside your hospital
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-[#3D4A5F]">

@@ -58,12 +58,12 @@ export const WatchNexEagleAIWork = () => {
       ],
       outputHeader: "SOAP Note Generated",
       outputContent: (
-        <div className="space-y-4 text-[#12203A] text-xs sm:text-sm">
-          <div className="border-b border-[#E4DFD5] pb-2">
+        <div className="space-y-4 text-[#0A1A2F] text-xs sm:text-sm">
+          <div className="border-b border-[#E2EAEE] pb-2">
             <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[10px]">Chief Complaint</h4>
             <p className="font-medium text-slate-900 mt-0.5">Progressive exertional dyspnea</p>
           </div>
-          <div className="border-b border-[#E4DFD5] pb-2">
+          <div className="border-b border-[#E2EAEE] pb-2">
             <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[10px]">Assessment</h4>
             <ul className="list-disc pl-4 space-y-1 font-medium text-slate-900 mt-1">
               <li>Type 2 Diabetes Mellitus</li>
@@ -74,10 +74,10 @@ export const WatchNexEagleAIWork = () => {
           <div>
             <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[10px]">Plan</h4>
             <div className="grid grid-cols-2 gap-2 mt-1 font-medium text-slate-900">
-              <div className="bg-[#ECE8DF] p-2 rounded-lg border border-[#E4DFD5]">ECG</div>
-              <div className="bg-[#ECE8DF] p-2 rounded-lg border border-[#E4DFD5]">2D Echocardiography</div>
-              <div className="bg-[#ECE8DF] p-2 rounded-lg border border-[#E4DFD5]">HbA1c Follow-Up</div>
-              <div className="bg-[#ECE8DF] p-2 rounded-lg border border-[#E4DFD5]">Review After 2 Weeks</div>
+              <div className="bg-[#E6EEF0] p-2 rounded-lg border border-[#E2EAEE]">ECG</div>
+              <div className="bg-[#E6EEF0] p-2 rounded-lg border border-[#E2EAEE]">2D Echocardiography</div>
+              <div className="bg-[#E6EEF0] p-2 rounded-lg border border-[#E2EAEE]">HbA1c Follow-Up</div>
+              <div className="bg-[#E6EEF0] p-2 rounded-lg border border-[#E2EAEE]">Review After 2 Weeks</div>
             </div>
           </div>
         </div>
@@ -97,21 +97,21 @@ export const WatchNexEagleAIWork = () => {
       ],
       outputHeader: "Prescription Draft Ready",
       outputContent: (
-        <div className="space-y-4 text-[#12203A] text-xs sm:text-sm">
-          <div className="border-b border-[#E4DFD5] pb-2">
+        <div className="space-y-4 text-[#0A1A2F] text-xs sm:text-sm">
+          <div className="border-b border-[#E2EAEE] pb-2">
             <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[10px]">Medications</h4>
             <div className="space-y-1.5 mt-1">
-              <div className="flex justify-between items-center bg-[#ECE8DF] p-2 rounded-lg border border-[#E4DFD5]">
+              <div className="flex justify-between items-center bg-[#E6EEF0] p-2 rounded-lg border border-[#E2EAEE]">
                 <span className="font-semibold text-slate-900">Telmisartan 40 mg</span>
                 <span className="text-xs bg-slate-200 text-[#2B3850] px-2 py-0.5 rounded font-mono">Once Daily (OD)</span>
               </div>
-              <div className="flex justify-between items-center bg-[#ECE8DF] p-2 rounded-lg border border-[#E4DFD5]">
+              <div className="flex justify-between items-center bg-[#E6EEF0] p-2 rounded-lg border border-[#E2EAEE]">
                 <span className="font-semibold text-slate-900">Metformin 500 mg</span>
                 <span className="text-xs bg-slate-200 text-[#2B3850] px-2 py-0.5 rounded font-mono">Twice Daily (BD)</span>
               </div>
             </div>
           </div>
-          <div className="border-b border-[#E4DFD5] pb-2">
+          <div className="border-b border-[#E2EAEE] pb-2">
             <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[10px]">Lifestyle Advice</h4>
             <ul className="list-disc pl-4 space-y-0.5 font-medium text-[#2B3850] mt-1">
               <li>Low Sodium Diet</li>
@@ -119,7 +119,7 @@ export const WatchNexEagleAIWork = () => {
               <li>Daily Blood Pressure Monitoring</li>
             </ul>
           </div>
-          <div className="flex items-center gap-2 text-emerald-600 bg-[#ECE8DF] border border-emerald-100/50 p-2.5 rounded-md text-xs font-semibold">
+          <div className="flex items-center gap-2 text-emerald-600 bg-[#E6EEF0] border border-emerald-100/50 p-2.5 rounded-md text-xs font-semibold">
             <Check className="w-4 h-4" />
             <span>14-Day Follow-Up Added to Scheduler</span>
           </div>
@@ -140,9 +140,9 @@ export const WatchNexEagleAIWork = () => {
       ],
       outputHeader: "Patient Summary Ready",
       outputContent: (
-        <div className="space-y-4 text-[#12203A] text-xs sm:text-sm">
+        <div className="space-y-4 text-[#0A1A2F] text-xs sm:text-sm">
           <div className="grid grid-cols-2 gap-3">
-            <div className="bg-[#ECE8DF] p-2.5 rounded-md border border-[#E4DFD5]">
+            <div className="bg-[#E6EEF0] p-2.5 rounded-md border border-[#E2EAEE]">
               <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[9px] mb-1">Key Conditions</h4>
               <ul className="space-y-0.5 font-semibold text-slate-900 text-xs">
                 <li>• Type 2 Diabetes</li>
@@ -150,7 +150,7 @@ export const WatchNexEagleAIWork = () => {
                 <li>• Dyslipidemia</li>
               </ul>
             </div>
-            <div className="bg-[#ECE8DF] p-2.5 rounded-md border border-[#E4DFD5]">
+            <div className="bg-[#E6EEF0] p-2.5 rounded-md border border-[#E2EAEE]">
               <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[9px] mb-1">Recent Events</h4>
               <ul className="space-y-0.5 font-semibold text-slate-900 text-xs">
                 <li>• 2 Admissions</li>
@@ -158,11 +158,11 @@ export const WatchNexEagleAIWork = () => {
               </ul>
             </div>
           </div>
-          <div className="border-t border-[#E4DFD5] pt-2.5">
+          <div className="border-t border-[#E2EAEE] pt-2.5">
             <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[10px]">Current Medications</h4>
-            <p className="font-semibold text-[#12203A] mt-0.5 text-xs">Metformin, Telmisartan, Rosuvastatin</p>
+            <p className="font-semibold text-[#0A1A2F] mt-0.5 text-xs">Metformin, Telmisartan, Rosuvastatin</p>
           </div>
-          <div className="flex items-start gap-2.5 bg-[#ECE8DF] border border-rose-100/50 p-3 rounded-lg text-xs text-rose-700">
+          <div className="flex items-start gap-2.5 bg-[#E6EEF0] border border-rose-100/50 p-3 rounded-lg text-xs text-rose-700">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <div>
               <span className="font-bold">Clinical Alert:</span>
@@ -186,8 +186,8 @@ export const WatchNexEagleAIWork = () => {
       ],
       outputHeader: "Radiology Report Generated",
       outputContent: (
-        <div className="space-y-4 text-[#12203A] text-xs sm:text-sm">
-          <div className="border-b border-[#E4DFD5] pb-2">
+        <div className="space-y-4 text-[#0A1A2F] text-xs sm:text-sm">
+          <div className="border-b border-[#E2EAEE] pb-2">
             <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[10px]">Findings</h4>
             <ul className="list-disc pl-4 space-y-1 font-medium text-slate-900 mt-1">
               <li>Bilateral peripheral ground-glass opacities involving lower lobes.</li>
@@ -202,7 +202,7 @@ export const WatchNexEagleAIWork = () => {
             </p>
           </div>
           <div className="text-right">
-            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 bg-[#ECE8DF] px-2 py-0.5 rounded-full border border-emerald-100">
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600 bg-[#E6EEF0] px-2 py-0.5 rounded-full border border-emerald-100">
               <Check className="w-3 h-3" /> Report Ready For Review
             </span>
           </div>
@@ -223,16 +223,16 @@ export const WatchNexEagleAIWork = () => {
       ],
       outputHeader: "Consultation Brief Ready",
       outputContent: (
-        <div className="space-y-3.5 text-[#12203A] text-xs sm:text-sm">
+        <div className="space-y-3.5 text-[#0A1A2F] text-xs sm:text-sm">
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="bg-[#ECE8DF] p-2.5 rounded-md border border-[#E4DFD5]">
+            <div className="bg-[#E6EEF0] p-2.5 rounded-md border border-[#E2EAEE]">
               <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[9px] mb-1">Diagnoses</h4>
               <ul className="space-y-0.5 font-semibold text-slate-900">
                 <li>• Type 2 Diabetes</li>
                 <li>• Hypertension</li>
               </ul>
             </div>
-            <div className="bg-[#ECE8DF] p-2.5 rounded-md border border-[#E4DFD5]">
+            <div className="bg-[#E6EEF0] p-2.5 rounded-md border border-[#E2EAEE]">
               <h4 className="font-bold text-[#8A93A3] uppercase tracking-wide text-[9px] mb-1">Investigations</h4>
               <ul className="space-y-0.5 font-semibold text-slate-900">
                 <li>• HbA1c 8.7%</li>
@@ -240,11 +240,11 @@ export const WatchNexEagleAIWork = () => {
               </ul>
             </div>
           </div>
-          <div className="flex justify-between items-center bg-[#ECE8DF] p-2.5 rounded-md border border-[#E4DFD5] text-xs">
+          <div className="flex justify-between items-center bg-[#E6EEF0] p-2.5 rounded-md border border-[#E2EAEE] text-xs">
             <span className="font-semibold text-[#5A6578]">Pending Follow-up</span>
             <span className="font-bold text-slate-900 bg-slate-200/60 px-2.5 py-0.5 rounded-lg">Cardiology Review</span>
           </div>
-          <div className="flex items-center gap-2 bg-[#ECE8DF] border border-amber-100/50 p-3 rounded-md text-xs text-amber-800">
+          <div className="flex items-center gap-2 bg-[#E6EEF0] border border-amber-100/50 p-3 rounded-md text-xs text-amber-800">
             <AlertCircle className="w-4 h-4 shrink-0 text-amber-600" />
             <div>
               <span className="font-bold">High Priority Alert:</span>
@@ -367,7 +367,7 @@ export const WatchNexEagleAIWork = () => {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-[#ECE8DF]/60 relative overflow-hidden border-y border-[#D9D4CA]">
+    <section className="py-24 md:py-32 bg-[#E6EEF0]/60 relative overflow-hidden border-y border-[#DCE4EA]">
       
       {/* Background soft glows */}
       <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-brand-teal/5 rounded-full blur-[140px] pointer-events-none z-0"></div>
@@ -388,14 +388,14 @@ export const WatchNexEagleAIWork = () => {
         {/* Tab Pills Selection */}
         {currentIdx < 5 && (
           <div className="flex justify-center mb-10 w-full">
-            <div className="flex items-center gap-2 p-1.5 bg-[#ECE8DF]/90 backdrop-blur-md rounded-lg border border-[#D9D4CA] overflow-x-auto max-w-full scrollbar-none snap-x">
+            <div className="flex items-center gap-2 p-1.5 bg-[#E6EEF0]/90 backdrop-blur-md rounded-lg border border-[#DCE4EA] overflow-x-auto max-w-full scrollbar-none snap-x">
               {useCases.map((uc, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleTabClick(idx)}
                   className={`px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all duration-300 shrink-0 snap-align-center ${
                     currentIdx === idx
-                      ? "bg-white text-slate-900 border border-[#D9D4CA]"
+                      ? "bg-white text-slate-900 border border-[#DCE4EA]"
                       : "text-[#5A6578] hover:text-slate-900 hover:bg-white/40"
                   }`}
                 >
@@ -431,11 +431,11 @@ export const WatchNexEagleAIWork = () => {
               >
                 
                 {/* LEFT PANEL - INPUT */}
-                <div className="md:col-span-4 rounded-3xl bg-white border border-[#D9D4CA] p-6 flex flex-col justify-between h-[440px]">
+                <div className="md:col-span-4 rounded-3xl bg-white border border-[#DCE4EA] p-6 flex flex-col justify-between h-[440px]">
                   <div>
-                    <div className="flex justify-between items-center border-b border-[#E4DFD5] pb-3">
+                    <div className="flex justify-between items-center border-b border-[#E2EAEE] pb-3">
                       <span className="text-[#8A93A3] text-[10px] font-bold uppercase tracking-wider">Left Panel</span>
-                      <span className="bg-[#ECE8DF] border border-[#D9D4CA] text-[#3D4A5F] text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">
+                      <span className="bg-[#E6EEF0] border border-[#DCE4EA] text-[#3D4A5F] text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">
                         {useCases[currentIdx].badge}
                       </span>
                     </div>
@@ -443,12 +443,12 @@ export const WatchNexEagleAIWork = () => {
                     <div className="mt-5 space-y-4">
                       <div className="flex items-center gap-2">
                         <span className="flex h-2.5 w-2.5 rounded-full bg-brand-teal animate-pulse" />
-                        <h4 className="font-extrabold text-sm text-[#12203A]">
+                        <h4 className="font-extrabold text-sm text-[#0A1A2F]">
                           {useCases[currentIdx].inputHeader}
                         </h4>
                       </div>
                       
-                      <div className="bg-[#ECE8DF]/60 border border-[#D9D4CA] rounded-lg p-4 min-h-[140px] shadow-inner font-light text-[#2B3850] italic leading-relaxed text-sm sm:text-base">
+                      <div className="bg-[#E6EEF0]/60 border border-[#DCE4EA] rounded-lg p-4 min-h-[140px] shadow-inner font-light text-[#2B3850] italic leading-relaxed text-sm sm:text-base">
                         &quot;{typedText}
                         {isTyping && <span className="animate-pulse text-brand-teal font-bold ml-0.5">|</span>}&quot;
                       </div>
@@ -457,12 +457,12 @@ export const WatchNexEagleAIWork = () => {
 
                   <div>
                     {useCases[currentIdx].inputType === "speak" ? (
-                      <div className="pt-4 border-t border-[#E4DFD5] text-center">
+                      <div className="pt-4 border-t border-[#E2EAEE] text-center">
                         <span className="text-[#8A93A3] text-[10px] font-bold uppercase tracking-wider">Audio Feed</span>
                         <WaveformAnimation active={isTyping} />
                       </div>
                     ) : (
-                      <div className="pt-4 border-t border-[#E4DFD5] text-center">
+                      <div className="pt-4 border-t border-[#E2EAEE] text-center">
                         <span className="text-[#8A93A3] text-[10px] font-bold uppercase tracking-wider">Contextual Feed</span>
                         <div className="flex items-center justify-center gap-1.5 mt-2 text-xs font-semibold text-[#5A6578]">
                           <Activity className="w-4 h-4 text-brand-sky animate-pulse" />
@@ -523,7 +523,7 @@ export const WatchNexEagleAIWork = () => {
                 </div>
 
                 {/* RIGHT PANEL - OUTPUT */}
-                <div className="md:col-span-4 rounded-3xl bg-white border border-[#D9D4CA] p-6 flex flex-col justify-between h-[440px] relative overflow-hidden">
+                <div className="md:col-span-4 rounded-3xl bg-white border border-[#DCE4EA] p-6 flex flex-col justify-between h-[440px] relative overflow-hidden">
                   
                   {/* Glowing background behind output once loaded */}
                   <AnimatePresence>
@@ -539,9 +539,9 @@ export const WatchNexEagleAIWork = () => {
                   </AnimatePresence>
 
                   <div className="z-10 w-full">
-                    <div className="flex justify-between items-center border-b border-[#E4DFD5] pb-3">
+                    <div className="flex justify-between items-center border-b border-[#E2EAEE] pb-3">
                       <span className="text-[#8A93A3] text-[10px] font-bold uppercase tracking-wider">Right Panel</span>
-                      <span className="bg-[#ECE8DF] border border-emerald-100 text-emerald-700 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+                      <span className="bg-[#E6EEF0] border border-emerald-100 text-emerald-700 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" /> Output Generated
                       </span>
                     </div>
@@ -556,7 +556,7 @@ export const WatchNexEagleAIWork = () => {
                             exit={{ opacity: 0, y: -10 }}
                             transition={{ duration: 0.4 }}
                           >
-                            <h3 className="font-extrabold text-sm sm:text-base text-slate-900 border-b border-[#E4DFD5] pb-2 mb-3">
+                            <h3 className="font-extrabold text-sm sm:text-base text-slate-900 border-b border-[#E2EAEE] pb-2 mb-3">
                               {useCases[currentIdx].outputHeader}
                             </h3>
                             {useCases[currentIdx].outputContent}
@@ -574,7 +574,7 @@ export const WatchNexEagleAIWork = () => {
                     </div>
                   </div>
 
-                  <div className="z-10 pt-4 border-t border-[#E4DFD5] text-center">
+                  <div className="z-10 pt-4 border-t border-[#E2EAEE] text-center">
                     <span className="text-[#8A93A3] text-[10px] font-bold uppercase tracking-wider">System Output Sheet</span>
                   </div>
                 </div>
@@ -610,7 +610,7 @@ export const WatchNexEagleAIWork = () => {
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.8, delay: 1.4, ease: "easeOut" }}
-                      className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight text-transparent bg-clip-text bg-[#ECE8DF]"
+                      className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight text-transparent bg-clip-text bg-[#E6EEF0]"
                     >
                       It Works Inside Your Workflow.
                     </motion.h2>
@@ -646,7 +646,7 @@ export const WatchNexEagleAIWork = () => {
                   >
                     <Link 
                       href="/contact"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-white hover:bg-[#ECE8DF] text-slate-955 font-bold text-sm sm:text-base transition-all duration-300 group hover:-translate-y-0.5"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-white hover:bg-[#E6EEF0] text-slate-955 font-bold text-sm sm:text-base transition-all duration-300 group hover:-translate-y-0.5"
                     >
                       <span>See NexEagle AI In Action</span>
                       <ArrowRight className="w-5 h-5 text-slate-950 group-hover:translate-x-1 transition-transform" />

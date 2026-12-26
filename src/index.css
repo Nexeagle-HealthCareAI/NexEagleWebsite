@@ -10,10 +10,10 @@
   :root {
     /* Typography */
     /* Direction B (Dec 2026): Newsreader headings, IBM Plex Sans text, Plex Mono for figures and labels. */
-    --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-display: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter Variable', 'Inter', 'IBM Plex Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Instrument Sans Variable', 'Instrument Sans', 'Inter Variable', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
-    --heading-weight: 500;
+    --heading-weight: 600;
     --body-weight: 400;
     --tracking-tight: -0.02em;
     --tracking-loose: 0.08em;
@@ -36,7 +36,7 @@
     --neutral-900: 222 47% 11%;
 
     /* System tokens consumed by Tailwind */
-    --background: 43 24% 95%;
+    --background: 165 22% 96%;
     --foreground: var(--neutral-900);
 
     --card: 0 0% 100%;
@@ -184,7 +184,7 @@
     font-family: var(--font-sans);
     font-weight: var(--body-weight);
     line-height: 1.65;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     color: hsl(var(--text-body));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -194,13 +194,13 @@
 
   .main-site-wrapper {
     min-height: 100vh;
-    padding-top: 4.5rem;
-    background-color: #F5F3EE;
+    padding-top: 5rem;
+    background-color: #F3F7F6;
   }
 
 
   /* The notice bar (CMS → Site content) sits inside the fixed header, above the menu. */
-  .main-site-wrapper.has-notice { padding-top: 6.75rem; }
+  .main-site-wrapper.has-notice { padding-top: 7.25rem; }
 
   h1,
   h2,

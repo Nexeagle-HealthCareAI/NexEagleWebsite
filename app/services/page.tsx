@@ -147,18 +147,18 @@ export default function ServicesPage() {
 
       <section className="pb-20 pt-4 sm:pb-28" aria-labelledby="svc-title">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-          <h2 id="svc-title" className="max-w-2xl font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#12203A] sm:text-5xl">What we can do for you</h2>
+          <h2 id="svc-title" className="max-w-2xl font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#0A1A2F] sm:text-5xl">What we can do for you</h2>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map(({ Icon, name, line, items }, i) => (
-              <Reveal as="li" key={name} delay={(i % 3) * 0.06} className="spot-host border-t border-[#12203A] pt-6 transition-[border-color,box-shadow] hover:border-[#0E7A70]/60">
-                <span className="grid h-11 w-11 place-items-center rounded-md border border-[#D9D4CA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
-                <h3 className="mt-5 font-display text-xl font-medium text-[#12203A]">{name}</h3>
+              <Reveal as="li" key={name} delay={(i % 3) * 0.06} className="spot-host border-t border-[#0A1A2F] pt-6 transition-[border-color,box-shadow] hover:border-[#0E7A70]/60">
+                <span className="grid h-11 w-11 place-items-center rounded-md border border-[#DCE4EA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
+                <h3 className="mt-5 font-display text-xl font-medium text-[#0A1A2F]">{name}</h3>
                 <p className="mt-1 text-[#3D4A5F]">{line}</p>
                 <ul className="mt-4 space-y-2">
                   {items.map((it) => (
-                    <li key={it} className="flex items-start gap-2.5 text-sm text-[#12203A]">
+                    <li key={it} className="flex items-start gap-2.5 text-sm text-[#0A1A2F]">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0E7A70]" strokeWidth={3} />
-                      <span className="text-[#12203A]">{it}</span>
+                      <span className="text-[#0A1A2F]">{it}</span>
                     </li>
                   ))}
                 </ul>
@@ -168,7 +168,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-[#12203A] py-20 text-white sm:py-28" aria-labelledby="proof-title">
+      <section className="bg-[#0A1A2F] py-20 text-white sm:py-28" aria-labelledby="proof-title">
         <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-5">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#7FD1C7]">Our own work</p>
@@ -193,12 +193,12 @@ export default function ServicesPage() {
 
       <section className="py-20 sm:py-28" aria-labelledby="proc-title">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-          <h2 id="proc-title" className="font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#12203A] sm:text-5xl">How a project runs</h2>
+          <h2 id="proc-title" className="font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#0A1A2F] sm:text-5xl">How a project runs</h2>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.06} className="border-t-2 border-[#0E7A70] pt-5">
                 <span className="font-display text-sm font-medium text-[#0E7A70]">0{i + 1}</span>
-                <h3 className="mt-2 font-display text-xl font-medium text-[#12203A]">{s.title}</h3>
+                <h3 className="mt-2 font-display text-xl font-medium text-[#0A1A2F]">{s.title}</h3>
                 <p className="mt-1.5 leading-relaxed text-[#3D4A5F]">{s.body}</p>
               </Reveal>
             ))}

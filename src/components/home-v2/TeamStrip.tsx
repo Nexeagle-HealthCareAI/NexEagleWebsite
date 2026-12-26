@@ -14,13 +14,13 @@ export default function TeamStrip() {
     <section className="bg-white py-20 sm:py-24" aria-labelledby="team-title">
       <div className="mx-auto grid max-w-[1280px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-4">
-          <h2 id="team-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#12203A] sm:text-5xl">
+          <h2 id="team-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0A1A2F] sm:text-5xl">
             Built by doctors and engineers, together
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#3D4A5F]">
             A surgeon on the founding team checks every clinical workflow. The software runs every day in hospitals in Kishanganj and Purnea, and what we learn there goes straight back into the product.
           </p>
-          <Link href="/team" className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#C9C2B4] px-6 font-medium text-[#12203A] transition-colors hover:border-[#12203A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]">
+          <Link href="/team" className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#C6D2DB] px-6 font-medium text-[#0A1A2F] transition-colors hover:border-[#0A1A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]">
             Meet the whole team
           </Link>
         </div>
@@ -36,7 +36,7 @@ export default function TeamStrip() {
                   </span>
                 )}
               </div>
-              <p className="mt-3 font-display font-semibold leading-tight text-[#12203A]">{p.name}</p>
+              <p className="mt-3 font-display font-semibold leading-tight text-[#0A1A2F]">{p.name}</p>
               <p className="mt-0.5 text-sm text-[#0E7A70]">{p.role}</p>
               <p className="mt-1 text-sm leading-snug text-[#5A6578]">{p.cred}</p>
             </li>

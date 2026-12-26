@@ -13,7 +13,7 @@ const config: Config = {
 				mono: ['var(--font-mono)'],
 			},
 			// Direction B: square, quiet corners everywhere (buttons 4px, boxes up to 8px).
-			borderRadius: { xl: '6px', '2xl': '8px', '3xl': '10px' },
+			borderRadius: { xl: '14px', '2xl': '20px', '3xl': '28px' },
 			colors: {
 				border: 'hsl(var(--border))',
 				background: 'hsl(var(--background))',

@@ -118,7 +118,7 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
         {showHeader && (
           <div className="text-center space-y-6 mb-16">
             <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Meet the <span className="text-transparent bg-clip-text bg-[#ECE8DF]">NexEaglians.</span>
+              Meet the <span className="text-transparent bg-clip-text bg-[#E6EEF0]">NexEaglians.</span>
             </h2>
             
             <p className="text-lg md:text-xl text-[#3D4A5F] max-w-3xl mx-auto leading-relaxed font-light">
@@ -129,14 +129,14 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
 
         {/* Filters bar */}
         {showHeader && (
-          <div className="flex flex-wrap justify-center gap-2.5 mb-16 max-w-2xl mx-auto bg-[#ECE8DF] p-1.5 rounded-full border border-[#D9D4CA]">
+          <div className="flex flex-wrap justify-center gap-2.5 mb-16 max-w-2xl mx-auto bg-[#E6EEF0] p-1.5 rounded-full border border-[#DCE4EA]">
             {filters.map((filter) => (
               <button
                 key={filter.value}
                 onClick={() => setActiveFilter(filter.value)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
                   activeFilter === filter.value
-                    ? "bg-white text-slate-900 border border-[#D9D4CA]"
+                    ? "bg-white text-slate-900 border border-[#DCE4EA]"
                     : "text-[#5A6578] hover:text-slate-900"
                 }`}
               >
@@ -151,11 +151,11 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
           {filteredMembers.map((person, index) => (
             <div 
               key={index}
-              className="group relative p-8 rounded-3xl bg-white border border-[#D9D4CA] hover:border-brand-teal/40 transition-all duration-300 flex flex-col justify-between"
+              className="group relative p-8 rounded-3xl bg-white border border-[#DCE4EA] hover:border-brand-teal/40 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 {/* Image / Initial Avatar */}
-                <div className="relative w-28 h-28 rounded-lg overflow-hidden bg-[#ECE8DF] mb-6 mx-auto border border-[#D9D4CA] shadow-xs flex items-center justify-center">
+                <div className="relative w-28 h-28 rounded-lg overflow-hidden bg-[#E6EEF0] mb-6 mx-auto border border-[#DCE4EA] shadow-xs flex items-center justify-center">
                   {person.image ? (
                     <img
                       src={person.image}
@@ -166,7 +166,7 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
                       decoding="async"
                     />
                   ) : (
-                    <div className="w-full h-full bg-[#ECE8DF] flex items-center justify-center text-3xl font-extrabold text-brand-teal relative group-hover:scale-105 transition-transform duration-500">
+                    <div className="w-full h-full bg-[#E6EEF0] flex items-center justify-center text-3xl font-extrabold text-brand-teal relative group-hover:scale-105 transition-transform duration-500">
                       <div className="absolute inset-0.5 rounded-lg bg-white flex items-center justify-center">
                         {getInitials(person.name)}
                       </div>
@@ -200,7 +200,7 @@ const TeamSection = ({ defaultFilter = "All", showHeader = true }: TeamSectionPr
 
               {/* Card Footer: Social Actions */}
               {person.linkedin && (
-                <div className="mt-6 pt-5 border-t border-[#E4DFD5] flex items-center justify-center">
+                <div className="mt-6 pt-5 border-t border-[#E2EAEE] flex items-center justify-center">
                   <a 
                     href={person.linkedin}
                     target="_blank"

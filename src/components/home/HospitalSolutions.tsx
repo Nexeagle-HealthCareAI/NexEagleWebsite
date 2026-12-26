@@ -155,9 +155,9 @@ const HospitalSolutions = () => {
         "Directly updates patient history and inventory stocks"
       ],
       preview: (
-        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative overflow-hidden select-none animate-[fadeIn_0.3s_ease-out]">
+        <div className="bg-[#E6EEF0] rounded-lg border border-[#DCE4EA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative overflow-hidden select-none animate-[fadeIn_0.3s_ease-out]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-teal/5 rounded-full blur-[40px] pointer-events-none"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-[#D9D4CA]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4EA]">
             <div className="flex items-center gap-2">
               <span className={`w-2.5 h-2.5 rounded-full ${scribeState === "listening" ? "bg-red-500 animate-ping" : "bg-brand-teal"}`} />
               <span className="text-slate-900 font-bold">NexEagle AI Voice Scribe</span>
@@ -180,7 +180,7 @@ const HospitalSolutions = () => {
 
             {(scribeState === "listening" || scribeState === "compiling") && (
               <div className="space-y-4">
-                <div className="bg-white p-3.5 rounded-md border border-[#D9D4CA] flex items-center justify-between shadow-xs">
+                <div className="bg-white p-3.5 rounded-md border border-[#DCE4EA] flex items-center justify-between shadow-xs">
                   <span className="text-[#3D4A5F] font-mono text-[11px] leading-relaxed">{scribeText}</span>
                   {scribeState === "listening" && (
                     <div className="flex gap-1 items-end h-4 pb-0.5 shrink-0">
@@ -197,20 +197,20 @@ const HospitalSolutions = () => {
 
             {scribeState === "ready" && (
               <div className="space-y-3 animate-[fadeIn_0.4s_ease-out_forwards]">
-                <div className="bg-[#ECE8DF] p-2.5 rounded-lg border border-emerald-100 text-[10px] text-emerald-700 flex items-start gap-2">
+                <div className="bg-[#E6EEF0] p-2.5 rounded-lg border border-emerald-100 text-[10px] text-emerald-700 flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
                   <span>EMR parsed & auto-linked with Pharmacy inventory.</span>
                 </div>
-                <div className="bg-white p-3 rounded-lg border border-[#D9D4CA] space-y-2 shadow-xs">
-                  <div className="flex justify-between border-b border-[#E4DFD5] pb-1 text-[9px] text-[#8A93A3] font-bold uppercase">
+                <div className="bg-white p-3 rounded-lg border border-[#DCE4EA] space-y-2 shadow-xs">
+                  <div className="flex justify-between border-b border-[#E2EAEE] pb-1 text-[9px] text-[#8A93A3] font-bold uppercase">
                     <span>Rx Medication</span>
                     <span>Dosage</span>
                   </div>
-                  <div className="flex justify-between text-[11px] text-[#12203A] font-medium">
+                  <div className="flex justify-between text-[11px] text-[#0A1A2F] font-medium">
                     <span>Paracetamol 650mg</span>
                     <span>TDS (After Meal)</span>
                   </div>
-                  <div className="flex justify-between text-[11px] text-[#12203A] font-medium">
+                  <div className="flex justify-between text-[11px] text-[#0A1A2F] font-medium">
                     <span>Amoxicillin 500mg</span>
                     <span>BD (5 Days)</span>
                   </div>
@@ -225,7 +225,7 @@ const HospitalSolutions = () => {
             )}
           </div>
           
-          <div className="text-[9px] text-brand-teal font-bold text-center border-t border-[#D9D4CA] pt-2.5">
+          <div className="text-[9px] text-brand-teal font-bold text-center border-t border-[#DCE4EA] pt-2.5">
             SECURE • INDIA-HOSTED DIGITAL EMR
           </div>
         </div>
@@ -246,9 +246,9 @@ const HospitalSolutions = () => {
         "Unified records for cross-department doctor reference"
       ],
       preview: (
-        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
+        <div className="bg-[#E6EEF0] rounded-lg border border-[#DCE4EA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-sky/5 rounded-full blur-[40px] pointer-events-none"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-[#D9D4CA]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4EA]">
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4 text-brand-sky" />
               <span className="text-slate-900 font-bold">Unified Patient Portal</span>
@@ -264,7 +264,7 @@ const HospitalSolutions = () => {
                 className={`flex-1 py-1 rounded-lg border text-[10px] font-bold uppercase transition-all duration-355 ${
                   patientTab === tab 
                     ? "bg-brand-sky text-slate-950 border-brand-sky" 
-                    : "bg-white border-[#D9D4CA] text-[#5A6578] hover:text-[#12203A]"
+                    : "bg-white border-[#DCE4EA] text-[#5A6578] hover:text-[#0A1A2F]"
                 }`}
               >
                 {tab}
@@ -276,22 +276,22 @@ const HospitalSolutions = () => {
             {patientTab === "vitals" && (
               <div className="space-y-3 py-1 animate-[fadeIn_0.3s_ease-out_forwards]">
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="bg-white p-2.5 rounded-lg border border-[#D9D4CA] text-center shadow-xs">
+                  <div className="bg-white p-2.5 rounded-lg border border-[#DCE4EA] text-center shadow-xs">
                     <span className="text-[9px] text-[#8A93A3] font-semibold block">Heart Rate</span>
                     <p className="text-emerald-600 text-base font-black mt-1 flex items-center justify-center gap-0.5">
                       <Activity className="w-3.5 h-3.5 animate-pulse" /> {heartRate}
                     </p>
                   </div>
-                  <div className="bg-white p-2.5 rounded-lg border border-[#D9D4CA] text-center shadow-xs">
+                  <div className="bg-white p-2.5 rounded-lg border border-[#DCE4EA] text-center shadow-xs">
                     <span className="text-[9px] text-[#8A93A3] font-semibold block">Blood Press</span>
-                    <p className="text-[#12203A] text-base font-black mt-1">120/80</p>
+                    <p className="text-[#0A1A2F] text-base font-black mt-1">120/80</p>
                   </div>
-                  <div className="bg-white p-2.5 rounded-lg border border-[#D9D4CA] text-center shadow-xs">
+                  <div className="bg-white p-2.5 rounded-lg border border-[#DCE4EA] text-center shadow-xs">
                     <span className="text-[9px] text-[#8A93A3] font-semibold block">SpO2</span>
-                    <p className="text-[#12203A] text-base font-black mt-1">98%</p>
+                    <p className="text-[#0A1A2F] text-base font-black mt-1">98%</p>
                   </div>
                 </div>
-                <div className="h-10 bg-white rounded-lg border border-[#D9D4CA] overflow-hidden relative shadow-xs">
+                <div className="h-10 bg-white rounded-lg border border-[#DCE4EA] overflow-hidden relative shadow-xs">
                   <svg className="w-full h-full stroke-brand-sky stroke-2 fill-none" viewBox="0 0 100 20">
                     <path d="M 0 10 L 20 10 L 25 2 L 30 18 L 35 10 L 55 10 L 60 2 L 65 18 L 70 10 L 100 10" />
                   </svg>
@@ -301,15 +301,15 @@ const HospitalSolutions = () => {
 
             {patientTab === "labs" && (
               <div className="space-y-2 py-1 animate-[fadeIn_0.3s_ease-out_forwards] text-[10px]">
-                <div className="bg-white p-2 rounded-lg border border-[#D9D4CA] flex justify-between shadow-xs">
+                <div className="bg-white p-2 rounded-lg border border-[#DCE4EA] flex justify-between shadow-xs">
                   <span className="text-[#5A6578]">HbA1c (Diabetes)</span>
                   <span className="text-amber-600 font-bold">6.2% (Pre-diabetic)</span>
                 </div>
-                <div className="bg-white p-2 rounded-lg border border-[#D9D4CA] flex justify-between shadow-xs">
+                <div className="bg-white p-2 rounded-lg border border-[#DCE4EA] flex justify-between shadow-xs">
                   <span className="text-[#5A6578]">Total Cholesterol</span>
                   <span className="text-emerald-600 font-bold">172 mg/dL (Normal)</span>
                 </div>
-                <div className="bg-white p-2 rounded-lg border border-[#D9D4CA] flex justify-between shadow-xs">
+                <div className="bg-white p-2 rounded-lg border border-[#DCE4EA] flex justify-between shadow-xs">
                   <span className="text-[#5A6578]">CBC Panel</span>
                   <span className="text-emerald-600 font-bold">Delivered</span>
                 </div>
@@ -318,11 +318,11 @@ const HospitalSolutions = () => {
 
             {patientTab === "meds" && (
               <div className="space-y-2 py-1 animate-[fadeIn_0.3s_ease-out_forwards] text-[10px]">
-                <div className="bg-white p-2 rounded border border-[#D9D4CA] flex justify-between text-[#12203A] font-medium shadow-xs">
+                <div className="bg-white p-2 rounded border border-[#DCE4EA] flex justify-between text-[#0A1A2F] font-medium shadow-xs">
                   <span>Tab. Telmisartan 40mg</span>
                   <span className="text-[#8A93A3]">1 OD (Morning)</span>
                 </div>
-                <div className="bg-white p-2 rounded border border-[#D9D4CA] flex justify-between text-[#12203A] font-medium shadow-xs">
+                <div className="bg-white p-2 rounded border border-[#DCE4EA] flex justify-between text-[#0A1A2F] font-medium shadow-xs">
                   <span>Tab. Metformin 500mg</span>
                   <span className="text-[#8A93A3]">1 BD (After Meal)</span>
                 </div>
@@ -330,7 +330,7 @@ const HospitalSolutions = () => {
             )}
           </div>
 
-          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#D9D4CA] pt-2.5">
+          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#DCE4EA] pt-2.5">
             PATIENT PORTAL • SYNCED WITH NABH EHR TIMELINE
           </div>
         </div>
@@ -351,9 +351,9 @@ const HospitalSolutions = () => {
         "Integrated nursing checklists and doctor round logging"
       ],
       preview: (
-        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
+        <div className="bg-[#E6EEF0] rounded-lg border border-[#DCE4EA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-iris/5 rounded-full blur-[40px] pointer-events-none"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-[#D9D4CA]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4EA]">
             <div className="flex items-center gap-2">
               <Bed className="w-4 h-4 text-brand-iris" />
               <span className="text-slate-900 font-bold">IPD Occupancy Map</span>
@@ -372,8 +372,8 @@ const HospitalSolutions = () => {
                   onClick={() => handleBedClick(bed.id)}
                   className={`p-2 rounded-lg border text-center transition-all shadow-xs ${
                     bed.occupied
-                      ? "bg-[#ECE8DF] border-rose-200 text-rose-700 hover:bg-[#ECE8DF]"
-                      : "bg-[#ECE8DF] border-emerald-250 text-emerald-700 hover:bg-[#ECE8DF]"
+                      ? "bg-[#E6EEF0] border-rose-200 text-rose-700 hover:bg-[#E6EEF0]"
+                      : "bg-[#E6EEF0] border-emerald-250 text-emerald-700 hover:bg-[#E6EEF0]"
                   }`}
                 >
                   <p className="text-[9px] font-bold">{bed.id}</p>
@@ -393,7 +393,7 @@ const HospitalSolutions = () => {
             )}
           </div>
 
-          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#D9D4CA] pt-2">
+          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#DCE4EA] pt-2">
             INTEGRATED WARD STATUS • NURSING DASHBOARD OVERVIEW
           </div>
         </div>
@@ -414,9 +414,9 @@ const HospitalSolutions = () => {
         "Directly calculates average wait-times per clinic department"
       ],
       preview: (
-        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
+        <div className="bg-[#E6EEF0] rounded-lg border border-[#DCE4EA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-teal/5 rounded-full blur-[40px] pointer-events-none"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-[#D9D4CA]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4EA]">
             <div className="flex items-center gap-2">
               <Stethoscope className="w-4 h-4 text-brand-teal" />
               <span className="text-slate-900 font-bold">OPD Live Queue Board</span>
@@ -436,7 +436,7 @@ const HospitalSolutions = () => {
             <div className="space-y-1.5">
               <span className="text-[9px] text-[#8A93A3] uppercase tracking-wider font-bold">Waitlist Queue</span>
               {opdQueue.slice(0, 2).map((item, index) => (
-                <div key={index} className="flex justify-between items-center bg-white p-2 rounded-lg border border-[#D9D4CA] text-[10px] shadow-xs">
+                <div key={index} className="flex justify-between items-center bg-white p-2 rounded-lg border border-[#DCE4EA] text-[10px] shadow-xs">
                   <span className="text-[#2B3850]">Token #{item.token} - {item.patient}</span>
                   <span className="text-[#8A93A3]">Est. {6 + index * 8} mins</span>
                 </div>
@@ -454,7 +454,7 @@ const HospitalSolutions = () => {
             </div>
           </div>
 
-          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#D9D4CA] pt-2">
+          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#DCE4EA] pt-2">
             PATIENT FLOW STABILIZATION • ZERO CLINIC WAIT PROTOCOL
           </div>
         </div>
@@ -475,9 +475,9 @@ const HospitalSolutions = () => {
         "Saves pharmaceutical inventory overheads via JIT triggers"
       ],
       preview: (
-        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
+        <div className="bg-[#E6EEF0] rounded-lg border border-[#DCE4EA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-sky/5 rounded-full blur-[40px] pointer-events-none"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-[#D9D4CA]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4EA]">
             <div className="flex items-center gap-2">
               <Pill className="w-4 h-4 text-brand-sky" />
               <span className="text-slate-900 font-bold">Pharmacy Inventory</span>
@@ -486,7 +486,7 @@ const HospitalSolutions = () => {
           </div>
 
           <div className="my-3 space-y-3 font-sans">
-            <div className="bg-white p-3 rounded-md border border-[#D9D4CA] space-y-2 shadow-xs">
+            <div className="bg-white p-3 rounded-md border border-[#DCE4EA] space-y-2 shadow-xs">
               <div className="flex justify-between items-center text-[10px] text-slate-550">
                 <span>Active Drug: Amoxicillin 500mg</span>
                 <span className={amoxStock <= 30 ? "text-rose-600 font-bold" : "text-emerald-600 font-bold"}>
@@ -515,7 +515,7 @@ const HospitalSolutions = () => {
 
             <div className="h-10 flex items-center justify-center">
               {isAutoPoTriggered ? (
-                <div className="w-full bg-[#ECE8DF] border border-rose-200 p-2 rounded-lg flex items-center gap-2 text-rose-700 text-[9px] animate-[fadeIn_0.3s_ease-out_forwards] shadow-xs">
+                <div className="w-full bg-[#E6EEF0] border border-rose-200 p-2 rounded-lg flex items-center gap-2 text-rose-700 text-[9px] animate-[fadeIn_0.3s_ease-out_forwards] shadow-xs">
                   <AlertTriangle className="w-3.5 h-3.5 shrink-0 animate-bounce text-rose-500" />
                   <span>Low Stock! Auto-PO sent to distributor for 500 units.</span>
                 </div>
@@ -525,7 +525,7 @@ const HospitalSolutions = () => {
             </div>
           </div>
 
-          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#D9D4CA] pt-2">
+          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#DCE4EA] pt-2">
             AUTONOMOUS PURCHASE ORDER GENERATION SYSTEM
           </div>
         </div>
@@ -546,9 +546,9 @@ const HospitalSolutions = () => {
         "Reports auto-dispatched directly to patients via SMS & WhatsApp"
       ],
       preview: (
-        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
+        <div className="bg-[#E6EEF0] rounded-lg border border-[#DCE4EA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-iris/5 rounded-full blur-[40px] pointer-events-none"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-[#D9D4CA]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4EA]">
             <div className="flex items-center gap-2">
               <FlaskConical className="w-4 h-4 text-brand-iris" />
               <span className="text-slate-900 font-bold">1Lab Laboratory Info System</span>
@@ -559,7 +559,7 @@ const HospitalSolutions = () => {
           <div className="my-3 flex-1 flex flex-col justify-center min-h-[140px]">
             {labState === "idle" && (
               <div className="text-center py-4 space-y-3 font-sans">
-                <div className="w-16 h-16 border border-dashed border-[#C9C2B4] rounded-md flex items-center justify-center mx-auto text-[#8A93A3] bg-white shadow-xs font-bold text-[10px]">
+                <div className="w-16 h-16 border border-dashed border-[#C6D2DB] rounded-md flex items-center justify-center mx-auto text-[#8A93A3] bg-white shadow-xs font-bold text-[10px]">
                   CBC / LFT
                 </div>
                 <button
@@ -583,13 +583,13 @@ const HospitalSolutions = () => {
 
             {labState === "ready" && (
               <div className="space-y-2 py-1 animate-[fadeIn_0.3s_ease-out_forwards] font-sans">
-                <div className="bg-[#ECE8DF] border border-emerald-100 p-2 rounded-lg text-emerald-700 text-[10px] flex items-center gap-2 shadow-xs">
+                <div className="bg-[#E6EEF0] border border-emerald-100 p-2 rounded-lg text-emerald-700 text-[10px] flex items-center gap-2 shadow-xs">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <span>Sample processed. Results uploaded to EMR.</span>
                 </div>
-                <div className="bg-white p-2.5 rounded-lg border border-[#D9D4CA] font-mono text-[9px] space-y-1 shadow-xs">
-                  <div className="flex justify-between"><span className="text-[#8A93A3]">Hemoglobin:</span><span className="text-[#12203A] font-bold">14.2 g/dL (Normal)</span></div>
-                  <div className="flex justify-between"><span className="text-[#8A93A3]">WBC Count:</span><span className="text-[#12203A] font-bold">6,500 /cumm</span></div>
+                <div className="bg-white p-2.5 rounded-lg border border-[#DCE4EA] font-mono text-[9px] space-y-1 shadow-xs">
+                  <div className="flex justify-between"><span className="text-[#8A93A3]">Hemoglobin:</span><span className="text-[#0A1A2F] font-bold">14.2 g/dL (Normal)</span></div>
+                  <div className="flex justify-between"><span className="text-[#8A93A3]">WBC Count:</span><span className="text-[#0A1A2F] font-bold">6,500 /cumm</span></div>
                   <div className="flex justify-between"><span className="text-[#8A93A3]">Status:</span><span className="text-emerald-600 font-bold">Approved</span></div>
                 </div>
                 <button
@@ -602,7 +602,7 @@ const HospitalSolutions = () => {
             )}
           </div>
 
-          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#D9D4CA] pt-2">
+          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#DCE4EA] pt-2">
             BIDIRECTIONAL LIS INTEGRATION
           </div>
         </div>
@@ -623,9 +623,9 @@ const HospitalSolutions = () => {
         "Direct EMR routing allows diagnostic access inside OPD consults"
       ],
       preview: (
-        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
+        <div className="bg-[#E6EEF0] rounded-lg border border-[#DCE4EA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-sky/5 rounded-full blur-[40px] pointer-events-none"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-[#D9D4CA]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4EA]">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-brand-sky" />
               <span className="text-slate-900 font-bold">1Rad Cloud PACS Viewer</span>
@@ -636,7 +636,7 @@ const HospitalSolutions = () => {
           <div className="my-3 flex-1 flex flex-col justify-center min-h-[140px]">
             {scanState === "idle" && (
               <div className="text-center py-4 space-y-3 font-sans">
-                <div className="w-16 h-16 border border-dashed border-[#C9C2B4] rounded-md flex items-center justify-center mx-auto text-[#8A93A3] bg-white shadow-xs font-bold text-[10px]">
+                <div className="w-16 h-16 border border-dashed border-[#C6D2DB] rounded-md flex items-center justify-center mx-auto text-[#8A93A3] bg-white shadow-xs font-bold text-[10px]">
                   CT / X-RAY
                 </div>
                 <button
@@ -660,13 +660,13 @@ const HospitalSolutions = () => {
 
             {scanState === "done" && (
               <div className="space-y-2 py-1 animate-[fadeIn_0.3s_ease-out_forwards] font-sans">
-                <div className="bg-[#ECE8DF] border border-emerald-100 p-2 rounded-lg text-emerald-700 text-[10px] flex items-center gap-2 shadow-xs">
+                <div className="bg-[#E6EEF0] border border-emerald-100 p-2 rounded-lg text-emerald-700 text-[10px] flex items-center gap-2 shadow-xs">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <span>PACS scanned. AI draft generated.</span>
                 </div>
-                <div className="bg-white p-2.5 rounded-lg border border-[#D9D4CA] font-mono text-[9px] space-y-1 shadow-xs">
-                  <div className="flex justify-between"><span className="text-[#8A93A3]">Lungs:</span><span className="text-[#12203A] font-bold">Clear (Infection 0%)</span></div>
-                  <div className="flex justify-between"><span className="text-[#8A93A3]">Cardiomegaly:</span><span className="text-[#12203A] font-bold">Negative</span></div>
+                <div className="bg-white p-2.5 rounded-lg border border-[#DCE4EA] font-mono text-[9px] space-y-1 shadow-xs">
+                  <div className="flex justify-between"><span className="text-[#8A93A3]">Lungs:</span><span className="text-[#0A1A2F] font-bold">Clear (Infection 0%)</span></div>
+                  <div className="flex justify-between"><span className="text-[#8A93A3]">Cardiomegaly:</span><span className="text-[#0A1A2F] font-bold">Negative</span></div>
                   <div className="flex justify-between"><span className="text-[#8A93A3]">AI Confidence:</span><span className="text-brand-sky font-bold">99.8%</span></div>
                 </div>
                 <button
@@ -679,7 +679,7 @@ const HospitalSolutions = () => {
             )}
           </div>
 
-          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#D9D4CA] pt-2">
+          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#DCE4EA] pt-2">
             AI-DRIVEN CLOUD PACS IMAGING
           </div>
         </div>
@@ -700,9 +700,9 @@ const HospitalSolutions = () => {
         "Full transparent ledgers for patients and audits"
       ],
       preview: (
-        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
+        <div className="bg-[#E6EEF0] rounded-lg border border-[#DCE4EA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-teal/5 rounded-full blur-[40px] pointer-events-none"></div>
-          <div className="flex items-center justify-between pb-2 border-b border-[#D9D4CA]">
+          <div className="flex items-center justify-between pb-2 border-b border-[#DCE4EA]">
             <div className="flex items-center gap-2">
               <Receipt className="w-4 h-4 text-brand-teal" />
               <span className="text-slate-900 font-bold">TPA & Claims Ledger</span>
@@ -722,7 +722,7 @@ const HospitalSolutions = () => {
                 className={`flex-1 py-1 rounded text-[8px] font-black uppercase transition-all duration-200 border ${
                   billingType === type
                     ? "bg-brand-teal text-white border-brand-teal shadow-xs"
-                    : "bg-white border-[#D9D4CA] text-[#5A6578] hover:bg-[#ECE8DF]"
+                    : "bg-white border-[#DCE4EA] text-[#5A6578] hover:bg-[#E6EEF0]"
                 }`}
               >
                 {type === "others" ? "Others" : type + " Bill"}
@@ -732,28 +732,28 @@ const HospitalSolutions = () => {
 
           <div className="flex-1 flex flex-col justify-center min-h-[115px]">
             {billingType === "opd" && (
-              <div className="bg-white p-2 rounded-lg border border-[#D9D4CA] font-mono text-[9px] space-y-1 shadow-xs animate-[fadeIn_0.2s_ease-out]">
-                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">OPD Consultation Fee:</span><span className="text-[#12203A]">₹600.00</span></div>
-                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">ECG Diagnostic Test:</span><span className="text-[#12203A]">₹1,200.00</span></div>
-                <div className="flex justify-between text-slate-450 pb-1 border-b border-[#E4DFD5]"><span className="text-[#8A93A3]">Registration Fee:</span><span className="text-[#12203A]">₹100.00</span></div>
+              <div className="bg-white p-2 rounded-lg border border-[#DCE4EA] font-mono text-[9px] space-y-1 shadow-xs animate-[fadeIn_0.2s_ease-out]">
+                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">OPD Consultation Fee:</span><span className="text-[#0A1A2F]">₹600.00</span></div>
+                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">ECG Diagnostic Test:</span><span className="text-[#0A1A2F]">₹1,200.00</span></div>
+                <div className="flex justify-between text-slate-450 pb-1 border-b border-[#E2EAEE]"><span className="text-[#8A93A3]">Registration Fee:</span><span className="text-[#0A1A2F]">₹100.00</span></div>
                 <div className="flex justify-between pt-0.5 font-bold text-[10px]"><span className="text-[#3D4A5F]">Gross Total:</span><span className="text-slate-900">₹1,900.00</span></div>
               </div>
             )}
 
             {billingType === "ipd" && (
-              <div className="bg-white p-2 rounded-lg border border-[#D9D4CA] font-mono text-[9px] space-y-1 shadow-xs animate-[fadeIn_0.2s_ease-out]">
-                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">Deluxe Room Rent (2D):</span><span className="text-[#12203A]">₹12,000.00</span></div>
-                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">General Nursing Care:</span><span className="text-[#12203A]">₹2,500.00</span></div>
-                <div className="flex justify-between text-slate-450 pb-1 border-b border-[#E4DFD5]"><span className="text-[#8A93A3]">Surgeon & OT Charges:</span><span className="text-[#12203A]">₹45,000.00</span></div>
+              <div className="bg-white p-2 rounded-lg border border-[#DCE4EA] font-mono text-[9px] space-y-1 shadow-xs animate-[fadeIn_0.2s_ease-out]">
+                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">Deluxe Room Rent (2D):</span><span className="text-[#0A1A2F]">₹12,000.00</span></div>
+                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">General Nursing Care:</span><span className="text-[#0A1A2F]">₹2,500.00</span></div>
+                <div className="flex justify-between text-slate-450 pb-1 border-b border-[#E2EAEE]"><span className="text-[#8A93A3]">Surgeon & OT Charges:</span><span className="text-[#0A1A2F]">₹45,000.00</span></div>
                 <div className="flex justify-between pt-0.5 font-bold text-[10px]"><span className="text-[#3D4A5F]">Gross Total:</span><span className="text-slate-900">₹59,500.00</span></div>
               </div>
             )}
 
             {billingType === "others" && (
-              <div className="bg-white p-2 rounded-lg border border-[#D9D4CA] font-mono text-[9px] space-y-1 shadow-xs animate-[fadeIn_0.2s_ease-out]">
-                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">Pharmacy Medication:</span><span className="text-[#12203A]">₹1,450.00</span></div>
-                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">CBC Lab Panel:</span><span className="text-[#12203A]">₹450.00</span></div>
-                <div className="flex justify-between text-slate-450 pb-1 border-b border-[#E4DFD5]"><span className="text-[#8A93A3]">Chest X-Ray Scan:</span><span className="text-[#12203A]">₹1,200.00</span></div>
+              <div className="bg-white p-2 rounded-lg border border-[#DCE4EA] font-mono text-[9px] space-y-1 shadow-xs animate-[fadeIn_0.2s_ease-out]">
+                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">Pharmacy Medication:</span><span className="text-[#0A1A2F]">₹1,450.00</span></div>
+                <div className="flex justify-between text-slate-450"><span className="text-[#8A93A3]">CBC Lab Panel:</span><span className="text-[#0A1A2F]">₹450.00</span></div>
+                <div className="flex justify-between text-slate-450 pb-1 border-b border-[#E2EAEE]"><span className="text-[#8A93A3]">Chest X-Ray Scan:</span><span className="text-[#0A1A2F]">₹1,200.00</span></div>
                 <div className="flex justify-between pt-0.5 font-bold text-[10px]"><span className="text-[#3D4A5F]">Gross Total:</span><span className="text-slate-900">₹3,100.00</span></div>
               </div>
             )}
@@ -777,14 +777,14 @@ const HospitalSolutions = () => {
             )}
 
             {claimStatus === "approved" && (
-              <div className="w-full bg-[#ECE8DF] border border-emerald-100 p-2 rounded-lg flex items-center justify-center gap-2 text-emerald-700 text-[10px] animate-[fadeIn_0.3s_ease-out_forwards] shadow-xs">
+              <div className="w-full bg-[#E6EEF0] border border-emerald-100 p-2 rounded-lg flex items-center justify-center gap-2 text-emerald-700 text-[10px] animate-[fadeIn_0.3s_ease-out_forwards] shadow-xs">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 animate-bounce" />
                 <span className="font-bold">Pre-Auth Approved. Claims synchronized!</span>
               </div>
             )}
           </div>
 
-          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#D9D4CA] pt-2 font-sans font-bold">
+          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#DCE4EA] pt-2 font-sans font-bold">
             INTEGRATED WITH AYUSHMAN BHARAT NHCX PROTOCOL
           </div>
         </div>
@@ -805,9 +805,9 @@ const HospitalSolutions = () => {
         "Tracks department-wise drug margins and cost patterns"
       ],
       preview: (
-        <div className="bg-[#ECE8DF] rounded-lg border border-[#D9D4CA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
+        <div className="bg-[#E6EEF0] rounded-lg border border-[#DCE4EA] p-5 h-full flex flex-col justify-between font-sans text-xs text-[#2B3850] relative select-none animate-[fadeIn_0.3s_ease-out]">
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-iris/5 rounded-full blur-[40px] pointer-events-none"></div>
-          <div className="flex items-center justify-between pb-3 border-b border-[#D9D4CA]">
+          <div className="flex items-center justify-between pb-3 border-b border-[#DCE4EA]">
             <div className="flex items-center gap-2">
               <LayoutDashboard className="w-4 h-4 text-brand-iris" />
               <span className="text-slate-900 font-bold">Executive Analytics</span>
@@ -823,7 +823,7 @@ const HospitalSolutions = () => {
                 className={`flex-1 py-1 rounded text-[9px] font-bold uppercase transition-all duration-300 ${
                   analyticsMetric === item 
                     ? "bg-brand-iris text-slate-950 border-brand-iris" 
-                    : "bg-white border border-[#D9D4CA] text-[#5A6578] hover:text-[#12203A]"
+                    : "bg-white border border-[#DCE4EA] text-[#5A6578] hover:text-[#0A1A2F]"
                 }`}
               >
                 {item === "wait" ? "Wait Time" : item}
@@ -836,13 +836,13 @@ const HospitalSolutions = () => {
               <div className="space-y-2 animate-[fadeIn_0.3s_ease-out_forwards]">
                 <div className="flex justify-between items-center text-[10px]">
                   <span className="text-[#5A6578]">Daily Pharmacy Outflow</span>
-                  <span className="text-[#12203A] font-bold">₹1,42,850.00</span>
+                  <span className="text-[#0A1A2F] font-bold">₹1,42,850.00</span>
                 </div>
                 <div className="flex justify-between items-center text-[10px]">
                   <span className="text-[#5A6578]">IPD Core Collection</span>
-                  <span className="text-[#12203A] font-bold">₹4,20,500.00</span>
+                  <span className="text-[#0A1A2F] font-bold">₹4,20,500.00</span>
                 </div>
-                <div className="bg-white p-2 rounded border border-[#D9D4CA] text-[10px] flex justify-between items-center shadow-xs">
+                <div className="bg-white p-2 rounded border border-[#DCE4EA] text-[10px] flex justify-between items-center shadow-xs">
                   <span className="text-[#5A6578]">Total Net Revenue</span>
                   <span className="text-emerald-600 font-bold flex items-center gap-1"><TrendingUp className="w-3.5 h-3.5" /> +14.2%</span>
                 </div>
@@ -853,13 +853,13 @@ const HospitalSolutions = () => {
               <div className="space-y-2 animate-[fadeIn_0.3s_ease-out_forwards]">
                 <div className="flex justify-between items-center text-[10px]">
                   <span className="text-[#5A6578]">OPD Registrations</span>
-                  <span className="text-[#12203A] font-bold">184 Patients</span>
+                  <span className="text-[#0A1A2F] font-bold">184 Patients</span>
                 </div>
                 <div className="flex justify-between items-center text-[10px]">
                   <span className="text-[#5A6578]">IPD Admissions</span>
-                  <span className="text-[#12203A] font-bold">12 Patients</span>
+                  <span className="text-[#0A1A2F] font-bold">12 Patients</span>
                 </div>
-                <div className="bg-white p-2 rounded border border-[#D9D4CA] text-[10px] flex justify-between items-center shadow-xs">
+                <div className="bg-white p-2 rounded border border-[#DCE4EA] text-[10px] flex justify-between items-center shadow-xs">
                   <span className="text-[#5A6578]">Discharges Done</span>
                   <span className="text-brand-iris font-bold">9 Patients</span>
                 </div>
@@ -870,13 +870,13 @@ const HospitalSolutions = () => {
               <div className="space-y-2 animate-[fadeIn_0.3s_ease-out_forwards]">
                 <div className="flex justify-between items-center text-[10px]">
                   <span className="text-[#5A6578]">General OPD Queue</span>
-                  <span className="text-[#12203A] font-bold">12.4 minutes</span>
+                  <span className="text-[#0A1A2F] font-bold">12.4 minutes</span>
                 </div>
                 <div className="flex justify-between items-center text-[10px]">
                   <span className="text-[#5A6578]">Lab Diagnostic Results</span>
-                  <span className="text-[#12203A] font-bold">26.8 minutes</span>
+                  <span className="text-[#0A1A2F] font-bold">26.8 minutes</span>
                 </div>
-                <div className="bg-white p-2 rounded border border-[#D9D4CA] text-[10px] flex justify-between items-center shadow-xs">
+                <div className="bg-white p-2 rounded border border-[#DCE4EA] text-[10px] flex justify-between items-center shadow-xs">
                   <span className="text-[#5A6578]">TPA Claims Clearing</span>
                   <span className="text-emerald-600 font-bold">8.5 minutes</span>
                 </div>
@@ -884,7 +884,7 @@ const HospitalSolutions = () => {
             )}
           </div>
 
-          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#D9D4CA] pt-2">
+          <div className="text-[9px] text-[#8A93A3] text-center border-t border-[#DCE4EA] pt-2">
             DATA SYNCED WITH CLOUD ANALYTICS SERVER
           </div>
         </div>
@@ -940,7 +940,7 @@ const HospitalSolutions = () => {
           <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
             <h2 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">
               Powerful Features for<br />
-              <span className="text-transparent bg-clip-text bg-[#ECE8DF]">Modern Hospitals</span>
+              <span className="text-transparent bg-clip-text bg-[#E6EEF0]">Modern Hospitals</span>
             </h2>
             <p className="text-base text-[#3D4A5F] font-light max-w-2xl mx-auto">
               Auto-cycling slideshow cockpit. Click any department below or hover to pause and run manual simulations.
@@ -959,11 +959,11 @@ const HospitalSolutions = () => {
                     className={`flex flex-col items-center justify-between p-3.5 rounded-md border text-center transition-all duration-300 relative overflow-hidden h-[95px] select-none ${
                       isActive
                         ? "bg-white border-brand-teal -translate-y-1 text-slate-900"
-                        : "bg-white/60 hover:bg-white border-[#D9D4CA] text-[#5A6578] hover:text-[#12203A]"
+                        : "bg-white/60 hover:bg-white border-[#DCE4EA] text-[#5A6578] hover:text-[#0A1A2F]"
                     }`}
                   >
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                      isActive ? "bg-brand-teal/10 text-brand-teal" : "bg-[#ECE8DF] text-[#8A93A3]"
+                      isActive ? "bg-brand-teal/10 text-brand-teal" : "bg-[#E6EEF0] text-[#8A93A3]"
                     }`}>
                       {feature.icon}
                     </div>
@@ -973,7 +973,7 @@ const HospitalSolutions = () => {
 
                     {/* Mini Progress bar inside active tab card */}
                     {isActive && (
-                      <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#ECE8DF] overflow-hidden">
+                      <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#E6EEF0] overflow-hidden">
                         <div 
                           key={selectedIdx} // Force animation restart
                           className="h-full bg-brand-teal animate-progress"
@@ -994,7 +994,7 @@ const HospitalSolutions = () => {
 
           {/* Unified Display Cockpit Card (Below the tabs) */}
           <div className="max-w-6xl mx-auto">
-            <div className="bg-white/80 backdrop-blur-md border border-[#D9D4CA] rounded-3xl p-6 md:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch min-h-[460px]">
+            <div className="bg-white/80 backdrop-blur-md border border-[#DCE4EA] rounded-3xl p-6 md:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch min-h-[460px]">
               
               {/* Left Column: Feature Details */}
               <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
@@ -1029,7 +1029,7 @@ const HospitalSolutions = () => {
               </div>
 
               {/* Right Column: Live Interactive Simulation Playground Monitor */}
-              <div className="lg:col-span-7 flex flex-col justify-center bg-[#ECE8DF]/50 border border-[#D9D4CA] rounded-lg p-4 md:p-6 shadow-inner relative overflow-hidden select-none">
+              <div className="lg:col-span-7 flex flex-col justify-center bg-[#E6EEF0]/50 border border-[#DCE4EA] rounded-lg p-4 md:p-6 shadow-inner relative overflow-hidden select-none">
                 {/* Visual grid background inside monitor */}
                 <div className="absolute inset-0 bg-transparent bg-[size:14px_14px] pointer-events-none"></div>
                 
