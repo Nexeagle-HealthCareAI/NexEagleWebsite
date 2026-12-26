@@ -4,12 +4,19 @@ import type { Metadata } from "next";
 // "nexeagle.com"). Only text a person has applied there is public; drafts never are. Read on the server, cached for five
 // minutes, and if the CMS cannot be reached in four seconds the page keeps the title and description written in its code,
 // so the site never depends on the CMS being up.
-// Only the title and description are used here: this site's pages are laid out by hand, so an intro or questions
-// written in the CMS for nexeagle.com are not shown.
+// The title and description go into every page's metadata. The product and "For…" pages also show the intro, sections,
+// questions, a Hindi intro and related-page links in one block above their own questions (CmsPageExtras), with the
+// questions added to the page's FAQ structured data and the page's topics and other names to its WebPage or
+// SoftwareApplication node. Every other page is laid out by hand and uses only the title and description.
 
 const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || "https://cms-api.nexeagle.com").replace(/\/api\/v1\/?$/, "").replace(/\/+$/, "");
 
-export interface CmsPageText { path: string; title?: string | null; description?: string | null }
+export interface CmsFaq { q: string; a: string }
+export interface CmsPageText {
+  path: string; title?: string | null; description?: string | null; intro?: string | null; faq?: CmsFaq[];
+  sections?: { heading: string; body: string }[]; links?: { text: string; path: string }[]; introHi?: string | null;
+  about?: { about?: string[]; alternateNames?: string[] } | null;
+}
 
 type Fetcher = (url: string, init?: RequestInit & { next?: { revalidate?: number } }) => Promise<Response>;
 
@@ -77,4 +84,39 @@ export function markdownPath(path: string): string {
 /** Adds <link rel="alternate" type="text/markdown"> so readers and AI tools can find the page's plain-text copy. */
 export function withMarkdown(path: string, meta: Metadata): Metadata {
   return { ...meta, alternates: { ...(meta.alternates ?? {}), types: { ...(meta.alternates?.types ?? {}), "text/markdown": markdownPath(path) } } };
+}
+
+/** Only an address on this site: "/something", never another site or a script. */
+export const isSitePath = (p: unknown): p is string =>
+  typeof p === "string" && p.startsWith("/") && !p.startsWith("//") && p.length <= 300 && !/[\s:\\]/.test(p);
+
+const str = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\r/g, "").trim().slice(0, max) : "");
+const words = (v: unknown) => (Array.isArray(v) ? v.map((x) => str(x, 80)).filter(Boolean).slice(0, 6) : []);
+
+/** The CMS's slots for a page, cleaned again here so a bad value never reaches the page. */
+export function pageSlots(t: CmsPageText | null) {
+  return {
+    intro: str(t?.intro, 4000),
+    faq: (t?.faq ?? []).map((f) => ({ q: str(f?.q, 300), a: str(f?.a, 2000) })).filter((f) => f.q && f.a).slice(0, 12),
+    sections: (t?.sections ?? []).map((x) => ({ heading: str(x?.heading, 100), body: str(x?.body, 2500) })).filter((x) => x.heading && x.body).slice(0, 4),
+    links: (t?.links ?? []).filter((l) => isSitePath(l?.path)).map((l) => ({ text: str(l.text, 80), path: l.path })).filter((l) => l.text).slice(0, 8),
+    introHi: /[\u0900-\u097F]/.test(t?.introHi ?? "") ? str(t?.introHi, 1500) : "",
+    about: words(t?.about?.about),
+    alternateNames: words(t?.about?.alternateNames),
+  };
+}
+export type PageSlots = ReturnType<typeof pageSlots>;
+
+/** The page's own questions, then the CMS's that it does not already have. */
+export function mergeFaq(own: CmsFaq[], cms: CmsFaq[]): CmsFaq[] {
+  const seen = new Set(own.map((f) => f.q.trim().toLowerCase()));
+  return [...own, ...cms.filter((f) => !seen.has(f.q.trim().toLowerCase()))];
+}
+
+/** schema.org about and alternateName for the page's main node, when the CMS gives any. */
+export function aboutSchema(s: PageSlots) {
+  return {
+    ...(s.about.length ? { about: s.about.map((name) => ({ "@type": "Thing", name })) } : {}),
+    ...(s.alternateNames.length ? { alternateName: s.alternateNames } : {}),
+  };
 }
