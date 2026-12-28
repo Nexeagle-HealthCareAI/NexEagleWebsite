@@ -12,10 +12,10 @@ export const NAV: NavGroup[] = [
     links: [
       { name: "Vita AI agents", line: "The AI agent across every product", href: "/ai", dot: "bg-[#0e2343]" },
       { name: "1HMS", line: "Hospital management and EMR", href: "/solutions/1hms", dot: "bg-[#1ea99b]" },
-      { name: "1Rad", line: "Cloud PACS and AI reporting", href: "/solutions/1rad", dot: "bg-[#2F5D8A]" },
+      { name: "1Rad", line: "Cloud PACS and AI reporting", href: "/solutions/1rad", dot: "bg-[#085AA8]" },
       { name: "Doctor Dekho", line: "Patients find and book your clinic", href: "/solutions/doctor-dekho", dot: "bg-[#e8774f]" },
-      { name: "1Lab", line: "Lab information system", href: "/solutions/1lab", dot: "bg-[#0E7A70]" },
-      { name: "1Pharma", line: "Pharmacy and inventory", href: "/solutions/1pharma", dot: "bg-[#0E7A70]" },
+      { name: "1Lab", line: "Lab information system", href: "/solutions/1lab", dot: "bg-[#0B6FCC]" },
+      { name: "1Pharma", line: "Pharmacy and inventory", href: "/solutions/1pharma", dot: "bg-[#0B6FCC]" },
       { name: "NexMarket", line: "Hospital marketing and leads", href: "/solutions/nexmarket", dot: "bg-[#B5552B]" },
       { name: "All products", line: "See how they fit together", href: "/products" },
     ],
@@ -31,7 +31,7 @@ export const NAV: NavGroup[] = [
       { name: "Hospital marketing teams", line: "NexMarket: every enquiry until the patient arrives", href: "/solutions/nexmarket" },
       { name: "Patients", line: "Find and book a doctor on Doctor Dekho", href: DOCTORDEKHO_URL, external: true },
     ],
-    preview: { tag: "Live in Bihar", title: "Four hospitals and a diagnostic centre in Kishanganj and Purnea", href: "/customers", img: "/assets/screens/1rad-dashboard.webp", alt: "1Rad dashboard" },
+    preview: { tag: "Customers", title: "Four hospitals and a diagnostic centre in Kishanganj and Purnea", href: "/customers", img: "/assets/screens/1rad-dashboard.webp", alt: "1Rad dashboard" },
   },
   { name: "Customers", href: "/customers" },
   {

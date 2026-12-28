@@ -24,10 +24,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const PRODUCTS = [
-  { name: "1HMS", cat: "Hospital management software & EMR", line: "OPD, IPD, e-prescriptions, AI scribe, orders and billing on one record.", href: "/solutions/1hms", dot: "bg-[#0E7A70]", for: "Hospitals, nursing homes, clinics", app: HMS_APP_URL },
-  { name: "1Rad", cat: "Cloud PACS & AI radiology reporting", line: "Browser DICOM viewer, AI vision analysis and drafted reports your radiologist signs.", href: "/solutions/1rad", dot: "bg-[#2F5D8A]", for: "Diagnostic centres, hospital radiology", app: RAD_APP_URL },
-  { name: "1Lab", cat: "Laboratory information system", line: "Barcoded samples, analyser results, abnormal flags and pathologist approval.", href: "/solutions/1lab", dot: "bg-[#0E7A70]", for: "Pathology labs, hospital labs" },
-  { name: "1Pharma", cat: "Pharmacy & inventory", line: "Prescriptions from the doctor, barcode dispensing, expiry alerts and billing.", href: "/solutions/1pharma", dot: "bg-[#0E7A70]", for: "Hospital pharmacies, medical stores" },
+  { name: "1HMS", cat: "Hospital management software & EMR", line: "OPD, IPD, e-prescriptions, AI scribe, orders and billing on one record.", href: "/solutions/1hms", dot: "bg-[#0B6FCC]", for: "Hospitals, nursing homes, clinics", app: HMS_APP_URL },
+  { name: "1Rad", cat: "Cloud PACS & AI radiology reporting", line: "Browser DICOM viewer, AI vision analysis and drafted reports your radiologist signs.", href: "/solutions/1rad", dot: "bg-[#085AA8]", for: "Diagnostic centres, hospital radiology", app: RAD_APP_URL },
+  { name: "1Lab", cat: "Laboratory information system", line: "Barcoded samples, analyser results, abnormal flags and pathologist approval.", href: "/solutions/1lab", dot: "bg-[#0B6FCC]", for: "Pathology labs, hospital labs" },
+  { name: "1Pharma", cat: "Pharmacy & inventory", line: "Prescriptions from the doctor, barcode dispensing, expiry alerts and billing.", href: "/solutions/1pharma", dot: "bg-[#0B6FCC]", for: "Hospital pharmacies, medical stores" },
   { name: "NexMarket", cat: "Hospital marketing CRM", line: "Every enquiry from WhatsApp, Google, Facebook, Instagram and field agents, followed until the patient arrives.", href: "/solutions/nexmarket", dot: "bg-[#B5552B]", for: "Hospitals, clinics, diagnostic centres" },
 ];
 
@@ -47,17 +47,17 @@ export default function Page() {
         <div className="mx-auto grid max-w-[1280px] gap-5 px-5 sm:grid-cols-2 sm:px-8 lg:px-10">
           {PRODUCTS.map((p, i) => (
             <Reveal key={p.name} delay={(i % 2) * 0.08}>
-              <article data-spot className="group relative flex h-full flex-col border-t border-[#0A1A2F] pt-6 transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-[#0E7A70]/60 sm:p-9">
-                <span className="flex items-center gap-2 text-sm font-medium text-[#5A6578]"><span className={`h-2.5 w-2.5 rounded-full ${p.dot}`} />{p.cat}</span>
+              <article data-spot className="group relative flex h-full flex-col border-t border-[#0A1A2F] pt-6 transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-[#0B6FCC]/60 sm:p-9">
+                <span className="flex items-center gap-2 text-sm font-medium text-[#55626E]"><span className={`h-2.5 w-2.5 rounded-full ${p.dot}`} />{p.cat}</span>
                 <h2 className="mt-4 font-display text-4xl font-medium tracking-[-0.015em] text-[#0A1A2F]">
                   <Link href={p.href} className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none">{p.name}</Link>
                 </h2>
                 <span className="mt-3 text-lg leading-relaxed text-[#3D4A5F]">{p.line}</span>
-                <span className="mt-6 text-sm text-[#5A6578]">For: {p.for}</span>
+                <span className="mt-6 text-sm text-[#55626E]">For: {p.for}</span>
                 <span className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
-                  <span className="inline-flex items-center gap-1 font-semibold text-[#0E7A70]">Explore {p.name}<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#0B6FCC]">Explore {p.name}<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
                   {"app" in p && p.app && (
-                    <a href={p.app} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex items-center gap-1 rounded-[4px] border border-[#DCE4EA] px-3.5 py-1.5 text-sm font-semibold text-[#0A1A2F] transition-colors hover:border-[#0E7A70] hover:text-[#0E7A70]">
+                    <a href={p.app} target="_blank" rel="noopener noreferrer" className="relative z-10 inline-flex items-center gap-1 rounded-[4px] border border-[#DFE4E8] px-3.5 py-1.5 text-sm font-semibold text-[#0A1A2F] transition-colors hover:border-[#0B6FCC] hover:text-[#0B6FCC]">
                       Open {p.name}
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>

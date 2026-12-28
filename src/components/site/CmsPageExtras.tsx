@@ -27,9 +27,9 @@ export default function CmsPageExtras({ s }: { s: PageSlots }) {
         )}
         {s.links.length > 0 && (
           <nav aria-label="Related pages" className="mt-10">
-            <h2 className="font-mono text-[0.8rem] tracking-[0.02em] text-[#0E7A70]">RELATED</h2>
+            <h2 className="font-mono text-[0.8rem] tracking-[0.02em] text-[#0B6FCC]">RELATED</h2>
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-              {s.links.map((l) => <li key={l.path}><Link href={l.path} className="text-[#12203A] underline decoration-[#0E7A70] underline-offset-4 hover:text-[#0E7A70]">{l.text}</Link></li>)}
+              {s.links.map((l) => <li key={l.path}><Link href={l.path} className="text-[#12203A] underline decoration-[#0B6FCC] underline-offset-4 hover:text-[#0B6FCC]">{l.text}</Link></li>)}
             </ul>
           </nav>
         )}

@@ -55,7 +55,7 @@ const IntegrationSection = () => {
                 <h3 className="text-lg font-bold text-slate-900">{category.category}</h3>
                 <div className="space-y-4">
                   {category.items.map((item, idx) => (
-                    <div key={idx} className="p-4 rounded-md bg-[#E6EEF0] border border-[#E2EAEE] hover:border-[#C6D2DB] transition-colors">
+                    <div key={idx} className="p-4 rounded-md bg-[#DFE4E8] border border-[#DFE4E8] hover:border-[#B9C3CC] transition-colors">
                       <p className="font-semibold text-slate-900 mb-1">{item.name}</p>
                       <p className="text-sm text-[#3D4A5F]">{item.description}</p>
                     </div>

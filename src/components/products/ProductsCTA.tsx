@@ -4,11 +4,11 @@ import Link from "next/link";
 
 const ProductsCTA = () => {
   return (
-    <section className="py-24 md:py-32 bg-[#E6EEF0]">
+    <section className="py-24 md:py-32 bg-[#DFE4E8]">
       <div className="container px-6 md:px-8 lg:px-12">
         <div className="max-w-5xl mx-auto">
           
-          <div className="p-12 md:p-16 rounded-3xl bg-[#E6EEF0] text-white text-center relative overflow-hidden shadow-blue-900/20">
+          <div className="p-12 md:p-16 rounded-3xl bg-[#DFE4E8] text-white text-center relative overflow-hidden shadow-blue-900/20">
             
             {/* Background Pattern */}
             <div className="absolute inset-0 bg-transparent bg-[size:32px_32px]"></div>
@@ -30,7 +30,7 @@ const ProductsCTA = () => {
                 <Button
                   asChild
                   size="lg"
-                  className="px-8 py-6 h-auto text-base font-semibold bg-white text-blue-700 hover:bg-[#E6EEF0] shadow-blue-900/20"
+                  className="px-8 py-6 h-auto text-base font-semibold bg-white text-blue-700 hover:bg-[#DFE4E8] shadow-blue-900/20"
                 >
                   <Link href="/contact" className="flex items-center gap-2">
                     <Calendar className="w-5 h-5" />
@@ -87,7 +87,7 @@ const ProductsCTA = () => {
 
             {/* Decorative Elements */}
             <div className="absolute -top-24 -right-24 w-64 h-64 bg-blue-400/30 rounded-full hidden"></div>
-            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-[#E6EEF0]/30 rounded-full hidden"></div>
+            <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-[#DFE4E8]/30 rounded-full hidden"></div>
             
           </div>
 

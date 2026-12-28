@@ -71,7 +71,7 @@ const WorkflowAnimation = () => {
       <div className="absolute top-[80px] left-[10%] right-[10%] h-1.5 bg-slate-200 rounded-full hidden lg:block z-0">
         {/* Animated Progress Line */}
         <div 
-          className="absolute top-0 left-0 h-full bg-[#E6EEF0] transition-all duration-1000 ease-in-out rounded-full"
+          className="absolute top-0 left-0 h-full bg-[#DFE4E8] transition-all duration-1000 ease-in-out rounded-full"
           style={{ width: `${((activeStep - 1) / (steps.length - 1)) * 100}%` }}
         >
           {/* Glowing head of the line */}
@@ -95,8 +95,8 @@ const WorkflowAnimation = () => {
                   isActive 
                     ? `${step.bg} text-white scale-110 -translate-y-2` 
                     : isPast 
-                      ? "bg-white border-2 border-[#DCE4EA] text-[#8A93A3]" 
-                      : "bg-white border-2 border-[#E2EAEE] text-slate-300 scale-95"
+                      ? "bg-white border-2 border-[#DFE4E8] text-[#8A93A3]" 
+                      : "bg-white border-2 border-[#DFE4E8] text-slate-300 scale-95"
                 )}
                 onClick={() => setActiveStep(step.id)}
               >
@@ -117,18 +117,18 @@ const WorkflowAnimation = () => {
               )}>
                 <h4 className={cn(
                   "font-bold text-lg mb-2 transition-colors",
-                  isActive ? step.color : "text-[#5A6578] lg:text-[#3D4A5F]"
+                  isActive ? step.color : "text-[#55626E] lg:text-[#3D4A5F]"
                 )}>
                   {step.title}
                 </h4>
                 
                 {/* Detailed Description Card (Visible only when active on desktop, or always visible on mobile if active) */}
                 <div className={cn(
-                  "bg-white p-4 rounded-md border border-[#E2EAEE] text-sm text-[#3D4A5F] transition-all duration-500 relative",
+                  "bg-white p-4 rounded-md border border-[#DFE4E8] text-sm text-[#3D4A5F] transition-all duration-500 relative",
                   isActive ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none lg:h-0 lg:overflow-hidden lg:p-0 lg:border-none lg:shadow-none lg:mt-0"
                 )}>
                   {/* Speech bubble pointer */}
-                  <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-t border-l border-[#E2EAEE] rotate-45 hidden lg:block"></div>
+                  <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-t border-l border-[#DFE4E8] rotate-45 hidden lg:block"></div>
                   {step.desc}
                 </div>
               </div>

@@ -20,7 +20,7 @@ const testimonials: Testimonial[] = [];
 export const Testimonials = () => {
   if (testimonials.length === 0) return null;
   return (
-    <section id="testimonials" className="py-20 lg:py-28 bg-[#E6EEF0] overflow-hidden relative select-none">
+    <section id="testimonials" className="py-20 lg:py-28 bg-[#DFE4E8] overflow-hidden relative select-none">
       {/* Decorative Background Accents */}
       <div className="absolute top-1/4 left-1/10 w-96 h-96 bg-brand-teal/5 rounded-full blur-[100px] pointer-events-none -z-10" />
       <div className="absolute bottom-1/4 right-1/10 w-96 h-96 bg-brand-sky/5 rounded-full blur-[100px] pointer-events-none -z-10" />
@@ -44,7 +44,7 @@ export const Testimonials = () => {
             {[...testimonials, ...testimonials].map((item, idx) => (
               <div
                 key={`${item.id}-${idx}`}
-                className="w-[26rem] bg-white/90 backdrop-blur-md border border-[#DCE4EA] shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 rounded-3xl p-7 flex flex-col justify-between whitespace-normal relative overflow-hidden group"
+                className="w-[26rem] bg-white/90 backdrop-blur-md border border-[#DFE4E8] shadow-soft hover:shadow-hover hover:-translate-y-1 transition-all duration-300 rounded-3xl p-7 flex flex-col justify-between whitespace-normal relative overflow-hidden group"
               >
                 {/* Subtle Health Sector Watermark Background */}
                 {item.watermark}
@@ -64,9 +64,9 @@ export const Testimonials = () => {
                 </div>
 
                 {/* Doctor details */}
-                <div className="border-t border-[#E2EAEE] pt-4 flex items-center gap-4 relative z-10">
+                <div className="border-t border-[#DFE4E8] pt-4 flex items-center gap-4 relative z-10">
                   {/* Doctor Avatar */}
-                  <div className="w-12 h-12 rounded-lg bg-[#E6EEF0] border border-brand-teal/15 flex items-center justify-center text-brand-teal font-extrabold text-sm tracking-wide shrink-0">
+                  <div className="w-12 h-12 rounded-lg bg-[#DFE4E8] border border-brand-teal/15 flex items-center justify-center text-brand-teal font-extrabold text-sm tracking-wide shrink-0">
                     {item.initials}
                   </div>
                   {/* Doctor Info */}
@@ -77,7 +77,7 @@ export const Testimonials = () => {
                     <span className="text-xs text-brand-teal font-semibold truncate">
                       {item.degree}
                     </span>
-                    <span className="text-[10px] text-[#5A6578] font-medium leading-relaxed truncate">
+                    <span className="text-[10px] text-[#55626E] font-medium leading-relaxed truncate">
                       {item.specialty} — {item.hospital}
                     </span>
                   </div>

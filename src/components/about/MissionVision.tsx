@@ -21,7 +21,7 @@ const MissionVision = () => {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-[#E6EEF0] relative overflow-hidden select-none border-y border-[#DCE4EA]">
+    <section className="py-24 md:py-32 bg-[#DFE4E8] relative overflow-hidden select-none border-y border-[#DFE4E8]">
       
       {/* Glow Effects */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-teal/5 rounded-full blur-[120px] pointer-events-none z-0"></div>

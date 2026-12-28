@@ -128,7 +128,7 @@ export default function VitaSupport() {
             <button
               onClick={() => { setNudge(false); if (teamUnread > 0) setTeam(true); setOpen(true); }}
               aria-label={teamUnread > 0 ? `Our team replied: ${teamUnread} new message${teamUnread === 1 ? "" : "s"}. Open the chat` : "Vita Customer Support: ask a question"}
-              className="group flex h-16 items-center gap-2.5 rounded-full bg-[#0A1A2F] p-1.5 text-white sm:pr-5 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0E7A70]/50"
+              className="group flex h-16 items-center gap-2.5 rounded-full bg-[#0A1A2F] p-1.5 text-white sm:pr-5 transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0B6FCC]/50"
             >
               <motion.span animate={reduce ? undefined : { rotate: [0, -8, 8, -4, 0] }} transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 5 }} className="relative block">
                 <Image src="/assets/vita/avatar-present.webp" alt="" width={52} height={52} className="h-[52px] w-[52px] rounded-full ring-2 ring-white/30" />
@@ -153,7 +153,7 @@ export default function VitaSupport() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[620px] sm:max-h-[calc(100vh-3rem)] sm:w-[390px] sm:rounded-lg sm:border sm:border-[#DCE4EA] sm:shadow-[0_30px_80px_-20px_rgba(14,35,67,0.45)]"
+            className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[620px] sm:max-h-[calc(100vh-3rem)] sm:w-[390px] sm:rounded-lg sm:border sm:border-[#DFE4E8] sm:shadow-[0_30px_80px_-20px_rgba(14,35,67,0.45)]"
           >
             {/* Header */}
             <div className="relative overflow-hidden bg-transparent px-4 pb-4 pt-3 text-white">
@@ -173,14 +173,14 @@ export default function VitaSupport() {
             </div>
 
             {teamUnread > 0 && (
-              <button onClick={() => setTeam(true)} className="flex items-center justify-between gap-3 border border-[#DCE4EA] px-4 py-2.5 text-left text-sm font-semibold text-[#0A1A2F] hover:bg-[#0E7A70]/25">
+              <button onClick={() => setTeam(true)} className="flex items-center justify-between gap-3 border border-[#DFE4E8] px-4 py-2.5 text-left text-sm font-semibold text-[#0A1A2F] hover:bg-[#0B6FCC]/25">
                 <span className="text-[#0A1A2F]">Our team replied ({teamUnread > 9 ? "9+" : teamUnread} new)</span>
-                <span className="inline-flex items-center gap-1.5 text-[#0E7A70]"><MessageCircle className="h-4 w-4" />Open chat</span>
+                <span className="inline-flex items-center gap-1.5 text-[#0B6FCC]"><MessageCircle className="h-4 w-4" />Open chat</span>
               </button>
             )}
 
             {/* Conversation */}
-            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-[#E6EEF0] px-4 py-4" aria-live="polite">
+            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-[#DFE4E8] px-4 py-4" aria-live="polite">
               {msgs.map((m) => (
                 <motion.div key={m.id} initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={m.from === "me" ? "flex justify-end" : "flex items-end gap-2"}>
                   {m.from === "vita" && <Image src="/assets/vita/avatar-present.webp" alt="" width={28} height={28} className="h-7 w-7 shrink-0 rounded-full" />}
@@ -188,16 +188,16 @@ export default function VitaSupport() {
                     <p className={m.from === "me" ? "text-white" : "text-[#0A1A2F]"}>{m.text}</p>
                     {m.topic?.link && (
                       m.topic.link.href.startsWith("http") ? (
-                        <a href={m.topic.link.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex rounded-[4px] border border-[#DCE4EA] px-3 py-1.5 text-sm font-semibold text-[#0E7A70] hover:bg-[#0E7A70]/20">{m.topic.link.text}</a>
+                        <a href={m.topic.link.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex rounded-[4px] border border-[#DFE4E8] px-3 py-1.5 text-sm font-semibold text-[#0B6FCC] hover:bg-[#0B6FCC]/20">{m.topic.link.text}</a>
                       ) : (
-                        <Link href={m.topic.link.href} onClick={() => setOpen(false)} className="mt-2 inline-flex rounded-full border border-[#DCE4EA] px-3 py-1.5 text-sm font-semibold text-[#0E7A70] hover:bg-[#0E7A70]/20">{m.topic.link.text}</Link>
+                        <Link href={m.topic.link.href} onClick={() => setOpen(false)} className="mt-2 inline-flex rounded-full border border-[#DFE4E8] px-3 py-1.5 text-sm font-semibold text-[#0B6FCC] hover:bg-[#0B6FCC]/20">{m.topic.link.text}</Link>
                       )
                     )}
                     {m.handoff && (
                       <div className="mt-2.5 flex flex-wrap gap-2">
                         <button onClick={toTeam} className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#0A1A2F] px-3 py-1.5 text-sm font-semibold text-white"><MessageCircle className="h-4 w-4" /><span className="text-white">Chat with the team</span></button>
                         <a href={WA("Hi NexEagle, I have a question.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-[4px] bg-[#25d366] px-3 py-1.5 text-sm font-semibold text-[#073b1f]">WhatsApp</a>
-                        <a href={telHref(content.contact.phone)} className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#C6D2DB] px-3 py-1.5 text-sm font-semibold text-[#0A1A2F]"><Phone className="h-3.5 w-3.5" />Call</a>
+                        <a href={telHref(content.contact.phone)} className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#B9C3CC] px-3 py-1.5 text-sm font-semibold text-[#0A1A2F]"><Phone className="h-3.5 w-3.5" />Call</a>
                       </div>
                     )}
                   </div>
@@ -216,7 +216,7 @@ export default function VitaSupport() {
               {!typing && chips.length > 0 && (
                 <div className="flex flex-wrap gap-2 pl-9 pt-1">
                   {chips.map((t) => (
-                    <button key={t.id} onClick={() => ask(t.label, t)} className="rounded-full border border-[#0E7A70]/40 bg-white px-3 py-1.5 text-sm font-medium text-[#0E7A70] transition-colors hover:border border-[#DCE4EA]">
+                    <button key={t.id} onClick={() => ask(t.label, t)} className="rounded-full border border-[#0B6FCC]/40 bg-white px-3 py-1.5 text-sm font-medium text-[#0B6FCC] transition-colors hover:border border-[#DFE4E8]">
                       {t.label}
                     </button>
                   ))}
@@ -225,14 +225,14 @@ export default function VitaSupport() {
             </div>
 
             {/* Composer */}
-            <form onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex items-center gap-2 border-t border-[#DCE4EA] bg-white p-3">
+            <form onSubmit={(e) => { e.preventDefault(); ask(draft); }} className="flex items-center gap-2 border-t border-[#DFE4E8] bg-white p-3">
               <input
                 ref={inputRef}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder="Ask Vita anything about NexEagle…"
                 maxLength={300}
-                className="h-11 flex-1 rounded-full border border-[#C6D2DB] px-4 text-[0.95rem] text-[#0A1A2F] outline-none focus:border-[#0E7A70] focus:ring-4 focus:ring-[#0E7A70]/15"
+                className="h-11 flex-1 rounded-full border border-[#B9C3CC] px-4 text-[0.95rem] text-[#0A1A2F] outline-none focus:border-[#0B6FCC] focus:ring-4 focus:ring-[#0B6FCC]/15"
               />
               <button type="submit" disabled={!draft.trim()} aria-label="Send" className="grid h-11 w-11 place-items-center rounded-[4px] bg-[#0A1A2F] text-white disabled:opacity-40">
                 <ArrowUp className="h-5 w-5" />
@@ -240,7 +240,7 @@ export default function VitaSupport() {
             </form>
             <div className="flex items-center justify-between bg-white px-4 pb-3 text-[11px] text-[#8A93A3]">
               <span>Vita gives general information, not medical advice.</span>
-              <button onClick={toTeam} className="font-semibold text-[#0E7A70] hover:underline">Talk to a person</button>
+              <button onClick={toTeam} className="font-semibold text-[#0B6FCC] hover:underline">Talk to a person</button>
             </div>
           </motion.div>
         )}

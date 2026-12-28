@@ -71,7 +71,7 @@ const CoreValues = () => {
             {values.map((value, index) => (
               <div 
                 key={index}
-                className="group p-8 rounded-lg bg-[#E6EEF0] border border-[#E2EAEE] hover:border-[#C6D2DB] transition-all duration-300"
+                className="group p-8 rounded-lg bg-[#DFE4E8] border border-[#DFE4E8] hover:border-[#B9C3CC] transition-all duration-300"
               >
                 <div className={`w-14 h-14 rounded-lg bg-gradient-to-br ${colorClasses[value.color]} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   <span className="text-3xl">{value.icon}</span>

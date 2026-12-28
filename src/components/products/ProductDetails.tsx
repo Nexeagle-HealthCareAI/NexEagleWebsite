@@ -132,17 +132,17 @@ const ProductDetails = () => {
 
   const colorClasses = {
     blue: {
-      bg: "bg-[#E6EEF0]",
+      bg: "bg-[#DFE4E8]",
       border: "border-blue-200",
       text: "text-blue-700",
       accent: "bg-blue-500",
       gradient: "from-blue-50 to-white"
     },
     purple: {
-      bg: "bg-[#E6EEF0]",
-      border: "border-[#C6D2DB]",
-      text: "text-[#0E7A70]",
-      accent: "bg-[#E6EEF0]",
+      bg: "bg-[#DFE4E8]",
+      border: "border-[#B9C3CC]",
+      text: "text-[#0B6FCC]",
+      accent: "bg-[#DFE4E8]",
       gradient: "from-purple-50 to-white"
     },
     green: {
@@ -162,7 +162,7 @@ const ProductDetails = () => {
   };
 
   return (
-    <section className="py-24 md:py-32 bg-[#E6EEF0]">
+    <section className="py-24 md:py-32 bg-[#DFE4E8]">
       <div className="container px-6 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto space-y-32">
           
@@ -209,7 +209,7 @@ const ProductDetails = () => {
                   <div className={`${!isEven ? 'lg:order-1' : ''}`}>
                     <div className="grid sm:grid-cols-2 gap-6">
                       {product.features.map((feature, idx) => (
-                        <div key={idx} className="p-6 rounded-lg bg-white border border-[#DCE4EA] transition-shadow">
+                        <div key={idx} className="p-6 rounded-lg bg-white border border-[#DFE4E8] transition-shadow">
                           <h4 className="text-lg font-bold text-slate-900 mb-4">{feature.title}</h4>
                           <ul className="space-y-2">
                             {feature.items.map((item, itemIdx) => (

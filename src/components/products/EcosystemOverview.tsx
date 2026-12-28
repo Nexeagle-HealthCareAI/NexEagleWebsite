@@ -24,7 +24,7 @@ const EcosystemOverview = () => {
             {/* Central Hub */}
             <div className="flex justify-center mb-16">
               <div className="relative">
-                <div className="w-56 h-56 rounded-3xl bg-[#E6EEF0] flex items-center justify-center shadow-blue-900/30 border-2 border-blue-500/20">
+                <div className="w-56 h-56 rounded-3xl bg-[#DFE4E8] flex items-center justify-center shadow-blue-900/30 border-2 border-blue-500/20">
                   <div className="text-center text-white">
                     <p className="font-bold text-2xl text-white mb-2">NexEagle</p>
                     <p className="text-base text-blue-100 font-medium">Healthcare OS</p>
@@ -36,8 +36,8 @@ const EcosystemOverview = () => {
             </div>
 
             {/* Connection Lines */}
-            <div className="absolute top-28 left-1/2 w-px h-32 bg-[#E6EEF0] -translate-x-1/2 hidden lg:block"></div>
-            <div className="absolute top-28 left-1/2 w-px h-32 bg-[#E6EEF0] -translate-x-1/2 translate-y-56 hidden lg:block"></div>
+            <div className="absolute top-28 left-1/2 w-px h-32 bg-[#DFE4E8] -translate-x-1/2 hidden lg:block"></div>
+            <div className="absolute top-28 left-1/2 w-px h-32 bg-[#DFE4E8] -translate-x-1/2 translate-y-56 hidden lg:block"></div>
             <div className="absolute top-1/2 left-1/2 w-64 h-px bg-transparent -translate-x-1/2 -translate-y-1/2 hidden lg:block"></div>
             <div className="absolute top-1/2 left-1/2 w-64 h-px bg-transparent translate-x-1/2 -translate-y-1/2 hidden lg:block"></div>
 
@@ -46,7 +46,7 @@ const EcosystemOverview = () => {
               
               {/* 1HMS */}
               <div className="group relative">
-                <div className="p-8 rounded-lg bg-[#E6EEF0] border-2 border-blue-100 hover:border-blue-300 transition-all duration-300">
+                <div className="p-8 rounded-lg bg-[#DFE4E8] border-2 border-blue-100 hover:border-blue-300 transition-all duration-300">
                   <div className="w-16 h-16 rounded-lg bg-blue-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                     <span className="text-3xl">🏥</span>
                   </div>
@@ -71,23 +71,23 @@ const EcosystemOverview = () => {
 
               {/* 1Rad */}
               <div className="group relative">
-                <div className="p-8 rounded-lg bg-[#E6EEF0] border-2 border-[#C6D2DB] hover:border-[#C6D2DB] transition-all duration-300">
-                  <div className="w-16 h-16 rounded-lg bg-[#E6EEF0] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <div className="p-8 rounded-lg bg-[#DFE4E8] border-2 border-[#B9C3CC] hover:border-[#B9C3CC] transition-all duration-300">
+                  <div className="w-16 h-16 rounded-lg bg-[#DFE4E8] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                     <span className="text-3xl">📸</span>
                   </div>
                   <h3 className="text-2xl font-bold text-slate-900 mb-2">1Rad</h3>
                   <p className="text-sm text-[#3D4A5F] mb-4">Radiology Platform</p>
                   <div className="space-y-2 text-sm text-[#3D4A5F]">
                     <div className="flex items-center gap-2">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#E6EEF0]"></div>
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#DFE4E8]"></div>
                       <span>DICOM viewer</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#E6EEF0]"></div>
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#DFE4E8]"></div>
                       <span>AI diagnosis</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#E6EEF0]"></div>
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#DFE4E8]"></div>
                       <span>Report generation</span>
                     </div>
                   </div>
@@ -96,7 +96,7 @@ const EcosystemOverview = () => {
 
               {/* 1Lab */}
               <div className="group relative">
-                <div className="p-8 rounded-lg bg-[#E6EEF0] border-2 border-green-100 hover:border-green-300 transition-all duration-300">
+                <div className="p-8 rounded-lg bg-[#DFE4E8] border-2 border-green-100 hover:border-green-300 transition-all duration-300">
                   <div className="w-16 h-16 rounded-lg bg-green-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                     <span className="text-3xl">🔬</span>
                   </div>
@@ -121,7 +121,7 @@ const EcosystemOverview = () => {
 
               {/* 1Pharma */}
               <div className="group relative">
-                <div className="p-8 rounded-lg bg-[#E6EEF0] border-2 border-orange-100 hover:border-orange-300 transition-all duration-300">
+                <div className="p-8 rounded-lg bg-[#DFE4E8] border-2 border-orange-100 hover:border-orange-300 transition-all duration-300">
                   <div className="w-16 h-16 rounded-lg bg-orange-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                     <span className="text-3xl">💊</span>
                   </div>
@@ -149,9 +149,9 @@ const EcosystemOverview = () => {
           </div>
 
           {/* Benefits */}
-          <div className="grid md:grid-cols-3 gap-8 mt-20 pt-16 border-t border-[#DCE4EA]">
+          <div className="grid md:grid-cols-3 gap-8 mt-20 pt-16 border-t border-[#DFE4E8]">
             <div className="text-center">
-              <div className="w-14 h-14 rounded-lg bg-[#E6EEF0] flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-lg bg-[#DFE4E8] flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">🔄</span>
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">Seamless Data Flow</h3>
@@ -159,7 +159,7 @@ const EcosystemOverview = () => {
             </div>
 
             <div className="text-center">
-              <div className="w-14 h-14 rounded-lg bg-[#E6EEF0] flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-lg bg-[#DFE4E8] flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">⚡</span>
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">Real-Time Updates</h3>

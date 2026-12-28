@@ -17,16 +17,16 @@ export function ClientsStrip() {
   const towns = Array.from(new Set(customers.map((c) => c.place).filter(Boolean)));
   const where = towns.length === 0 ? "Bihar" : `${towns.length === 1 ? towns[0] : `${towns.slice(0, -1).join(", ")} and ${towns[towns.length - 1]}`}, Bihar`;
   return (
-    <section aria-label="Hospitals using NexEagle" className="border-y border-[#DCE4EA] bg-white/60">
+    <section aria-label="Hospitals using NexEagle" className="border-y border-[#DFE4E8] bg-white/60">
       <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 py-6 sm:px-8 lg:px-10">
-        <p className="shrink-0 text-sm text-[#5A6578]">Running today in {where}</p>
+        <p className="shrink-0 text-sm text-[#55626E]">Running today in {where}</p>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
           {CLIENTS.map((c) => (
             <li key={c.name}>
               {(() => {
                 const body = (
                   <>
-                <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-md border border-[#DCE4EA] bg-white">
+                <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-md border border-[#DFE4E8] bg-white">
                       {c.logo ? (
                         <Image src={c.logo} alt="" width={40} height={40} className="h-8 w-8 object-contain" />
                       ) : (
@@ -34,13 +34,13 @@ export function ClientsStrip() {
                       )}
                     </span>
                     <span className="leading-tight">
-                      <span className="block font-semibold text-[#0A1A2F] group-hover:text-[#0E7A70]">{c.name}</span>
-                      <span className="block text-sm text-[#5A6578]">{c.place}</span>
+                      <span className="block font-semibold text-[#0A1A2F] group-hover:text-[#0B6FCC]">{c.name}</span>
+                      <span className="block text-sm text-[#55626E]">{c.place}</span>
                     </span>
                   </>
                 );
                 return c.url ? (
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E7A70]">{body}</a>
+                  <a href={c.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B6FCC]">{body}</a>
                 ) : (
                   <div className="group flex items-center gap-3">{body}</div>
                 );
@@ -64,7 +64,7 @@ const GO_LIVE = [
 export function GoLive() {
   const reduce = useReducedMotion();
   return (
-    <section className="bg-[#E6EEF0] py-20 sm:py-28" aria-labelledby="golive-title">
+    <section className="bg-[#DFE4E8] py-20 sm:py-28" aria-labelledby="golive-title">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-6 lg:grid-cols-12">
           <h2 id="golive-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0A1A2F] sm:text-5xl lg:col-span-6">
@@ -87,7 +87,7 @@ export function GoLive() {
           <motion.span
             aria-hidden
             variants={{ hidden: { scaleX: reduce ? 1 : 0 }, show: { scaleX: 1, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } } }}
-            className="absolute left-0 right-0 top-[1.15rem] hidden h-px origin-left bg-[#0E7A70]/50 lg:block"
+            className="absolute left-0 right-0 top-[1.15rem] hidden h-px origin-left bg-[#0B6FCC]/50 lg:block"
           />
           {GO_LIVE.map((s, i) => (
             <motion.li
@@ -95,7 +95,7 @@ export function GoLive() {
               variants={{ hidden: reduce ? {} : { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.5 } } }}
               className="relative"
             >
-              <span className="relative grid h-9 w-9 place-items-center rounded-full bg-[#0A1A2F] font-display text-sm font-semibold text-white ring-8 ring-[#E6EEF0]">
+              <span className="relative grid h-9 w-9 place-items-center rounded-full bg-[#0A1A2F] font-display text-sm font-semibold text-white ring-8 ring-[#DFE4E8]">
                 {i + 1}
               </span>
               <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-[#0A1A2F]">{s.title}</h3>
@@ -120,7 +120,7 @@ const TRUST = [
 
 export function DataTrust() {
   return (
-    <section className="bg-[#E6EEF0] py-20 sm:py-28" aria-labelledby="trust-title">
+    <section className="bg-[#DFE4E8] py-20 sm:py-28" aria-labelledby="trust-title">
       <div className="mx-auto grid max-w-[1280px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-4">
           <h2 id="trust-title" className="font-display text-[2.2rem] font-semibold leading-[1.04] tracking-[-0.03em] text-[#0A1A2F] sm:text-5xl">
@@ -129,14 +129,14 @@ export function DataTrust() {
           <p className="mt-4 text-lg leading-relaxed text-[#3D4A5F]">
             Patients trust you with their records. These are the protections every NexEagle hospital gets.
           </p>
-          <Link href="/security" className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#C6D2DB] bg-white px-6 font-medium text-[#0A1A2F] transition-[border-color,transform] hover:border-[#0E7A70] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]">
+          <Link href="/security" className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#B9C3CC] bg-white px-6 font-medium text-[#0A1A2F] transition-[border-color,transform] hover:border-[#0B6FCC] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6FCC]">
             How we protect data
           </Link>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
           {TRUST.map(({ Icon, title, body }) => (
-            <li key={title} data-spot className="flex gap-4 rounded-lg border border-[#DCE4EA] bg-white p-5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-[#DCE4EA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
+            <li key={title} data-spot className="flex gap-4 rounded-lg border border-[#DFE4E8] bg-white p-5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-[#DFE4E8] text-[#0B6FCC]"><Icon className="h-5 w-5" /></span>
               <span>
                 <span className="block font-display text-lg font-semibold text-[#0A1A2F]">{title}</span>
                 <span className="mt-1 block leading-relaxed text-[#3D4A5F]">{body}</span>

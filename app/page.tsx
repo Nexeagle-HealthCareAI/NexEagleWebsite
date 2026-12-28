@@ -133,7 +133,7 @@ export default async function HomePage() {
       <RecordB />
       <VitaB />
       <TrustB />
-      <div className="bg-[#EAF2F1]"><HomeFAQ items={faqs} /></div>
+      <div className="bg-[#EAF3FC]"><HomeFAQ items={faqs} /></div>
       <ClosingB />
     </main>
   );

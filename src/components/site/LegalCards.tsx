@@ -8,7 +8,7 @@ export default function LegalCards({ title, items }: { title: string; items: { t
             <div className="flex items-center justify-between gap-3">
               <p className="font-display text-lg font-medium text-[#0A1A2F]">{it.title}</p>
               {it.tag && (
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${it.tag === "Roadmap" ? "bg-[#E6EEF0] text-amber-700" : "border border-[#DCE4EA] text-[#0E7A70]"}`}>{it.tag}</span>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${it.tag === "Roadmap" ? "bg-[#DFE4E8] text-amber-700" : "border border-[#DFE4E8] text-[#0B6FCC]"}`}>{it.tag}</span>
               )}
             </div>
             <p className="mt-1.5 text-sm leading-relaxed text-[#3D4A5F]">{it.description}</p>

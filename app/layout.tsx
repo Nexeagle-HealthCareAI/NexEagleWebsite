@@ -3,15 +3,10 @@ import { Providers } from "./providers";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import "@fontsource-variable/inter";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/newsreader";
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/500.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource/ibm-plex-sans-devanagari/400.css";
-import "@fontsource/ibm-plex-sans-devanagari/500.css";
+import "@fontsource/noto-sans-devanagari/400.css";
+import "@fontsource/noto-sans-devanagari/600.css";
+import "@fontsource/noto-sans-bengali/400.css";
+import "@fontsource/noto-sans-bengali/600.css";
 import LayoutWrapper from "./layout-wrapper";
 import { SiteContentProvider } from "@/components/SiteContentProvider";
 import { digits, getSiteContent, type SiteContact } from "@/lib/siteContent";
@@ -77,7 +72,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0E7A70",
+  themeColor: "#0B6FCC",
 };
 
 // Sitewide entity schema (NEX-9) — every page shares one @id so Google/AI crawlers resolve

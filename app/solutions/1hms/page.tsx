@@ -30,7 +30,7 @@ const c: ProductConfig = {
   slug: "1hms",
   name: "1HMS",
   category: "For hospitals, nursing homes and clinics",
-  dot: "bg-[#0E7A70]",
+  dot: "bg-[#0B6FCC]",
   pose: { src: "/assets/vita/vita-coffee.webp", w: 538, h: 640, alt: "1HMS Vita with a cup of coffee" },
   h1: "Hospital management software and EMR for Indian hospitals",
   sub: "OPD, IPD, prescriptions, lab and radiology orders, pharmacy and billing on one patient record. 1HMS Vita handles the typing, so your doctors and staff spend their time on patients.",
