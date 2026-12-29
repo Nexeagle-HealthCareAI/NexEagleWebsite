@@ -91,14 +91,14 @@ export default async function Page({ params }: { params: { town: string } }) {
         <section className="py-20 sm:py-24" aria-labelledby="here-title">
           <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
             <div className="lg:col-span-4">
-              <p className={`${mono} uppercase text-[#0E7A70]`}>01 · Live in {t.name}</p>
+              <p className={`${mono} uppercase text-[#0B6FCC]`}>01 · Live in {t.name}</p>
               <h2 id="here-title" className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] text-[#0A1A2F] sm:text-[2.6rem]">Running every day in {t.name}</h2>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-[#3D4A5F]">Ask us to put you in touch with a team that uses it, and judge it from them.</p>
             </div>
             <ul className="border-t border-[#0A1A2F] lg:col-span-7 lg:col-start-6">
               {here.map((c) => (
-                <li key={c.id} className="flex items-baseline justify-between gap-4 border-b border-[#DCE4EA] py-4">
-                  <span className="font-display text-[1.35rem] text-[#0A1A2F]">{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0E7A70]">{c.name}</a> : c.name}</span>
+                <li key={c.id} className="flex items-baseline justify-between gap-4 border-b border-[#DFE4E8] py-4">
+                  <span className="font-display text-[1.35rem] text-[#0A1A2F]">{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0B6FCC]">{c.name}</a> : c.name}</span>
                   <span className={`${mono} text-[#3D4A5F]`}>{c.type}</span>
                 </li>
               ))}
@@ -110,15 +110,15 @@ export default async function Page({ params }: { params: { town: string } }) {
         </section>
       )}
 
-      <section className="border-y border-[#DCE4EA] bg-[#E6EEF0] py-20 sm:py-24" aria-labelledby="price-title">
+      <section className="border-y border-[#DFE4E8] bg-[#DFE4E8] py-20 sm:py-24" aria-labelledby="price-title">
         <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
           <div className="lg:col-span-4">
-            <p className={`${mono} uppercase text-[#0E7A70]`}>02 · Price</p>
+            <p className={`${mono} uppercase text-[#0B6FCC]`}>02 · Price</p>
             <h2 id="price-title" className="mt-3 font-display text-[2.6rem] font-medium leading-none text-[#0A1A2F]">{PRICES.hms.label} <span className="text-[1.3rem] text-[#3D4A5F]">{PRICES.hms.per}, plus GST</span></h2>
             <p className="mt-4 text-[#3D4A5F]">{PRICES.hms.note}</p>
           </div>
           <ul className="border-t border-[#0A1A2F] lg:col-span-7 lg:col-start-6">
-            {PRICE_INCLUDES.map((i) => <li key={i} className="border-b border-[#C6D2DB] py-3 text-[#0A1A2F]">{i}</li>)}
+            {PRICE_INCLUDES.map((i) => <li key={i} className="border-b border-[#B9C3CC] py-3 text-[#0A1A2F]">{i}</li>)}
           </ul>
         </div>
       </section>
@@ -126,7 +126,7 @@ export default async function Page({ params }: { params: { town: string } }) {
       <section className="py-20 sm:py-24" aria-labelledby="patients-title">
         <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-10">
           <div className="lg:col-span-5">
-            <p className={`${mono} uppercase text-[#0E7A70]`}>03 · Patients in {t.name}</p>
+            <p className={`${mono} uppercase text-[#0B6FCC]`}>03 · Patients in {t.name}</p>
             <h2 id="patients-title" className="mt-3 font-display text-[2.1rem] font-medium leading-[1.08] text-[#0A1A2F] sm:text-[2.6rem]">Patients find your doctors on Doctor Dekho</h2>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
@@ -134,9 +134,9 @@ export default async function Page({ params }: { params: { town: string } }) {
               Patients in {t.name} and nearby {t.nearby.join(", ")} describe how they feel on Doctor Dekho, pick a doctor and book a slot. The booking lands in your 1HMS front desk, so the patient is already registered when they walk in. No doctor pays to appear on Doctor Dekho.
             </p>
             <div className="mt-6 flex flex-wrap gap-5">
-              <a href={DOCTORDEKHO_URL} className="font-medium text-[#0A1A2F] hover:text-[#0E7A70]">Open Doctor Dekho →</a>
-              <Link href="/solutions/doctor-dekho" className="font-medium text-[#0A1A2F] hover:text-[#0E7A70]">Doctor Dekho for clinics →</Link>
-              <Link href="/how-it-works" className="font-medium text-[#0A1A2F] hover:text-[#0E7A70]">How going live works →</Link>
+              <a href={DOCTORDEKHO_URL} className="font-medium text-[#0A1A2F] hover:text-[#0B6FCC]">Open Doctor Dekho →</a>
+              <Link href="/solutions/doctor-dekho" className="font-medium text-[#0A1A2F] hover:text-[#0B6FCC]">Doctor Dekho for clinics →</Link>
+              <Link href="/how-it-works" className="font-medium text-[#0A1A2F] hover:text-[#0B6FCC]">How going live works →</Link>
             </div>
           </div>
         </div>

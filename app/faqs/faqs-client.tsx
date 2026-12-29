@@ -102,7 +102,7 @@ export default function FAQsClient() {
   return (
     <main className="pt-32 pb-24">
       {/* Hero & Search Header */}
-      <section className="relative overflow-hidden py-20 bg-[#E6EEF0] select-none">
+      <section className="relative overflow-hidden py-20 bg-[#DFE4E8] select-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-teal/5 pointer-events-none rounded-full blur-[140px] z-0"></div>
         
         <div className="container relative z-10 px-6 md:px-8 lg:px-12 max-w-4xl mx-auto text-center space-y-6">
@@ -121,7 +121,7 @@ export default function FAQsClient() {
               placeholder="Search questions, keywords, or features (e.g. offline, PACS)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-3.5 bg-white border border-[#DCE4EA] focus:border-brand-teal/40 rounded-full text-slate-900 focus:outline-none focus:ring-1 focus:ring-brand-teal/20 transition-all text-sm md:text-base font-normal placeholder-slate-400"
+              className="w-full pl-12 pr-4 py-3.5 bg-white border border-[#DFE4E8] focus:border-brand-teal/40 rounded-full text-slate-900 focus:outline-none focus:ring-1 focus:ring-brand-teal/20 transition-all text-sm md:text-base font-normal placeholder-slate-400"
             />
           </div>
         </div>
@@ -129,15 +129,15 @@ export default function FAQsClient() {
 
       {/* Category Tabs Filter */}
       <section className="container px-6 md:px-8 lg:px-12 max-w-5xl mx-auto mb-12 relative z-10 select-none">
-        <div className="flex items-center gap-3 bg-[#E6EEF0] p-2 rounded-full border border-[#DCE4EA] overflow-x-auto scrollbar-none whitespace-nowrap md:justify-center w-full max-w-full">
+        <div className="flex items-center gap-3 bg-[#DFE4E8] p-2 rounded-full border border-[#DFE4E8] overflow-x-auto scrollbar-none whitespace-nowrap md:justify-center w-full max-w-full">
           {categories.map((cat) => (
             <button
               key={cat.value}
               onClick={() => setActiveCategory(cat.value)}
               className={`px-6 py-2.5 rounded-full text-xs sm:text-sm md:text-base font-semibold transition-all duration-300 shrink-0 ${
                 activeCategory === cat.value
-                  ? "bg-white text-slate-900 border border-[#DCE4EA] scale-[1.02]"
-                  : "text-[#5A6578] hover:text-slate-900 hover:bg-[#E6EEF0]/55"
+                  ? "bg-white text-slate-900 border border-[#DFE4E8] scale-[1.02]"
+                  : "text-[#55626E] hover:text-slate-900 hover:bg-[#DFE4E8]/55"
               }`}
             >
               {cat.label}
@@ -154,7 +154,7 @@ export default function FAQsClient() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="border border-[#DCE4EA] bg-white rounded-lg hover:border-brand-teal/40 transition-all duration-300 px-6 overflow-hidden"
+                className="border border-[#DFE4E8] bg-white rounded-lg hover:border-brand-teal/40 transition-all duration-300 px-6 overflow-hidden"
               >
                 <AccordionTrigger className="text-left font-bold text-slate-900 hover:text-brand-teal py-5 text-base md:text-lg select-none">
                   {faq.question}
@@ -169,7 +169,7 @@ export default function FAQsClient() {
                     {faq.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#E6EEF0] border border-[#E2EAEE] text-[#5A6578] uppercase tracking-wider"
+                        className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#DFE4E8] border border-[#DFE4E8] text-[#55626E] uppercase tracking-wider"
                       >
                         {tag}
                       </span>
@@ -180,10 +180,10 @@ export default function FAQsClient() {
             ))}
           </Accordion>
         ) : (
-          <div className="text-center py-12 space-y-3 bg-[#E6EEF0] rounded-3xl border border-dashed border-[#DCE4EA]">
+          <div className="text-center py-12 space-y-3 bg-[#DFE4E8] rounded-3xl border border-dashed border-[#DFE4E8]">
             <HelpCircle className="w-10 h-10 text-slate-300 mx-auto" />
             <h3 className="font-bold text-[#0A1A2F]">No matching questions found</h3>
-            <p className="text-sm text-[#5A6578] max-w-sm mx-auto">
+            <p className="text-sm text-[#55626E] max-w-sm mx-auto">
               Try searching for general keywords like &quot;EMR&quot;, &quot;voice&quot;, &quot;setup&quot;, or adjust your category tab filter.
             </p>
           </div>
@@ -192,7 +192,7 @@ export default function FAQsClient() {
 
       {/* Sales/Contact CTA Banner */}
       <section className="container px-6 md:px-8 lg:px-12 max-w-5xl mx-auto mt-20 select-none">
-        <div className="relative p-10 md:p-14 rounded-3xl bg-[#E6EEF0] text-white overflow-hidden shadow-teal-900/10 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="relative p-10 md:p-14 rounded-3xl bg-[#DFE4E8] text-white overflow-hidden shadow-teal-900/10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="absolute inset-0 bg-transparent bg-[size:32px_32px]"></div>
 
           <div className="relative z-10 space-y-4 max-w-2xl text-center md:text-left">
@@ -210,7 +210,7 @@ export default function FAQsClient() {
             <Button
               asChild
               size="lg"
-              className="px-8 py-6 text-base font-semibold bg-white text-slate-900 hover:bg-[#E6EEF0] rounded-full shadow-black/5 hover:translate-y-[-2px] transition-all duration-300"
+              className="px-8 py-6 text-base font-semibold bg-white text-slate-900 hover:bg-[#DFE4E8] rounded-full shadow-black/5 hover:translate-y-[-2px] transition-all duration-300"
             >
               <Link href="/contact">
                 Talk to Sales

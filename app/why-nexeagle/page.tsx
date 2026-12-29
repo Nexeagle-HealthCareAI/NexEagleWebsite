@@ -95,12 +95,12 @@ export default function Page() {
           <h2 id="facts-title" className="sr-only">Five facts</h2>
           <ol className="border-t border-[#0A1A2F]">
             {FACTS.map((f, i) => (
-              <li key={f.title} className="grid gap-3 border-b border-[#DCE4EA] py-8 lg:grid-cols-12 lg:gap-6">
-                <p className={`${mono} text-[#0E7A70] lg:col-span-1`}>{String(i + 1).padStart(2, "0")}</p>
+              <li key={f.title} className="grid gap-3 border-b border-[#DFE4E8] py-8 lg:grid-cols-12 lg:gap-6">
+                <p className={`${mono} text-[#0B6FCC] lg:col-span-1`}>{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="font-display text-[1.7rem] font-medium leading-tight text-[#0A1A2F] lg:col-span-4">{f.title}</h3>
                 <div className="lg:col-span-6 lg:col-start-7">
                   <p className="leading-relaxed text-[#3D4A5F]">{f.body}</p>
-                  <Link href={f.proof.href} className="mt-3 inline-flex font-medium text-[#0A1A2F] hover:text-[#0E7A70]">{f.proof.text} →</Link>
+                  <Link href={f.proof.href} className="mt-3 inline-flex font-medium text-[#0A1A2F] hover:text-[#0B6FCC]">{f.proof.text} →</Link>
                 </div>
               </li>
             ))}
@@ -108,8 +108,8 @@ export default function Page() {
         </div>
       </section>
 
-      <div className="border-t border-[#DCE4EA]"><OneRecord title="How the record moves through a patient's day" /></div>
-      <div className="border-t border-[#DCE4EA]"><LiveSites n="Live sites" /></div>
+      <div className="border-t border-[#DFE4E8]"><OneRecord title="How the record moves through a patient's day" /></div>
+      <div className="border-t border-[#DFE4E8]"><LiveSites n="Live sites" /></div>
       <HomeFAQ items={FAQ} title="Questions about NexEagle" intro="Short answers to what hospital owners ask first." />
       <ClosingCTA />
     </main>

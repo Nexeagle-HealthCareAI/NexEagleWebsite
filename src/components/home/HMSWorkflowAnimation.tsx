@@ -150,7 +150,7 @@ const HMSWorkflowAnimation = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Left Side: SVG Interactive Diagram (7 columns) */}
-        <div className="lg:col-span-7 bg-white/70 backdrop-blur-md rounded-3xl border border-[#DCE4EA] p-6 flex flex-col justify-center relative select-none h-[420px]">
+        <div className="lg:col-span-7 bg-white/70 backdrop-blur-md rounded-3xl border border-[#DFE4E8] p-6 flex flex-col justify-center relative select-none h-[420px]">
           <div className="absolute top-4 left-6 flex items-center gap-2">
             <span className={cn("w-2 h-2 rounded-full", isAutoPlaying ? "bg-emerald-500 animate-pulse" : "bg-amber-500")} />
             <span className="text-[10px] text-[#8A93A3] font-bold uppercase tracking-wider">
@@ -266,7 +266,7 @@ const HMSWorkflowAnimation = () => {
                 className={cn("transition-all duration-500", 
                   isNodeActive("opd") 
                     ? "fill-white stroke-brand-teal stroke-[3px]" 
-                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#C6D2DB]"
+                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#B9C3CC]"
                 )}
               />
               <foreignObject 
@@ -288,7 +288,7 @@ const HMSWorkflowAnimation = () => {
                 className={cn("transition-all duration-500", 
                   isNodeActive("lab") 
                     ? "fill-white stroke-brand-iris stroke-[3px]" 
-                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#C6D2DB]"
+                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#B9C3CC]"
                 )}
               />
               <foreignObject 
@@ -310,7 +310,7 @@ const HMSWorkflowAnimation = () => {
                 className={cn("transition-all duration-500", 
                   isNodeActive("rad") 
                     ? "fill-white stroke-brand-sky stroke-[3px]" 
-                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#C6D2DB]"
+                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#B9C3CC]"
                 )}
               />
               <foreignObject 
@@ -332,7 +332,7 @@ const HMSWorkflowAnimation = () => {
                 className={cn("transition-all duration-500", 
                   isNodeActive("ipd") 
                     ? "fill-white stroke-brand-teal stroke-[3px]" 
-                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#C6D2DB]"
+                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#B9C3CC]"
                 )}
               />
               <foreignObject 
@@ -354,7 +354,7 @@ const HMSWorkflowAnimation = () => {
                 className={cn("transition-all duration-500", 
                   isNodeActive("billing") 
                     ? "fill-white stroke-brand-sky stroke-[3px]" 
-                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#C6D2DB]"
+                    : "fill-white stroke-slate-200 stroke-2 hover:border-[#B9C3CC]"
                 )}
               />
               <foreignObject 
@@ -383,7 +383,7 @@ const HMSWorkflowAnimation = () => {
                   "w-full text-left p-3.5 rounded-md border transition-all duration-300 flex items-center justify-between shadow-xs",
                   step.id === activeStep
                     ? "bg-white border-brand-teal scale-[1.02]"
-                    : "bg-white/60 border-[#DCE4EA] text-[#5A6578] hover:bg-white hover:text-[#2B3850]"
+                    : "bg-white/60 border-[#DFE4E8] text-[#55626E] hover:bg-white hover:text-[#2B3850]"
                 )}
               >
                 <span className="text-xs font-bold font-sans truncate">{step.title}</span>
@@ -393,8 +393,8 @@ const HMSWorkflowAnimation = () => {
           </div>
 
           {/* Active Step Details Sheet */}
-          <div className="bg-white/90 border border-[#DCE4EA] rounded-lg p-5 space-y-3.5 min-h-[170px] animate-[fadeIn_0.3s_ease-out]">
-            <div className="flex justify-between items-center pb-2 border-b border-[#E2EAEE]">
+          <div className="bg-white/90 border border-[#DFE4E8] rounded-lg p-5 space-y-3.5 min-h-[170px] animate-[fadeIn_0.3s_ease-out]">
+            <div className="flex justify-between items-center pb-2 border-b border-[#DFE4E8]">
               <span className="text-[9px] uppercase font-black text-brand-teal tracking-widest bg-brand-teal/5 px-2.5 py-0.5 rounded-full">
                 Workflow Action
               </span>
@@ -405,7 +405,7 @@ const HMSWorkflowAnimation = () => {
               {activeStepData.desc}
             </p>
 
-            <div className="grid grid-cols-2 gap-3 pt-2 text-[10px] border-t border-[#E2EAEE]">
+            <div className="grid grid-cols-2 gap-3 pt-2 text-[10px] border-t border-[#DFE4E8]">
               <div>
                 <span className="text-[#8A93A3] font-semibold block">Key Integration:</span>
                 <span className="text-[#0A1A2F] font-bold block mt-0.5 truncate">{activeStepData.details.action}</span>
@@ -418,7 +418,7 @@ const HMSWorkflowAnimation = () => {
 
             <div className="flex flex-wrap gap-1.5 pt-1.5">
               {activeStepData.details.modulesUsed.map((modName, mIdx) => (
-                <span key={mIdx} className="bg-[#E6EEF0] text-[#3D4A5F] px-2 py-0.5 rounded text-[9px] font-semibold border border-[#DCE4EA]">
+                <span key={mIdx} className="bg-[#DFE4E8] text-[#3D4A5F] px-2 py-0.5 rounded text-[9px] font-semibold border border-[#DFE4E8]">
                   {modName}
                 </span>
               ))}

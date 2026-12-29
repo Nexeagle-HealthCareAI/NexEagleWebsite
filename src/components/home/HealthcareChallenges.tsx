@@ -11,12 +11,12 @@ const DoctorIllustration = () => (
     <svg viewBox="0 0 200 200" className="w-full h-full">
       <defs>
         <linearGradient id="docGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#0d9488" stopOpacity="0.8" />
+          <stop offset="0%" stopColor="#0B6FCC" stopOpacity="0.8" />
           <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.2" />
         </linearGradient>
         <radialGradient id="glowDoc" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#0d9488" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#0d9488" stopOpacity="0" />
+          <stop offset="0%" stopColor="#0B6FCC" stopOpacity="0.25" />
+          <stop offset="100%" stopColor="#0B6FCC" stopOpacity="0" />
         </radialGradient>
       </defs>
       
@@ -51,18 +51,18 @@ const DoctorIllustration = () => (
         <path 
           d="M88 85 C83 75, 75 75, 75 85 C75 96, 100 108, 100 114" 
           fill="none" 
-          stroke="#0d9488" 
+          stroke="#0B6FCC" 
           strokeWidth="2.5" 
           strokeLinecap="round" 
         />
         <path 
           d="M112 85 C117 75, 125 75, 125 85 C125 96, 100 108, 100 114" 
           fill="none" 
-          stroke="#0d9488" 
+          stroke="#0B6FCC" 
           strokeWidth="2.5" 
           strokeLinecap="round" 
         />
-        <circle cx="100" cy="116" r="3" fill="#0d9488" />
+        <circle cx="100" cy="116" r="3" fill="#0B6FCC" />
       </motion.g>
       
       {/* Floating Clipboard paper representing docs */}
@@ -75,7 +75,7 @@ const DoctorIllustration = () => (
         <line x1="131" y1="55" x2="154" y2="55" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" />
         <line x1="131" y1="62" x2="148" y2="62" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" />
         <line x1="131" y1="69" x2="152" y2="69" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" />
-        <line x1="131" y1="76" x2="142" y2="76" stroke="#0d9488" strokeWidth="1.5" strokeLinecap="round" />
+        <line x1="131" y1="76" x2="142" y2="76" stroke="#0B6FCC" strokeWidth="1.5" strokeLinecap="round" />
         
         {/* Red exclamation dot representing burden */}
         <circle cx="152" cy="76" r="2" fill="#ef4444" />
@@ -403,7 +403,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Doctor",
     question: "Why am I spending more time documenting than treating patients?",
     insight: "Administrative tasks continue to consume valuable clinical time, reducing focus on patient care.",
-    badgeStyle: "bg-[#E6EEF0] text-teal-700 border-teal-100/80",
+    badgeStyle: "bg-[#DFE4E8] text-teal-700 border-teal-100/80",
     textColor: "text-teal-600",
     illustration: DoctorIllustration
   },
@@ -412,7 +412,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Administrator",
     question: "Why do we still need multiple systems to manage a single patient journey?",
     insight: "Disconnected systems create inefficiencies, duplicate work and fragmented experiences.",
-    badgeStyle: "bg-[#E6EEF0] text-blue-700 border-blue-100/80",
+    badgeStyle: "bg-[#DFE4E8] text-blue-700 border-blue-100/80",
     textColor: "text-blue-600",
     illustration: AdminIllustration
   },
@@ -421,7 +421,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "CEO",
     question: "Patient volumes are growing. Why isn't operational efficiency improving with them?",
     insight: "Growth without connected workflows often increases complexity instead of productivity.",
-    badgeStyle: "bg-[#E6EEF0] text-[#0A1A2F] border-[#DCE4EA]",
+    badgeStyle: "bg-[#DFE4E8] text-[#0A1A2F] border-[#DFE4E8]",
     textColor: "text-[#0A1A2F]",
     illustration: CeoIllustration
   },
@@ -430,8 +430,8 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Lab Director",
     question: "Why are clinicians still waiting for reports that should already be available?",
     insight: "Disconnected diagnostic workflows can delay critical information and decision-making.",
-    badgeStyle: "bg-[#E6EEF0] text-[#0E7A70] border-[#C6D2DB]/80",
-    textColor: "text-[#0E7A70]",
+    badgeStyle: "bg-[#DFE4E8] text-[#0B6FCC] border-[#B9C3CC]/80",
+    textColor: "text-[#0B6FCC]",
     illustration: LabIllustration
   },
   {
@@ -439,7 +439,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Radiology Head",
     question: "Why does imaging data still feel disconnected from the rest of patient care?",
     insight: "Clinical decisions improve when imaging workflows integrate seamlessly with care delivery.",
-    badgeStyle: "bg-[#E6EEF0] text-cyan-700 border-cyan-100/80",
+    badgeStyle: "bg-[#DFE4E8] text-cyan-700 border-cyan-100/80",
     textColor: "text-cyan-600",
     illustration: RadiologyIllustration
   },
@@ -448,7 +448,7 @@ const stakeholders: Stakeholder[] = [
     tabLabel: "Operations",
     question: "Why can't I get a complete picture of what's happening across departments?",
     insight: "Leaders need real-time visibility across clinical, operational and financial workflows.",
-    badgeStyle: "bg-[#E6EEF0] text-emerald-700 border-emerald-100/80",
+    badgeStyle: "bg-[#DFE4E8] text-emerald-700 border-emerald-100/80",
     textColor: "text-emerald-600",
     illustration: OperationsIllustration
   }
@@ -561,7 +561,7 @@ export const HealthcareChallenges = () => {
   };
 
   return (
-    <section id="challenges" className="py-24 md:py-32 bg-[#E6EEF0] relative overflow-hidden">
+    <section id="challenges" className="py-24 md:py-32 bg-[#DFE4E8] relative overflow-hidden">
       
       {/* Background radial glows */}
       <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-brand-teal/5 rounded-full blur-[160px] pointer-events-none z-0"></div>
@@ -573,7 +573,7 @@ export const HealthcareChallenges = () => {
           <defs>
             <linearGradient id="titleLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.05" />
-              <stop offset="50%" stopColor="#0d9488" stopOpacity="0.7" />
+              <stop offset="50%" stopColor="#0B6FCC" stopOpacity="0.7" />
               <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.05" />
             </linearGradient>
           </defs>
@@ -640,7 +640,7 @@ export const HealthcareChallenges = () => {
                       initial="initial"
                       animate="animate"
                       exit="exit"
-                      className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight bg-[#E6EEF0] bg-clip-text text-transparent font-extrabold"
+                      className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight bg-[#DFE4E8] bg-clip-text text-transparent font-extrabold"
                     >
                       {titleWords[titleIndex]}
                     </motion.span>
@@ -652,7 +652,7 @@ export const HealthcareChallenges = () => {
                       transition={{ duration: 0.6, ease: "easeOut" }}
                       className="flex items-center justify-center flex-wrap text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight select-none py-4"
                     >
-                      <span className="bg-[#E6EEF0] bg-clip-text text-transparent drop-shadow-sm font-black">
+                      <span className="bg-[#DFE4E8] bg-clip-text text-transparent drop-shadow-sm font-black">
                         Now Connected
                       </span>
 
@@ -665,7 +665,7 @@ export const HealthcareChallenges = () => {
                             className="overflow-hidden flex items-center whitespace-nowrap"
                           >
                             <span className="text-[#0A1A2F] ml-3 sm:ml-4 font-extrabold">with</span>
-                            <span className="bg-[#E6EEF0] bg-clip-text text-transparent ml-3 sm:ml-4 font-black drop-shadow-sm">
+                            <span className="bg-[#DFE4E8] bg-clip-text text-transparent ml-3 sm:ml-4 font-black drop-shadow-sm">
                               NexEagle.
                             </span>
                           </motion.span>
@@ -701,7 +701,7 @@ export const HealthcareChallenges = () => {
                     
                     <a 
                       href="#ecosystem"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-[#E6EEF0] text-[#2B3850] font-semibold text-sm sm:text-base border border-[#DCE4EA] transition-all duration-300 hover:-translate-y-0.5"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-[#DFE4E8] text-[#2B3850] font-semibold text-sm sm:text-base border border-[#DFE4E8] transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <span>Explore Solutions</span>
                     </a>
@@ -719,7 +719,7 @@ export const HealthcareChallenges = () => {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 1.2, ease: [0.16, 1, 0.3, 1] as const }}
-                className="pt-16 border-t border-[#E2EAEE]"
+                className="pt-16 border-t border-[#DFE4E8]"
               >
                 <div className="text-center mb-8 w-full flex flex-col items-center justify-center">
                   <h3 className="text-xl sm:text-2xl font-bold text-[#0A1A2F] tracking-tight text-center w-full">
@@ -732,15 +732,15 @@ export const HealthcareChallenges = () => {
 
                 {/* Navigation Horizontal Pills */}
                 <div className="flex justify-center mb-8 w-full">
-                  <div className="flex items-center gap-2 p-1.5 bg-[#E6EEF0]/80 backdrop-blur-md rounded-lg border border-[#DCE4EA] overflow-x-auto max-w-full scrollbar-none snap-x">
+                  <div className="flex items-center gap-2 p-1.5 bg-[#DFE4E8]/80 backdrop-blur-md rounded-lg border border-[#DFE4E8] overflow-x-auto max-w-full scrollbar-none snap-x">
                     {stakeholders.map((sh, idx) => (
                       <button
                         key={idx}
                         onClick={() => handleTabClick(idx)}
                         className={`px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all duration-300 shrink-0 snap-align-center ${
                           activeIndex === idx
-                            ? "bg-white text-slate-900 border border-[#DCE4EA]"
-                            : "text-[#5A6578] hover:text-slate-900 hover:bg-white/40"
+                            ? "bg-white text-slate-900 border border-[#DFE4E8]"
+                            : "text-[#55626E] hover:text-slate-900 hover:bg-white/40"
                         }`}
                       >
                         {sh.tabLabel}
@@ -761,8 +761,8 @@ export const HealthcareChallenges = () => {
                 </div>
 
                 {/* Central Glassmorphism Card */}
-                <div className="relative w-full rounded-[2.5rem] bg-white/40 backdrop-blur-xl border border-[#DCE4EA] overflow-hidden">
-                  <div className="absolute inset-0 bg-[#E6EEF0] pointer-events-none z-0"></div>
+                <div className="relative w-full rounded-[2.5rem] bg-white/40 backdrop-blur-xl border border-[#DFE4E8] overflow-hidden">
+                  <div className="absolute inset-0 bg-[#DFE4E8] pointer-events-none z-0"></div>
                   
                   <div className="relative z-10 p-8 sm:p-12 md:p-16 min-h-[420px] flex items-center justify-center">
                     <AnimatePresence mode="wait">
@@ -818,7 +818,7 @@ export const HealthcareChallenges = () => {
                               initial={{ opacity: 0, y: 10 }}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.6, delay: 0.2 }}
-                              className="text-[#5A6578] text-sm sm:text-base font-semibold uppercase tracking-wider"
+                              className="text-[#55626E] text-sm sm:text-base font-semibold uppercase tracking-wider"
                             >
                               These challenges often have one thing in common.
                             </motion.p>
@@ -845,7 +845,7 @@ export const HealthcareChallenges = () => {
                               transition={{ duration: 0.8, delay: 2.8 }}
                               className="space-y-8"
                             >
-                              <h4 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-[#E6EEF0] tracking-tight">
+                              <h4 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-[#DFE4E8] tracking-tight">
                                 NexEagle Connects Them.
                               </h4>
                               
@@ -889,7 +889,7 @@ export const HealthcareChallenges = () => {
                   
                   {/* Progress Line */}
                   {!isPaused && activeIndex < 6 && (
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#E6EEF0]">
+                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#DFE4E8]">
                       <motion.div 
                         key={activeIndex}
                         initial={{ width: 0 }}

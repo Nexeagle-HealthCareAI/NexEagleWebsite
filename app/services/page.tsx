@@ -150,14 +150,14 @@ export default function ServicesPage() {
           <h2 id="svc-title" className="max-w-2xl font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#0A1A2F] sm:text-5xl">What we can do for you</h2>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map(({ Icon, name, line, items }, i) => (
-              <Reveal as="li" key={name} delay={(i % 3) * 0.06} className="spot-host border-t border-[#0A1A2F] pt-6 transition-[border-color,box-shadow] hover:border-[#0E7A70]/60">
-                <span className="grid h-11 w-11 place-items-center rounded-md border border-[#DCE4EA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
+              <Reveal as="li" key={name} delay={(i % 3) * 0.06} className="spot-host border-t border-[#0A1A2F] pt-6 transition-[border-color,box-shadow] hover:border-[#0B6FCC]/60">
+                <span className="grid h-11 w-11 place-items-center rounded-md border border-[#DFE4E8] text-[#0B6FCC]"><Icon className="h-5 w-5" /></span>
                 <h3 className="mt-5 font-display text-xl font-medium text-[#0A1A2F]">{name}</h3>
                 <p className="mt-1 text-[#3D4A5F]">{line}</p>
                 <ul className="mt-4 space-y-2">
                   {items.map((it) => (
                     <li key={it} className="flex items-start gap-2.5 text-sm text-[#0A1A2F]">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0E7A70]" strokeWidth={3} />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0B6FCC]" strokeWidth={3} />
                       <span className="text-[#0A1A2F]">{it}</span>
                     </li>
                   ))}
@@ -171,7 +171,7 @@ export default function ServicesPage() {
       <section className="bg-[#0A1A2F] py-20 text-white sm:py-28" aria-labelledby="proof-title">
         <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
           <div className="lg:col-span-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#7FD1C7]">Our own work</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#3CE0A0]">Our own work</p>
             <h2 id="proof-title" className="mt-3 font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-white sm:text-5xl">Built, shipped and used every day</h2>
             <p className="mt-4 max-w-md text-lg text-white/75">The best evidence of how we work is what we&apos;ve built for hospitals ourselves.</p>
           </div>
@@ -183,7 +183,7 @@ export default function ServicesPage() {
                     <span className="block font-display text-2xl font-medium text-white">{p.name}</span>
                     <span className="mt-1 block text-white/70">{p.what}</span>
                   </span>
-                  <span className="text-2xl text-[#7FD1C7] transition-transform group-hover:translate-x-1">→</span>
+                  <span className="text-2xl text-[#3CE0A0] transition-transform group-hover:translate-x-1">→</span>
                 </Link>
               </Reveal>
             ))}
@@ -196,8 +196,8 @@ export default function ServicesPage() {
           <h2 id="proc-title" className="font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#0A1A2F] sm:text-5xl">How a project runs</h2>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 0.06} className="border-t-2 border-[#0E7A70] pt-5">
-                <span className="font-display text-sm font-medium text-[#0E7A70]">0{i + 1}</span>
+              <Reveal as="li" key={s.title} delay={i * 0.06} className="border-t-2 border-[#0B6FCC] pt-5">
+                <span className="font-display text-sm font-medium text-[#0B6FCC]">0{i + 1}</span>
                 <h3 className="mt-2 font-display text-xl font-medium text-[#0A1A2F]">{s.title}</h3>
                 <p className="mt-1.5 leading-relaxed text-[#3D4A5F]">{s.body}</p>
               </Reveal>

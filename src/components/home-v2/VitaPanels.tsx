@@ -23,11 +23,11 @@ export const avatarFor = (agent: string) =>
 
 function Header({ agent, live = true }: { agent: string; live?: boolean }) {
   return (
-    <div className="flex items-center gap-2.5 border-b border-[#E2EAEE] px-4 py-3">
+    <div className="flex items-center gap-2.5 border-b border-[#DFE4E8] px-4 py-3">
       <Image src={avatarFor(agent)} alt="" width={36} height={36} className="h-9 w-9 rounded-full" />
       <div className="min-w-0 flex-1 leading-tight">
         <p className="font-display text-[0.95rem] font-semibold text-[#0A1A2F]">{agent}</p>
-        <p className="text-[11px] text-[#5A6578]">{live ? "Working now" : "Done"}</p>
+        <p className="text-[11px] text-[#55626E]">{live ? "Working now" : "Done"}</p>
       </div>
       <span className="relative flex h-2.5 w-2.5">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
@@ -47,7 +47,7 @@ function anim(i: number, base = 0.25, gap = 0.9) {
 }
 
 const Bubble = ({ me, children, i }: { me?: boolean; children: React.ReactNode; i: number }) => (
-  <motion.div {...anim(i)} className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-[13px] leading-snug ${me ? "ml-auto rounded-br-md bg-[#0A1A2F] text-white" : "rounded-bl-md bg-[#E6EEF0] text-[#0A1A2F]"}`}>
+  <motion.div {...anim(i)} className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-[13px] leading-snug ${me ? "ml-auto rounded-br-md bg-[#0A1A2F] text-white" : "rounded-bl-md bg-[#DFE4E8] text-[#0A1A2F]"}`}>
     {children}
   </motion.div>
 );
@@ -65,11 +65,11 @@ function FindPanel() {
         <motion.div key={d.n} {...anim(i + 2, 0.25, 0.6)} className="flex items-center justify-between gap-2 rounded-md border border-[#0A1A2F] bg-transparent px-3 py-2.5">
           <div className="min-w-0">
             <p className="text-[13px] font-semibold text-[#0A1A2F]">{d.n}</p>
-            <p className="text-[11px] text-[#5A6578]">{d.s}, {d.d}, {d.f}</p>
+            <p className="text-[11px] text-[#55626E]">{d.s}, {d.d}, {d.f}</p>
           </div>
           <div className="shrink-0 text-right">
             <p className="flex items-center justify-end gap-1 text-[11px] text-amber-600"><Star className="h-3 w-3 fill-current" />{d.r}</p>
-            <p className="text-[11px] font-semibold text-[#0E7A70]">{d.t}</p>
+            <p className="text-[11px] font-semibold text-[#0B6FCC]">{d.t}</p>
           </div>
         </motion.div>
       ))}
@@ -82,8 +82,8 @@ function BookPanel() {
     <div className="space-y-2.5 p-4">
       <Bubble me i={0}><span className="!text-white">Book Dr. Kumar at 11:30</span></Bubble>
       <Bubble i={1}>Done. I&apos;ve sent the details to your WhatsApp.</Bubble>
-      <motion.div {...anim(2)} className="rounded-lg border border-[#0E7A70]/30 bg-[#effaf8] p-3.5">
-        <div className="flex items-center gap-2 text-[#0E7A70]">
+      <motion.div {...anim(2)} className="rounded-lg border border-[#0B6FCC]/30 bg-[#effaf8] p-3.5">
+        <div className="flex items-center gap-2 text-[#0B6FCC]">
           <CalendarCheck className="h-4 w-4" />
           <span className="text-[12px] font-semibold">Appointment confirmed</span>
         </div>
@@ -100,24 +100,24 @@ function GoPanel() {
   return (
     <div className="space-y-2.5 p-4">
       <Bubble i={0}>Leave by 11:05 to be on time. It&apos;s 3.4 km, about 12 minutes.</Bubble>
-      <motion.div {...anim(1)} className="overflow-hidden rounded-lg border border-[#DCE4EA] bg-[#f3f7f7]">
+      <motion.div {...anim(1)} className="overflow-hidden rounded-lg border border-[#DFE4E8] bg-[#f3f7f7]">
         <svg viewBox="0 0 260 120" className="block h-[120px] w-full" aria-hidden>
           <path d="M0 30 H260 M0 80 H260 M60 0 V120 M170 0 V120" stroke="#dde6e7" strokeWidth="10" />
           <motion.path
             d="M28 98 C 60 98, 60 80, 90 80 S 140 80, 170 60 S 200 30, 232 26"
-            fill="none" stroke="#0E7A70" strokeWidth="4" strokeLinecap="round"
+            fill="none" stroke="#0B6FCC" strokeWidth="4" strokeLinecap="round"
             initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 2.4, ease: "easeInOut", delay: 1.1 }}
           />
-          <circle cx="28" cy="98" r="6" fill="#0E7A70" />
-          <rect x="222" y="14" width="20" height="20" rx="5" fill="#0E7A70" />
+          <circle cx="28" cy="98" r="6" fill="#0B6FCC" />
+          <rect x="222" y="14" width="20" height="20" rx="5" fill="#0B6FCC" />
           <path d="M232 19 v10 M227 24 h10" stroke="#fff" strokeWidth="2.4" />
         </svg>
         <div className="flex items-center justify-between px-3 py-2.5">
-          <span className="flex items-center gap-1.5 text-[12px] text-[#3D4A5F]"><MapPin className="h-3.5 w-3.5 text-[#0E7A70]" />City Care Hospital</span>
+          <span className="flex items-center gap-1.5 text-[12px] text-[#3D4A5F]"><MapPin className="h-3.5 w-3.5 text-[#0B6FCC]" />City Care Hospital</span>
           <span className="flex items-center gap-1 rounded-full bg-[#0A1A2F] px-2.5 py-1 text-[11px] font-semibold text-white"><Navigation className="h-3 w-3" />12 min</span>
         </div>
       </motion.div>
-      <motion.p {...anim(3)} className="text-center text-[11px] text-[#5A6578]">Arriving 11:24. The hospital already knows you&apos;re coming.</motion.p>
+      <motion.p {...anim(3)} className="text-center text-[11px] text-[#55626E]">Arriving 11:24. The hospital already knows you&apos;re coming.</motion.p>
     </div>
   );
 }
@@ -126,10 +126,10 @@ function LogPanel({ items, gap }: { items: string[]; gap: number }) {
   return (
     <ul className="space-y-2 p-4">
       {items.map((t, i) => (
-        <motion.li key={t} {...anim(i, 0.3, gap)} className="flex items-start gap-2.5 rounded-md bg-[#E6EEF0] px-3 py-2.5">
+        <motion.li key={t} {...anim(i, 0.3, gap)} className="flex items-start gap-2.5 rounded-md bg-[#DFE4E8] px-3 py-2.5">
           <motion.span
             initial={{ scale: 0.4, backgroundColor: "#cbd5e1" }}
-            animate={{ scale: 1, backgroundColor: "#0E7A70" }}
+            animate={{ scale: 1, backgroundColor: "#0B6FCC" }}
             transition={{ delay: 0.3 + i * gap + 0.45, duration: 0.3 }}
             className="mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full p-[3px] text-white"
           >
@@ -164,17 +164,17 @@ function RadPanel() {
             initial={reduce ? false : { opacity: 0, scale: 1.3 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: reduce ? 0 : b.d + 0.6, duration: 0.35 }}
-            className={`absolute rounded-md border-2 ${b.l === "Opacity" ? "border-amber-400" : "border-[#7FD1C7]"}`}
+            className={`absolute rounded-md border-2 ${b.l === "Opacity" ? "border-amber-400" : "border-[#3CE0A0]"}`}
             style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` }}
           >
-            <span className={`absolute -top-5 left-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[9.5px] font-semibold text-[#0b1220] ${b.l === "Opacity" ? "bg-amber-400" : "bg-[#7FD1C7]"}`}>
+            <span className={`absolute -top-5 left-0 whitespace-nowrap rounded px-1.5 py-0.5 text-[9.5px] font-semibold text-[#0b1220] ${b.l === "Opacity" ? "bg-amber-400" : "bg-[#3CE0A0]"}`}>
               {b.l} {b.c}
             </span>
           </motion.div>
         ))}
         <span className="absolute bottom-2 left-2 text-[10px] text-white/70">Chest PA, sample study</span>
       </div>
-      <motion.div {...anim(0, 2.6)} className="rounded-md border border-[#DCE4EA] bg-white p-3 text-[12px] leading-relaxed text-[#3D4A5F]">
+      <motion.div {...anim(0, 2.6)} className="rounded-md border border-[#DFE4E8] bg-white p-3 text-[12px] leading-relaxed text-[#3D4A5F]">
         <p><b className="text-[#0A1A2F]">Draft impression:</b> Patchy opacity in the right lower zone, suggestive of consolidation. Clinical correlation advised.</p>
       </motion.div>
       <motion.div {...anim(1, 2.6)} className="flex items-center justify-between rounded-md bg-[#0A1A2F] px-3 py-2.5">
@@ -188,7 +188,7 @@ function RadPanel() {
 export function StagePanel({ stage }: { stage: Stage }) {
   const s = STAGES.find((x) => x.key === stage)!;
   return (
-    <div className="overflow-hidden rounded-[1.4rem] border border-[#DCE4EA] bg-white/95 backdrop-blur">
+    <div className="overflow-hidden rounded-[1.4rem] border border-[#DFE4E8] bg-white/95 backdrop-blur">
       <Header agent={s.agent} />
       <MotionConfig reducedMotion="user">
       <div key={stage} className="min-h-[19.5rem]">

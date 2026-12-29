@@ -13,7 +13,7 @@ import { WHATSAPP } from "@/components/site/PageHero";
 const INTERESTS = ["1HMS hospital software", "1Rad PACS & AI reports", "1Lab", "1Pharma", "Vita for patients", "Not sure yet", "Just exploring for now"];
 const ROLES = ["Hospital owner / director", "Doctor", "Administrator / manager", "Radiologist / diagnostic centre", "Other"];
 
-const field = "h-12 w-full rounded-[4px] border border-[#C6D2DB] bg-white px-4 text-[0.98rem] text-[#0A1A2F] outline-none transition-colors placeholder:text-[#8A93A3] focus:border-[#0E7A70] focus:ring-4 focus:ring-[#0E7A70]/15";
+const field = "h-12 w-full rounded-[4px] border border-[#B9C3CC] bg-white px-4 text-[0.98rem] text-[#0A1A2F] outline-none transition-colors placeholder:text-[#8A93A3] focus:border-[#0B6FCC] focus:ring-4 focus:ring-[#0B6FCC]/15";
 
 export default function ContactClient() {
   const { contact } = useSiteContent();
@@ -73,7 +73,7 @@ export default function ContactClient() {
           <AnimatePresence mode="wait">
             {state === "sent" ? (
               <motion.div key="sent" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="py-10 text-center">
-                <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 16 }} className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#0E7A70] text-white">
+                <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 16 }} className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#0B6FCC] text-white">
                   <Check className="h-8 w-8" strokeWidth={3} />
                 </motion.span>
                 <h2 className="mt-6 font-display text-3xl font-medium tracking-[-0.02em] text-[#0A1A2F]">Thanks, {form.name.split(" ")[0] || "we've got it"}.</h2>
@@ -102,7 +102,7 @@ export default function ContactClient() {
                     {INTERESTS.map((i) => {
                       const on = interests.includes(i);
                       return (
-                        <button type="button" key={i} onClick={() => toggle(i)} aria-pressed={on} className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${on ? "border-[#0E7A70] bg-[#0E7A70] text-white" : "border-[#C6D2DB] bg-white text-[#0A1A2F] hover:border-[#0E7A70]"}`}>
+                        <button type="button" key={i} onClick={() => toggle(i)} aria-pressed={on} className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${on ? "border-[#0B6FCC] bg-[#0B6FCC] text-white" : "border-[#B9C3CC] bg-white text-[#0A1A2F] hover:border-[#0B6FCC]"}`}>
                           {on && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
                           <span className={on ? "text-white" : "text-[#0A1A2F]"}>{i}</span>
                         </button>
@@ -113,11 +113,11 @@ export default function ContactClient() {
                 <label className="block"><span className="mb-1.5 block text-sm font-medium text-[#0A1A2F]">Anything we should know? <span className="font-normal text-[#8A93A3]">(optional)</span></span>
                   <textarea rows={3} className={`${field} h-auto py-3`} value={form.message} onChange={set("message")} placeholder="Number of beds, current software, what you'd like to fix first…" />
                 </label>
-                {state === "error" && <p className="rounded-md bg-[#E6EEF0] px-4 py-3 text-sm text-rose-700">That didn&apos;t send. Please try again, or call or WhatsApp us on +91 80749 06808.</p>}
-                <button type="submit" disabled={state === "sending"} className="h-[3.25rem] w-full rounded-[4px] bg-[#0A1A2F] font-semibold text-white transition-colors hover:bg-[#14294A] disabled:opacity-60">
+                {state === "error" && <p className="rounded-md bg-[#DFE4E8] px-4 py-3 text-sm text-rose-700">That didn&apos;t send. Please try again, or call or WhatsApp us on +91 80749 06808.</p>}
+                <button type="submit" disabled={state === "sending"} className="h-[3.25rem] w-full rounded-[4px] bg-[#0A1A2F] font-semibold text-white transition-colors hover:bg-[#0E1F3D] disabled:opacity-60">
                   {state === "sending" ? "Sending…" : "Request my demo"}
                 </button>
-                <p className="text-center text-xs text-[#5A6578]">No obligation. We use these details only to contact you about NexEagle.</p>
+                <p className="text-center text-xs text-[#55626E]">No obligation. We use these details only to contact you about NexEagle.</p>
               </motion.form>
             )}
           </AnimatePresence>
@@ -125,28 +125,28 @@ export default function ContactClient() {
 
         {/* Other ways */}
         <aside className="border-t border-[#0A1A2F] lg:col-span-5">
-          <a href={WHATSAPP("Hi NexEagle, I'd like a demo for my hospital.")} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 border-b border-[#DCE4EA] px-1 py-5 transition-colors hover:bg-[#E6EEF0]">
-            <span className="grid h-10 w-10 shrink-0 place-items-center text-[#0E7A70]">
+          <a href={WHATSAPP("Hi NexEagle, I'd like a demo for my hospital.")} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 border-b border-[#DFE4E8] px-1 py-5 transition-colors hover:bg-[#DFE4E8]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center text-[#0B6FCC]">
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
             </span>
             <span><span className="block font-display text-lg font-medium text-[#0A1A2F]">WhatsApp us</span><span className="block text-sm text-[#3D4A5F]">Fastest reply, in English or Hindi</span></span>
           </a>
-          <a href={telHref(contact.phone)} data-spot className="flex items-center gap-4 border-b border-[#DCE4EA] px-1 py-5 transition-colors hover:bg-[#E6EEF0]">
-            <span className="grid h-10 w-10 shrink-0 place-items-center text-[#0E7A70]"><Phone className="h-5 w-5" /></span>
+          <a href={telHref(contact.phone)} data-spot className="flex items-center gap-4 border-b border-[#DFE4E8] px-1 py-5 transition-colors hover:bg-[#DFE4E8]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center text-[#0B6FCC]"><Phone className="h-5 w-5" /></span>
             <span><span className="block font-display text-lg font-medium text-[#0A1A2F]">{contact.phone}</span><span className="block text-sm text-[#3D4A5F]">Call us</span></span>
           </a>
-          <a href={`mailto:${contact.email}`} data-spot className="flex items-center gap-4 border-b border-[#DCE4EA] px-1 py-5 transition-colors hover:bg-[#E6EEF0]">
-            <span className="grid h-10 w-10 shrink-0 place-items-center text-[#0E7A70]"><Mail className="h-5 w-5" /></span>
+          <a href={`mailto:${contact.email}`} data-spot className="flex items-center gap-4 border-b border-[#DFE4E8] px-1 py-5 transition-colors hover:bg-[#DFE4E8]">
+            <span className="grid h-10 w-10 shrink-0 place-items-center text-[#0B6FCC]"><Mail className="h-5 w-5" /></span>
             <span><span className="block font-display text-lg font-medium text-[#0A1A2F]">{contact.email}</span><span className="block text-sm text-[#3D4A5F]">Email us</span></span>
           </a>
-          <div className="grid gap-x-6 border-b border-[#DCE4EA] sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div className="grid gap-x-6 border-b border-[#DFE4E8] sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <div className="py-5">
-              <MapPin className="h-5 w-5 text-[#0E7A70]" />
+              <MapPin className="h-5 w-5 text-[#0B6FCC]" />
               <p className="mt-3 font-medium text-[#0A1A2F]">{contact.office.replace(/,\s*India$/i, "")}</p>
               <p className="mt-1 text-sm text-[#3D4A5F]">Our team also works on site with hospitals in Bihar. Visits by appointment.</p>
             </div>
             <div className="py-5">
-              <Clock className="h-5 w-5 text-[#0E7A70]" />
+              <Clock className="h-5 w-5 text-[#0B6FCC]" />
               <p className="mt-3 font-medium text-[#0A1A2F]">Mon–Fri 9–6, Sat 10–4</p>
               <p className="mt-1 text-sm text-[#3D4A5F]">Closed Sunday. Live hospitals have a named support contact.</p>
             </div>
@@ -155,7 +155,7 @@ export default function ContactClient() {
             <p className="font-display font-medium text-[#0A1A2F]">What happens next</p>
             <ol className="mt-3 space-y-2.5 text-sm text-[#3D4A5F]">
               {["We call you within one working day.", "A 30-minute demo around your workflow.", "If it fits, we visit your hospital and plan go-live."].map((s, i) => (
-                <li key={s} className="flex gap-3"><span className="w-6 shrink-0 pt-0.5 font-mono text-[0.8rem] text-[#5A6578]">{i + 1}</span><span className="pt-0.5 text-[#3D4A5F]">{s}</span></li>
+                <li key={s} className="flex gap-3"><span className="w-6 shrink-0 pt-0.5 font-mono text-[0.8rem] text-[#55626E]">{i + 1}</span><span className="pt-0.5 text-[#3D4A5F]">{s}</span></li>
               ))}
             </ol>
           </div>

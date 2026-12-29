@@ -23,7 +23,7 @@ export function Photo({ k, className, sizes = "100vw", priority = false }: { k: 
   if (!(p.src as string)) {
     return (
       <div className={cn("relative grid place-items-center overflow-hidden bg-transparent", className)} role="img" aria-label={p.alt}>
-        <span className="rounded-full bg-white/70 px-3 py-1 text-xs text-[#5A6578]">Photo: {p.want}</span>
+        <span className="rounded-full bg-white/70 px-3 py-1 text-xs text-[#55626E]">Photo: {p.want}</span>
       </div>
     );
   }

@@ -73,7 +73,7 @@ export default function SecurityPage() {
         <ul className="mx-auto grid max-w-[1280px] gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3 lg:px-10">
           {PILLARS.map(({ Icon, title, body }, i) => (
             <Reveal as="li" key={title} delay={(i % 3) * 0.06} className="border-t border-[#0A1A2F] pt-6">
-              <span className="grid h-11 w-11 place-items-center rounded-md border border-[#DCE4EA] text-[#0E7A70]"><Icon className="h-5 w-5" /></span>
+              <span className="grid h-11 w-11 place-items-center rounded-md border border-[#DFE4E8] text-[#0B6FCC]"><Icon className="h-5 w-5" /></span>
               <h2 className="mt-4 font-display text-lg font-medium text-[#0A1A2F]">{title}</h2>
               <p className="mt-1.5 leading-relaxed text-[#3D4A5F]">{body}</p>
             </Reveal>
@@ -81,7 +81,7 @@ export default function SecurityPage() {
         </ul>
       </section>
 
-      <div id="details" className="scroll-mt-20 border-t border-[#DCE4EA] bg-white pt-16">
+      <div id="details" className="scroll-mt-20 border-t border-[#DFE4E8] bg-white pt-16">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <h2 className="font-display text-[2rem] font-medium tracking-[-0.015em] text-[#0A1A2F] sm:text-[2.6rem]">The details</h2>
           <p className="mt-3 max-w-2xl text-[#3D4A5F]">
@@ -95,17 +95,17 @@ export default function SecurityPage() {
         />
       </div>
 
-      <section className="bg-[#F3F7F6] py-20 sm:py-24" aria-labelledby="docs-title">
+      <section className="bg-[#F4F7FA] py-20 sm:py-24" aria-labelledby="docs-title">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <h2 id="docs-title" className="font-display text-[2rem] font-medium tracking-[-0.015em] text-[#0A1A2F] sm:text-[2.6rem]">Policies and documents</h2>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {DOCS.map((d) => (
               <li key={d.href}>
-                <Link href={d.href} data-spot className="group flex h-full flex-col border-t border-[#0A1A2F] pt-6 transition-colors hover:border-[#0E7A70]">
-                  <FileText className="h-5 w-5 text-[#0E7A70]" />
+                <Link href={d.href} data-spot className="group flex h-full flex-col border-t border-[#0A1A2F] pt-6 transition-colors hover:border-[#0B6FCC]">
+                  <FileText className="h-5 w-5 text-[#0B6FCC]" />
                   <span className="mt-4 font-display text-xl font-medium text-[#0A1A2F]">{d.title}</span>
                   <span className="mt-1 text-[#3D4A5F]">{d.body}</span>
-                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-[#0E7A70]">Read<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
+                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-[#0B6FCC]">Read<ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
                 </Link>
               </li>
             ))}

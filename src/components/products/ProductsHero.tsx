@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const ProductsHero = () => {
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-[#E6EEF0] pt-32 pb-20">
+    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-[#DFE4E8] pt-32 pb-20">
       
       {/* Background Grid - More visible */}
       <div className="absolute inset-0 bg-transparent bg-[size:64px_64px]"></div>
@@ -35,7 +35,7 @@ const ProductsHero = () => {
             <a href="#1hms" className="px-8 py-4 rounded-[4px] bg-blue-600 border-2 border-blue-800 text-white font-black text-lg hover:bg-blue-700 transition-colors">
               🏥 1HMS
             </a>
-            <a href="#1rad" className="px-8 py-4 rounded-[4px] bg-[#E6EEF0] border-2 border-[#C6D2DB] text-white font-black text-lg hover:bg-[#E6EEF0] transition-colors">
+            <a href="#1rad" className="px-8 py-4 rounded-[4px] bg-[#DFE4E8] border-2 border-[#B9C3CC] text-white font-black text-lg hover:bg-[#DFE4E8] transition-colors">
               📸 1Rad
             </a>
             <a href="#1lab" className="px-8 py-4 rounded-[4px] bg-green-600 border-2 border-green-800 text-white font-black text-lg hover:bg-green-700 transition-colors">

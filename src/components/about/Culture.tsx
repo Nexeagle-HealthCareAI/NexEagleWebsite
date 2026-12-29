@@ -56,9 +56,9 @@ const Culture = () => {
             {perks.map((perk, index) => (
               <div 
                 key={index}
-                className="p-8 rounded-lg bg-[#E6EEF0] border border-[#E2EAEE] hover:border-[#C6D2DB] transition-all duration-300"
+                className="p-8 rounded-lg bg-[#DFE4E8] border border-[#DFE4E8] hover:border-[#B9C3CC] transition-all duration-300"
               >
-                <div className="w-12 h-12 rounded-md bg-white border border-[#DCE4EA] flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-md bg-white border border-[#DFE4E8] flex items-center justify-center mb-4">
                   <span className="text-2xl">{perk.icon}</span>
                 </div>
                 
@@ -69,7 +69,7 @@ const Culture = () => {
           </div>
 
           {/* Culture Principles */}
-          <div className="p-10 rounded-3xl bg-[#E6EEF0] text-white">
+          <div className="p-10 rounded-3xl bg-[#DFE4E8] text-white">
             <h3 className="text-2xl font-bold mb-8 text-center">How We Work</h3>
             
             <div className="grid md:grid-cols-2 gap-8">

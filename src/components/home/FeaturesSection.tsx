@@ -36,7 +36,7 @@ const features: Feature[] = [
     shortTitle: "ABDM Integration",
     description: "Connect to India's national digital health ecosystem in one click. Instantly generate ABHA IDs for your patients, safely access unified medical histories, and process insurance claims faster.",
     icon: <ShieldCheck className="w-5 h-5" />,
-    accentColor: "text-indigo-600 bg-[#E6EEF0] border-indigo-100",
+    accentColor: "text-indigo-600 bg-[#DFE4E8] border-indigo-100",
   },
   {
     id: 4,
@@ -44,7 +44,7 @@ const features: Feature[] = [
     shortTitle: "Analytics & KPIs",
     description: "Maintain complete control over your facility's operations. Access real-time analytics, track daily KPIs, monitor outpatient queues, and optimize healthcare delivery from one central dashboard.",
     icon: <CalendarClock className="w-5 h-5" />,
-    accentColor: "text-amber-600 bg-[#E6EEF0] border-amber-100",
+    accentColor: "text-amber-600 bg-[#DFE4E8] border-amber-100",
   },
 ];
 
@@ -77,7 +77,7 @@ export const FeaturesSection = () => {
   }, [activeTab]);
 
   return (
-    <section id="features" className="py-20 lg:py-28 bg-[#E6EEF0] relative overflow-hidden select-none">
+    <section id="features" className="py-20 lg:py-28 bg-[#DFE4E8] relative overflow-hidden select-none">
       {/* Background elements */}
       <div className="absolute top-1/3 right-0 w-96 h-96 bg-brand-teal/5 rounded-full blur-[120px] pointer-events-none -z-10" />
       <div className="absolute bottom-1/3 left-0 w-96 h-96 bg-brand-sky/5 rounded-full blur-[120px] pointer-events-none -z-10" />
@@ -109,8 +109,8 @@ export const FeaturesSection = () => {
                   onClick={() => setActiveTab(idx)}
                   className={`text-left p-6 rounded-3xl border transition-all duration-300 relative group flex gap-4 ${
                     isActive 
-                      ? "bg-white border-[#DCE4EA] shadow-soft" 
-                      : "bg-transparent border-transparent hover:bg-[#E6EEF0]/50"
+                      ? "bg-white border-[#DFE4E8] shadow-soft" 
+                      : "bg-transparent border-transparent hover:bg-[#DFE4E8]/50"
                   }`}
                 >
                   {/* Left Active Line Indicator */}
@@ -128,7 +128,7 @@ export const FeaturesSection = () => {
                     <span className={`text-[10px] uppercase font-bold tracking-widest ${isActive ? "text-brand-teal" : "text-[#8A93A3]"}`}>
                       {item.shortTitle}
                     </span>
-                    <h3 className={`text-base sm:text-lg font-bold leading-tight font-display ${isActive ? "text-slate-900" : "text-[#5A6578] group-hover:text-[#0A1A2F]"}`}>
+                    <h3 className={`text-base sm:text-lg font-bold leading-tight font-display ${isActive ? "text-slate-900" : "text-[#55626E] group-hover:text-[#0A1A2F]"}`}>
                       {item.title}
                     </h3>
                     {isActive && (
@@ -155,7 +155,7 @@ export const FeaturesSection = () => {
                   <span className="w-3 h-3 rounded-full bg-amber-500/80" />
                   <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
                 </div>
-                <div className="text-[10px] font-bold text-[#5A6578] uppercase tracking-widest flex items-center gap-1 bg-slate-900/50 px-3 py-1 rounded-full border border-slate-900">
+                <div className="text-[10px] font-bold text-[#55626E] uppercase tracking-widest flex items-center gap-1 bg-slate-900/50 px-3 py-1 rounded-full border border-slate-900">
                   <span className="w-1.5 h-1.5 rounded-full bg-brand-teal animate-pulse" />
                   <span>NEXEAGLE OS Simulation</span>
                 </div>
@@ -202,7 +202,7 @@ export const FeaturesSection = () => {
                       </div>
                       <div className="space-y-1 min-w-0">
                         <span className="text-xs font-bold text-slate-200 block truncate">Amit Sharma, Male (48y)</span>
-                        <p className="text-[10px] text-[#5A6578] leading-none">History: Gastritis, Cardiac Arrhythmia</p>
+                        <p className="text-[10px] text-[#55626E] leading-none">History: Gastritis, Cardiac Arrhythmia</p>
                       </div>
                     </div>
 
@@ -226,7 +226,7 @@ export const FeaturesSection = () => {
                 {/* 3. ABDM Integration Simulation */}
                 {activeTab === 2 && (
                   <div className="space-y-4 animate-[fadeIn_0.3s_ease-out]">
-                    <div className="max-w-sm mx-auto bg-[#E6EEF0] border border-indigo-900/50 rounded-3xl p-5 relative overflow-hidden">
+                    <div className="max-w-sm mx-auto bg-[#DFE4E8] border border-indigo-900/50 rounded-3xl p-5 relative overflow-hidden">
                       <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-full blur-[20px] pointer-events-none" />
                       
                       <div className="flex justify-between items-start mb-6">
@@ -239,15 +239,15 @@ export const FeaturesSection = () => {
 
                       <div className="space-y-3 pt-2">
                         <div className="flex justify-between border-b border-slate-800 pb-2">
-                          <span className="text-[10px] text-[#5A6578] uppercase">Patient Name</span>
+                          <span className="text-[10px] text-[#55626E] uppercase">Patient Name</span>
                           <span className="text-[11px] font-semibold text-slate-200">Amit Kumar Sharma</span>
                         </div>
                         <div className="flex justify-between border-b border-slate-800 pb-2">
-                          <span className="text-[10px] text-[#5A6578] uppercase">ABHA Address</span>
+                          <span className="text-[10px] text-[#55626E] uppercase">ABHA Address</span>
                           <span className="text-[11px] font-mono font-semibold text-brand-teal">amitsharma@abha</span>
                         </div>
                         <div className="flex justify-between pb-1">
-                          <span className="text-[10px] text-[#5A6578] uppercase">ABHA Number</span>
+                          <span className="text-[10px] text-[#55626E] uppercase">ABHA Number</span>
                           <span className="text-[11px] font-mono font-semibold text-slate-200">14-1234-5678-9012</span>
                         </div>
                       </div>
@@ -271,7 +271,7 @@ export const FeaturesSection = () => {
                     {/* Stats Grid */}
                     <div className="grid grid-cols-3 gap-3">
                       <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg flex flex-col justify-center">
-                        <span className="text-[8px] font-bold text-[#5A6578] uppercase tracking-wider">OPD Patients</span>
+                        <span className="text-[8px] font-bold text-[#55626E] uppercase tracking-wider">OPD Patients</span>
                         <div className="flex items-baseline gap-1.5 mt-1">
                           <span className="text-base sm:text-lg font-extrabold text-slate-200">142</span>
                           <span className="text-[8px] font-bold text-emerald-400">+12%</span>
@@ -279,7 +279,7 @@ export const FeaturesSection = () => {
                       </div>
 
                       <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg flex flex-col justify-center">
-                        <span className="text-[8px] font-bold text-[#5A6578] uppercase tracking-wider">Avg Wait Time</span>
+                        <span className="text-[8px] font-bold text-[#55626E] uppercase tracking-wider">Avg Wait Time</span>
                         <div className="flex items-baseline gap-1.5 mt-1">
                           <span className="text-base sm:text-lg font-extrabold text-slate-200">14m</span>
                           <span className="text-[8px] font-bold text-emerald-400">-3m</span>
@@ -287,7 +287,7 @@ export const FeaturesSection = () => {
                       </div>
 
                       <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg flex flex-col justify-center">
-                        <span className="text-[8px] font-bold text-[#5A6578] uppercase tracking-wider">Total Billing</span>
+                        <span className="text-[8px] font-bold text-[#55626E] uppercase tracking-wider">Total Billing</span>
                         <div className="flex items-baseline gap-1.5 mt-1">
                           <span className="text-base sm:text-lg font-extrabold text-slate-200">₹78.4K</span>
                           <span className="text-[8px] font-bold text-emerald-400">+8%</span>

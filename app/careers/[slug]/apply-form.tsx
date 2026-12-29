@@ -8,14 +8,14 @@ import type { CareerAsks, CareerQuestion } from "@/lib/careers";
 // The application form. Sent to this site's own /api/careers/apply/{slug}, which forwards it to the NexEagle CMS.
 // Files are checked here for type and size only to save the applicant a wasted upload; the CMS checks them again.
 
-const field = "h-12 w-full rounded-[4px] border border-[#C6D2DB] bg-white px-4 text-[0.98rem] text-[#0A1A2F] outline-none transition-colors placeholder:text-[#8A93A3] focus:border-[#0E7A70] focus:ring-4 focus:ring-[#0E7A70]/15";
-const area = "w-full rounded-[4px] border border-[#C6D2DB] bg-white px-4 py-3 text-[0.98rem] text-[#0A1A2F] outline-none transition-colors placeholder:text-[#8A93A3] focus:border-[#0E7A70] focus:ring-4 focus:ring-[#0E7A70]/15";
+const field = "h-12 w-full rounded-[4px] border border-[#B9C3CC] bg-white px-4 text-[0.98rem] text-[#0A1A2F] outline-none transition-colors placeholder:text-[#8A93A3] focus:border-[#0B6FCC] focus:ring-4 focus:ring-[#0B6FCC]/15";
+const area = "w-full rounded-[4px] border border-[#B9C3CC] bg-white px-4 py-3 text-[0.98rem] text-[#0A1A2F] outline-none transition-colors placeholder:text-[#8A93A3] focus:border-[#0B6FCC] focus:ring-4 focus:ring-[#0B6FCC]/15";
 const label = "mb-1.5 block text-sm font-semibold text-[#0A1A2F]";
 const MAX = 5 * 1024 * 1024;
 const ACCEPT = ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 function Opt({ on }: { on: boolean }) {
-  return on ? <span className="font-normal text-[#5A6578]"> (optional)</span> : null;
+  return on ? <span className="font-normal text-[#55626E]"> (optional)</span> : null;
 }
 
 function FilePick({ id, name, required, file, onPick, error }: { id: string; name: string; required: boolean; file: File | null; onPick: (f: File | null) => void; error: string | null }) {
@@ -24,12 +24,12 @@ function FilePick({ id, name, required, file, onPick, error }: { id: string; nam
     <div>
       <input ref={ref} id={id} name={name} type="file" accept={ACCEPT} className="sr-only" aria-required={required}
         onChange={(e) => onPick(e.target.files?.[0] ?? null)} aria-describedby={`${id}-help`} />
-      <label htmlFor={id} className="flex cursor-pointer items-center gap-3 rounded-md border border-dashed border-[#C6D2DB] bg-white px-4 py-3 hover:border-[#0E7A70]">
-        {file ? <FileText className="h-5 w-5 text-[#0E7A70]" aria-hidden="true" /> : <Upload className="h-5 w-5 text-[#8A93A3]" aria-hidden="true" />}
+      <label htmlFor={id} className="flex cursor-pointer items-center gap-3 rounded-md border border-dashed border-[#B9C3CC] bg-white px-4 py-3 hover:border-[#0B6FCC]">
+        {file ? <FileText className="h-5 w-5 text-[#0B6FCC]" aria-hidden="true" /> : <Upload className="h-5 w-5 text-[#8A93A3]" aria-hidden="true" />}
         <span className="flex-1 truncate text-[0.98rem] text-[#0A1A2F]">{file ? file.name : "Choose a file"}</span>
-        <span className="text-sm font-semibold text-[#0E7A70]">{file ? "Change" : "Browse"}</span>
+        <span className="text-sm font-semibold text-[#0B6FCC]">{file ? "Change" : "Browse"}</span>
       </label>
-      <p id={`${id}-help`} className={`mt-1 text-xs ${error ? "text-red-600" : "text-[#5A6578]"}`}>{error ?? "PDF or Word, up to 5 MB"}</p>
+      <p id={`${id}-help`} className={`mt-1 text-xs ${error ? "text-red-600" : "text-[#55626E]"}`}>{error ?? "PDF or Word, up to 5 MB"}</p>
     </div>
   );
 }
@@ -72,11 +72,11 @@ export default function ApplyForm({ slug, title, asks, questions }: { slug: stri
 
   if (state === "sent") {
     return (
-      <div className="rounded-lg border border-[#0E7A70]/40 bg-[#E6EEF0] p-6 sm:p-8" role="status">
-        <CheckCircle2 className="h-8 w-8 text-[#0E7A70]" aria-hidden="true" />
+      <div className="rounded-lg border border-[#0B6FCC]/40 bg-[#DFE4E8] p-6 sm:p-8" role="status">
+        <CheckCircle2 className="h-8 w-8 text-[#0B6FCC]" aria-hidden="true" />
         <p className="mt-3 font-display text-2xl font-medium text-[#0A1A2F]">Thank you. Your application has reached us.</p>
         <p className="mt-2 text-[#3D4A5F]">We have emailed you a receipt. The team reads every application, and if your experience fits {slug === "general" ? "a role" : "the role"}, someone will contact you by email or phone.</p>
-        <Link href="/careers" className="mt-5 inline-flex h-11 items-center rounded-[4px] border border-[#C6D2DB] bg-white px-5 font-medium text-[#0A1A2F] hover:border-[#0A1A2F]">See all roles</Link>
+        <Link href="/careers" className="mt-5 inline-flex h-11 items-center rounded-[4px] border border-[#B9C3CC] bg-white px-5 font-medium text-[#0A1A2F] hover:border-[#0A1A2F]">See all roles</Link>
       </div>
     );
   }
@@ -118,7 +118,7 @@ export default function ApplyForm({ slug, title, asks, questions }: { slug: stri
             ) : (
               <textarea id="letter" name="letter" rows={6} required={letterRequired} maxLength={8000} className={area} placeholder="A few paragraphs is plenty." />
             )}
-            <button type="button" className="mt-1 text-sm font-semibold text-[#0E7A70] hover:text-[#0A1A2F]" onClick={() => setLetterAsFile((v) => !v)}>
+            <button type="button" className="mt-1 text-sm font-semibold text-[#0B6FCC] hover:text-[#0A1A2F]" onClick={() => setLetterAsFile((v) => !v)}>
               {letterAsFile ? "Or write it here instead" : "Or upload it as a file"}
             </button>
           </div>
@@ -130,16 +130,16 @@ export default function ApplyForm({ slug, title, asks, questions }: { slug: stri
         <div className="hidden" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
         <div className="sm:col-span-2">
           <label className="flex items-start gap-3 text-sm text-[#3D4A5F]">
-            <input type="checkbox" name="consent" value="true" required className="mt-1 h-4 w-4 accent-[#0E7A70]" />
-            <span>I agree that NexEagle keeps my application to consider me for this and similar roles, as the <Link href="/privacy#job-applications" className="font-semibold text-[#0E7A70] underline">privacy policy</Link> explains.</span>
+            <input type="checkbox" name="consent" value="true" required className="mt-1 h-4 w-4 accent-[#0B6FCC]" />
+            <span>I agree that NexEagle keeps my application to consider me for this and similar roles, as the <Link href="/privacy#job-applications" className="font-semibold text-[#0B6FCC] underline">privacy policy</Link> explains.</span>
           </label>
         </div>
       </div>
       {error && <p className="mt-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
-      <button type="submit" disabled={state === "sending"} className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-[4px] bg-[#0A1A2F] font-medium text-white hover:bg-[#14294A] disabled:opacity-60">
+      <button type="submit" disabled={state === "sending"} className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-[4px] bg-[#0A1A2F] font-medium text-white hover:bg-[#0E1F3D] disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Send application"}
       </button>
-      <p className="mt-2 text-center text-xs text-[#5A6578]">You&apos;ll get an email that we&apos;ve received it.</p>
+      <p className="mt-2 text-center text-xs text-[#55626E]">You&apos;ll get an email that we&apos;ve received it.</p>
     </form>
   );
 }

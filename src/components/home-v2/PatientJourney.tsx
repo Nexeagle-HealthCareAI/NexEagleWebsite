@@ -13,20 +13,20 @@ import { STEPS, type Col, type Step } from "@/lib/journeySteps";
 export type { Col, Step };
 
 const TONE = {
-  inn: { panel: "bg-[#E6EEF0]", head: "text-[#5A6578]", on: "ring-slate-300" },
-  vita: { panel: "bg-[#0E7A70]", head: "text-white/85", on: "ring-white" },
-  out: { panel: "bg-[#0A1A2F]", head: "text-white/70", on: "ring-[#7FD1C7]" },
+  inn: { panel: "bg-[#DFE4E8]", head: "text-[#55626E]", on: "ring-slate-300" },
+  vita: { panel: "bg-[#0B6FCC]", head: "text-white/85", on: "ring-white" },
+  out: { panel: "bg-[#0A1A2F]", head: "text-white/70", on: "ring-[#3CE0A0]" },
 } as const;
 
 /* Dots travelling along the arrow between two columns */
 function Flow({ vertical = false }: { vertical?: boolean }) {
   return (
     <div className={`relative flex shrink-0 items-center justify-center ${vertical ? "h-8 w-full" : "h-full w-8"}`} aria-hidden>
-      <span className={`absolute ${vertical ? "left-1/2 top-0 h-full w-0 -translate-x-1/2 border-l border-dashed" : "left-0 top-1/2 h-0 w-full -translate-y-1/2 border-t border-dashed"} border-[#C6D2DB]`} />
+      <span className={`absolute ${vertical ? "left-1/2 top-0 h-full w-0 -translate-x-1/2 border-l border-dashed" : "left-0 top-1/2 h-0 w-full -translate-y-1/2 border-t border-dashed"} border-[#B9C3CC]`} />
       {[0, 1, 2].map((k) => (
         <motion.span
           key={k}
-          className="absolute h-1.5 w-1.5 rounded-full bg-[#0E7A70]"
+          className="absolute h-1.5 w-1.5 rounded-full bg-[#0B6FCC]"
           style={vertical ? { left: "calc(50% - 3px)" } : { top: "calc(50% - 3px)" }}
           animate={vertical ? { top: ["0%", "100%"], opacity: [0, 1, 0] } : { left: ["0%", "100%"], opacity: [0, 1, 0] }}
           transition={{ duration: 1.2, repeat: Infinity, delay: k * 0.4, ease: "linear" }}
@@ -61,7 +61,7 @@ function Column({ col, tone, from, lit, avatar }: { col: Col; tone: keyof typeof
               transition={{ duration: 0.35 }}
               className={`relative flex items-center gap-2 rounded-md bg-white px-2.5 py-2 text-[12px] leading-snug sm:text-[12.5px] ${now ? `ring-2 ${t.on}` : ""}`}
             >
-              <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full transition-colors duration-300 ${on ? (dark ? "bg-[#0E7A70] text-white" : "bg-[#0A1A2F] text-white") : "bg-slate-200 text-transparent"}`}>
+              <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full transition-colors duration-300 ${on ? (dark ? "bg-[#0B6FCC] text-white" : "bg-[#0A1A2F] text-white") : "bg-slate-200 text-transparent"}`}>
                 <Check className="h-2.5 w-2.5" strokeWidth={4} />
               </span>
               <span className="min-w-0 text-[#0A1A2F]">{it}</span>
@@ -116,12 +116,12 @@ function Card({ s, i, n, progress }: { s: Step; i: number; n: number; progress: 
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="origin-top rounded-lg border border-[#DCE4EA] bg-white p-5 sm:p-8 lg:grid lg:min-h-[25rem] lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10"
+        className="origin-top rounded-lg border border-[#DFE4E8] bg-white p-5 sm:p-8 lg:grid lg:min-h-[25rem] lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10"
       >
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-[#0A1A2F] font-display text-sm font-semibold text-white">{i + 1}</span>
-            <span className="rounded-full border border-[#DCE4EA] px-3 py-1 text-sm font-medium text-[#0E7A70]">{s.agent}</span>
+            <span className="rounded-full border border-[#DFE4E8] px-3 py-1 text-sm font-medium text-[#0B6FCC]">{s.agent}</span>
           </div>
           <h3 className="mt-5 font-display text-[1.6rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0A1A2F] sm:text-[2rem]">{s.title}</h3>
           <p className="mt-3 leading-relaxed text-[#3D4A5F]">{s.body}</p>

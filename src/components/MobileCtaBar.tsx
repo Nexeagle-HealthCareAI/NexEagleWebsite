@@ -13,12 +13,12 @@ export default function MobileCtaBar() {
     <>
       <div aria-hidden className="h-[5.25rem] lg:hidden" />
       {!own && (
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#DCE4EA] bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#DFE4E8] bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl lg:hidden">
         <div className="mx-auto grid max-w-xl grid-cols-2 gap-2.5">
           <Link
             href="/contact"
             data-track="bar_demo"
-            className="flex h-12 items-center justify-center rounded-[4px] bg-[#0A1A2F] font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]"
+            className="flex h-12 items-center justify-center rounded-[4px] bg-[#0A1A2F] font-medium text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6FCC]"
           >
             Book a demo
           </Link>
@@ -27,7 +27,7 @@ export default function MobileCtaBar() {
             target="_blank"
             rel="noopener noreferrer"
             data-track="bar_whatsapp"
-            className="flex h-12 items-center justify-center rounded-[4px] border border-[#C6D2DB] bg-white font-medium text-[#0A1A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]"
+            className="flex h-12 items-center justify-center rounded-[4px] border border-[#B9C3CC] bg-white font-medium text-[#0A1A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6FCC]"
           >
             WhatsApp
           </a>

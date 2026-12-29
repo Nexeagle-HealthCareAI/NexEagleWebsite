@@ -1,6 +1,6 @@
 const TrustedBy = () => {
   return (
-    <section className="py-12 bg-[#E6EEF0] border-y border-[#DCE4EA]">
+    <section className="py-12 bg-[#DFE4E8] border-y border-[#DFE4E8]">
       <div className="container px-6 md:px-8 lg:px-12">
         <div className="max-w-6xl mx-auto">
           <p className="text-center text-sm font-semibold text-[#3D4A5F] mb-8">
@@ -11,22 +11,22 @@ const TrustedBy = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center opacity-60">
             <div className="text-center">
               <div className="w-32 h-16 bg-slate-200 rounded-lg flex items-center justify-center">
-                <span className="text-xs text-[#5A6578] font-semibold">Hospital Logo</span>
+                <span className="text-xs text-[#55626E] font-semibold">Hospital Logo</span>
               </div>
             </div>
             <div className="text-center">
               <div className="w-32 h-16 bg-slate-200 rounded-lg flex items-center justify-center">
-                <span className="text-xs text-[#5A6578] font-semibold">Clinic Logo</span>
+                <span className="text-xs text-[#55626E] font-semibold">Clinic Logo</span>
               </div>
             </div>
             <div className="text-center">
               <div className="w-32 h-16 bg-slate-200 rounded-lg flex items-center justify-center">
-                <span className="text-xs text-[#5A6578] font-semibold">Business Logo</span>
+                <span className="text-xs text-[#55626E] font-semibold">Business Logo</span>
               </div>
             </div>
             <div className="text-center">
               <div className="w-32 h-16 bg-slate-200 rounded-lg flex items-center justify-center">
-                <span className="text-xs text-[#5A6578] font-semibold">Company Logo</span>
+                <span className="text-xs text-[#55626E] font-semibold">Company Logo</span>
               </div>
             </div>
           </div>
@@ -42,7 +42,7 @@ const TrustedBy = () => {
               <span className="text-sm font-semibold text-[#2B3850]">100+ projects delivered</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-[#E6EEF0]"></div>
+              <div className="w-2 h-2 rounded-full bg-[#DFE4E8]"></div>
               <span className="text-sm font-semibold text-[#2B3850]">Any industry welcome</span>
             </div>
           </div>

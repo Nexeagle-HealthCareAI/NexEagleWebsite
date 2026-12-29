@@ -41,15 +41,15 @@ export default function LegalPage({
         {/* contents */}
         <nav aria-label="On this page" className="min-w-0 lg:col-span-4">
           <div className="lg:sticky lg:top-24">
-            {updated && <p className="mb-4 text-sm text-[#5A6578]">Last updated {updated}</p>}
+            {updated && <p className="mb-4 text-sm text-[#55626E]">Last updated {updated}</p>}
             <p className="mb-2 text-sm font-semibold text-[#0A1A2F]">On this page</p>
-            <ol className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] lg:block lg:space-y-0.5 lg:overflow-visible lg:border-l lg:border-[#DCE4EA] lg:pb-0">
+            <ol className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none] lg:block lg:space-y-0.5 lg:overflow-visible lg:border-l lg:border-[#DFE4E8] lg:pb-0">
               {sections.map((s, i) => (
                 <li key={s.id} className="shrink-0">
                   <a
                     href={`#${s.id}`}
                     className={`block whitespace-nowrap rounded-[4px] border px-3.5 py-1.5 text-sm transition-colors lg:-ml-px lg:whitespace-normal lg:rounded-none lg:border-0 lg:border-l-2 lg:px-4 lg:py-2 ${
-                      active === s.id ? "border-[#0E7A70] border border-[#DCE4EA] font-semibold text-[#0A1A2F] lg:bg-transparent" : "border-[#DCE4EA] text-[#5A6578] hover:text-[#0A1A2F] lg:border-transparent"
+                      active === s.id ? "border-[#0B6FCC] border border-[#DFE4E8] font-semibold text-[#0A1A2F] lg:bg-transparent" : "border-[#DFE4E8] text-[#55626E] hover:text-[#0A1A2F] lg:border-transparent"
                     }`}
                   >
                     <span className="mr-1.5 text-[#8A93A3]">{i + 1}.</span>
@@ -72,7 +72,7 @@ export default function LegalPage({
                   <span className="mr-2 text-slate-300">{i + 1}.</span>
                   {s.title}
                 </h2>
-                {s.description && <p className="mt-2 text-[#5A6578]">{s.description}</p>}
+                {s.description && <p className="mt-2 text-[#55626E]">{s.description}</p>}
                 <div className="mt-5 space-y-5">
                   {s.content.map((c, k) => (
                     <div key={k}>
@@ -82,7 +82,7 @@ export default function LegalPage({
                         <ul className="mt-2.5 max-w-[44rem] space-y-2">
                           {c.items.map((it) => (
                             <li key={it} className="flex gap-3 leading-relaxed text-[#2B3850]">
-                              <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0E7A70]" />
+                              <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B6FCC]" />
                               <span className="text-[#2B3850]">{it}</span>
                             </li>
                           ))}
@@ -95,13 +95,13 @@ export default function LegalPage({
             ))}
           </div>
 
-          <div className="mt-16 flex flex-col gap-4 rounded-lg bg-[#E6EEF0] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="mt-16 flex flex-col gap-4 rounded-lg bg-[#DFE4E8] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <p className="font-display text-xl font-medium text-[#0A1A2F]">{contact.title}</p>
               <p className="mt-1 max-w-lg text-[#3D4A5F]">{contact.body}</p>
-              <p className="mt-2 text-sm text-[#5A6578]">NexEagle, Kolkata, West Bengal, India</p>
+              <p className="mt-2 text-sm text-[#55626E]">NexEagle, Kolkata, West Bengal, India</p>
             </div>
-            <a href={`mailto:${contact.email}`} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#0A1A2F] px-6 font-medium text-white hover:bg-[#14294A]">
+            <a href={`mailto:${contact.email}`} className="inline-flex h-12 shrink-0 items-center gap-2 rounded-[4px] bg-[#0A1A2F] px-6 font-medium text-white hover:bg-[#0E1F3D]">
               <Mail className="h-4 w-4" />
               <span className="text-white">{contact.email}</span>
             </a>

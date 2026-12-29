@@ -70,7 +70,7 @@ const Hero = () => {
         <svg viewBox="0 0 200 200" fill="none" className="w-full h-full">
           <defs>
             <linearGradient id="steth-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="var(--brand-teal, #0d9488)" stopOpacity="0.8" />
+              <stop offset="0%" stopColor="var(--brand-teal, #0B6FCC)" stopOpacity="0.8" />
               <stop offset="50%" stopColor="var(--brand-sky, #0ea5e9)" stopOpacity="0.5" />
               <stop offset="100%" stopColor="var(--brand-iris, #6366f1)" stopOpacity="0.8" />
             </linearGradient>
@@ -116,7 +116,7 @@ const Hero = () => {
           <defs>
             <linearGradient id="heroLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.01" />
-              <stop offset="50%" stopColor="#0d9488" stopOpacity="0.5" />
+              <stop offset="50%" stopColor="#0B6FCC" stopOpacity="0.5" />
               <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0.01" />
             </linearGradient>
           </defs>
@@ -168,7 +168,7 @@ const Hero = () => {
                     initial="initial"
                     animate="animate"
                     exit="exit"
-                    className="absolute left-0 text-transparent bg-clip-text bg-[#E6EEF0] font-black whitespace-nowrap"
+                    className="absolute left-0 text-transparent bg-clip-text bg-[#DFE4E8] font-black whitespace-nowrap"
                   >
                     {heroWords[heroIndex]}
                   </motion.span>
@@ -193,7 +193,7 @@ const Hero = () => {
                           />
                         )}
                       </AnimatePresence>
-                      <span className="text-transparent bg-clip-text bg-[#E6EEF0] font-black">
+                      <span className="text-transparent bg-clip-text bg-[#DFE4E8] font-black">
                         Powered by NEXEAGLE.
                       </span>
                     </div>
@@ -213,7 +213,7 @@ const Hero = () => {
             
             <a 
               href="#ecosystem"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-[#E6EEF0] text-[#2B3850] font-semibold text-sm sm:text-base border border-[#DCE4EA] transition-all duration-300 hover:-translate-y-0.5"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white hover:bg-[#DFE4E8] text-[#2B3850] font-semibold text-sm sm:text-base border border-[#DFE4E8] transition-all duration-300 hover:-translate-y-0.5"
             >
               Explore Solutions
             </a>

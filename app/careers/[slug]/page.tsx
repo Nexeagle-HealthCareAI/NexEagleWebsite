@@ -53,21 +53,21 @@ function Points({ title, items }: { title: string; items: string[] }) {
 function Role({ job }: { job: CareerJob }) {
   return (
     <div>
-      <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0E7A70]">{[job.team, job.jobTypeLabel].filter(Boolean).join(" · ")}</p>
+      <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0B6FCC]">{[job.team, job.jobTypeLabel].filter(Boolean).join(" · ")}</p>
       <h1 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-[#0A1A2F] sm:text-4xl">{job.title}</h1>
-      <p className="mt-2 text-[#5A6578]">{jobMeta(job, true)}</p>
+      <p className="mt-2 text-[#55626E]">{jobMeta(job, true)}</p>
       <p className="mt-5 text-lg leading-relaxed text-[#2B3850]">{job.summary}</p>
       {(job.pay || job.startsText) && (
         <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-          {job.pay && <div><dt className="text-[#5A6578]">Stipend or salary</dt><dd className="font-semibold text-[#0A1A2F]">{job.pay}</dd></div>}
-          {job.startsText && <div><dt className="text-[#5A6578]">Starts</dt><dd className="font-semibold text-[#0A1A2F]">{job.startsText}</dd></div>}
+          {job.pay && <div><dt className="text-[#55626E]">Stipend or salary</dt><dd className="font-semibold text-[#0A1A2F]">{job.pay}</dd></div>}
+          {job.startsText && <div><dt className="text-[#55626E]">Starts</dt><dd className="font-semibold text-[#0A1A2F]">{job.startsText}</dd></div>}
         </dl>
       )}
       <Points title="What you'll do" items={job.duties} />
       <Points title="What we look for" items={job.requirements} />
       <Points title="Nice to have" items={job.niceToHave} />
       {job.skills.length > 0 && (
-        <div className="mt-6 flex flex-wrap gap-2">{job.skills.map((s) => <span key={s} className="rounded-full bg-[#E6EEF0] px-3 py-1 text-sm text-[#3D4A5F]">{s}</span>)}</div>
+        <div className="mt-6 flex flex-wrap gap-2">{job.skills.map((s) => <span key={s} className="rounded-full bg-[#DFE4E8] px-3 py-1 text-sm text-[#3D4A5F]">{s}</span>)}</div>
       )}
     </div>
   );
@@ -83,12 +83,12 @@ export default async function CareerRolePage({ params }: { params: { slug: strin
       {job && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", ...jobPosting(job, SITE_URL) }) }} />}
       <AnalyticsTracker title={job ? `Careers: ${job.title}` : "Careers: general application"} />
       <div className="mx-auto max-w-[1100px] px-5 sm:px-8 lg:px-12">
-        <Link href="/careers" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0E7A70] hover:text-[#0A1A2F]"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> All roles</Link>
+        <Link href="/careers" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B6FCC] hover:text-[#0A1A2F]"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> All roles</Link>
         <div className="mt-6 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             {job ? <Role job={job} /> : (
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0E7A70]">Careers</p>
+                <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0B6FCC]">Careers</p>
                 <h1 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-[#0A1A2F] sm:text-4xl">Send a general application</h1>
                 <p className="mt-5 text-lg leading-relaxed text-[#2B3850]">
                   No open role fits, but you want to build software that hospitals rely on? Send your résumé and tell us what you&apos;d bring.

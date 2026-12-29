@@ -31,7 +31,7 @@ export default function CareersClient({ jobs }: { jobs: CareerJob[] | null }) {
             <div role="group" aria-label="Show" className="flex gap-2" data-md="skip">
               {tabs.map((t) => (
                 <button key={t.id} type="button" aria-pressed={filter === t.id} onClick={() => setFilter(t.id)}
-                  className={`h-10 rounded-[4px] px-4 text-sm font-medium transition-colors ${filter === t.id ? "bg-[#0A1A2F] text-white" : "border border-[#C6D2DB] bg-white text-[#0A1A2F] hover:border-[#0A1A2F]"}`}>
+                  className={`h-10 rounded-[4px] px-4 text-sm font-medium transition-colors ${filter === t.id ? "bg-[#0A1A2F] text-white" : "border border-[#B9C3CC] bg-white text-[#0A1A2F] hover:border-[#0A1A2F]"}`}>
                   {t.label} <span className={filter === t.id ? "text-white/70" : "text-[#8A93A3]"}>{t.n}</span>
                 </button>
               ))}
@@ -51,27 +51,27 @@ export default function CareersClient({ jobs }: { jobs: CareerJob[] | null }) {
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {shown.map((r) => (
               <li key={r.slug}>
-                <Link href={`/careers/${r.slug}`} className="group flex h-full flex-col border-t border-[#0A1A2F] pt-6 transition-shadow hover:border-[#0E7A70]/50 sm:p-7">
-                  <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#0E7A70]">{[r.team, r.jobTypeLabel].filter(Boolean).join(" · ")}</span>
+                <Link href={`/careers/${r.slug}`} className="group flex h-full flex-col border-t border-[#0A1A2F] pt-6 transition-shadow hover:border-[#0B6FCC]/50 sm:p-7">
+                  <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#0B6FCC]">{[r.team, r.jobTypeLabel].filter(Boolean).join(" · ")}</span>
                   <span className="mt-2 block font-display text-xl font-medium text-[#0A1A2F] sm:text-2xl">{r.title}</span>
-                  <span className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#5A6578]">
+                  <span className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[#55626E]">
                     <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4" aria-hidden="true" />{jobMeta(r)}</span>
                     {r.closesOn && <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" aria-hidden="true" />Applications close {formatDate(r.closesOn)}</span>}
                   </span>
                   <span className="mt-4 flex-1 leading-relaxed text-[#2B3850]">{r.summary}</span>
-                  <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-[#0A1A2F] group-hover:text-[#0E7A70]">See the role and apply <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+                  <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-[#0A1A2F] group-hover:text-[#0B6FCC]">See the role and apply <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
                 </Link>
               </li>
             ))}
           </ul>
         )}
 
-        <div className="mt-10 rounded-lg bg-[#E6EEF0] p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-10 rounded-lg bg-[#DFE4E8] p-6 sm:flex sm:items-center sm:justify-between sm:p-8">
           <div>
             <p className="font-display text-xl font-medium text-[#0A1A2F]">Don&apos;t see your role?</p>
             <p className="mt-1 text-[#3D4A5F]">If you want to build software that hospitals rely on, tell us what you&apos;d bring.</p>
           </div>
-          <Link href="/careers/general" className="mt-4 inline-flex h-12 items-center rounded-[4px] border border-[#C6D2DB] bg-white px-6 font-medium text-[#0A1A2F] hover:border-[#0A1A2F] sm:mt-0">Send a general application</Link>
+          <Link href="/careers/general" className="mt-4 inline-flex h-12 items-center rounded-[4px] border border-[#B9C3CC] bg-white px-6 font-medium text-[#0A1A2F] hover:border-[#0A1A2F] sm:mt-0">Send a general application</Link>
         </div>
       </div>
     </section>

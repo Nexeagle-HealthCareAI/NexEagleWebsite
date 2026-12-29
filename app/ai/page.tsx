@@ -79,7 +79,7 @@ export default function Page() {
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden" />
         <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:px-10 lg:pb-20 lg:pt-16">
           <Reveal className="lg:col-span-6">
-            <p className="text-[0.95rem] font-medium text-[#0E7A70]">NexEagle AI</p>
+            <p className="text-[0.95rem] font-medium text-[#0B6FCC]">NexEagle AI</p>
             <h1 id="ai-title" className="mt-4 font-display text-[2.5rem] font-medium leading-[1.02] tracking-[-0.035em] text-[#0A1A2F] sm:text-[3.4rem] xl:text-[3.9rem]">
               Meet Vita, the AI that does the busywork in healthcare
             </h1>
@@ -87,8 +87,8 @@ export default function Page() {
               Vita is a family of AI agents that work alongside your doctors and staff. It drafts, routes, reminds and checks, and leaves every clinical decision to the people who should make it.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/contact" className="inline-flex h-[3.25rem] items-center justify-center rounded-[4px] bg-[#0A1A2F] px-7 font-semibold text-white hover:bg-[#14294A]">See Vita in a demo</Link>
-              <a href="#agents" className="inline-flex h-[3.25rem] items-center justify-center rounded-[4px] border border-[#C6D2DB] bg-white/70 px-7 font-semibold text-[#0A1A2F] hover:border-[#0A1A2F]">Meet the three agents</a>
+              <Link href="/contact" className="inline-flex h-[3.25rem] items-center justify-center rounded-[4px] bg-[#0A1A2F] px-7 font-semibold text-white hover:bg-[#0E1F3D]">See Vita in a demo</Link>
+              <a href="#agents" className="inline-flex h-[3.25rem] items-center justify-center rounded-[4px] border border-[#B9C3CC] bg-white/70 px-7 font-semibold text-[#0A1A2F] hover:border-[#0A1A2F]">Meet the three agents</a>
             </div>
           </Reveal>
           <div className="relative mx-auto w-full max-w-[560px] lg:col-span-6">
@@ -113,7 +113,7 @@ export default function Page() {
           <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {RULES.map(({ Icon, title, body }, i) => (
               <Reveal as="li" key={title} delay={(i % 3) * 0.06} className="border-t border-white/15 pt-6">
-                <Icon className="h-6 w-6 text-[#7FD1C7]" />
+                <Icon className="h-6 w-6 text-[#3CE0A0]" />
                 <h3 className="mt-4 font-display text-lg font-medium text-white">{title}</h3>
                 <p className="mt-1.5 leading-relaxed text-slate-300">{body}</p>
               </Reveal>
@@ -127,23 +127,23 @@ export default function Page() {
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <h2 id="dd-title" className="max-w-2xl font-display text-[2.2rem] font-medium leading-[1.04] tracking-[-0.015em] text-[#0A1A2F] sm:text-5xl">What Vita does, and what it never does</h2>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            <Reveal className="rounded-lg bg-[#0E7A70]/[0.07] p-7 sm:p-9">
-              <p className="font-display text-xl font-medium text-[#0E7A70]">Vita does</p>
+            <Reveal className="rounded-lg bg-[#0B6FCC]/[0.07] p-7 sm:p-9">
+              <p className="font-display text-xl font-medium text-[#0B6FCC]">Vita does</p>
               <ul className="mt-5 space-y-3">
                 {DOES.map((d) => (
                   <li key={d} className="flex items-start gap-3 text-[#0A1A2F]">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0E7A70] text-white"><Check className="h-3 w-3" strokeWidth={3.5} /></span>
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#0B6FCC] text-white"><Check className="h-3 w-3" strokeWidth={3.5} /></span>
                     {d}
                   </li>
                 ))}
               </ul>
             </Reveal>
-            <Reveal delay={0.1} className="relative overflow-hidden rounded-lg bg-[#E6EEF0] p-7 sm:p-9">
+            <Reveal delay={0.1} className="relative overflow-hidden rounded-lg bg-[#DFE4E8] p-7 sm:p-9">
               <p className="font-display text-xl font-medium text-[#0A1A2F]">Vita never</p>
               <ul className="mt-5 space-y-3">
                 {DOESNT.map((d) => (
                   <li key={d} className="flex items-start gap-3 text-[#0A1A2F]">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#E6EEF0] text-rose-600"><X className="h-3 w-3" strokeWidth={3.5} /></span>
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#DFE4E8] text-rose-600"><X className="h-3 w-3" strokeWidth={3.5} /></span>
                     {d}
                   </li>
                 ))}

@@ -46,8 +46,8 @@ const TrustedBy = () => {
 
       <div className="relative flex overflow-x-hidden group w-full">
         {/* Left and Right Fade Gradients */}
-        <div className="absolute top-0 left-0 w-32 h-full bg-[#E6EEF0] z-10 pointer-events-none"></div>
-        <div className="absolute top-0 right-0 w-32 h-full bg-[#E6EEF0] z-10 pointer-events-none"></div>
+        <div className="absolute top-0 left-0 w-32 h-full bg-[#DFE4E8] z-10 pointer-events-none"></div>
+        <div className="absolute top-0 right-0 w-32 h-full bg-[#DFE4E8] z-10 pointer-events-none"></div>
 
         <div className="flex animate-marquee group-hover:[animation-play-state:paused] whitespace-nowrap py-4">
           {duplicatedClients.map((client, idx) => (
@@ -56,11 +56,11 @@ const TrustedBy = () => {
               href={client.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col items-start gap-1 mx-6 px-6 py-4 rounded-lg bg-card border border-[#DCE4EA] shadow-xs hover:border-brand-teal/35 hover:scale-[1.02] transition-all duration-300 min-w-[280px] md:min-w-[320px] select-none text-left shrink-0"
+              className="flex flex-col items-start gap-1 mx-6 px-6 py-4 rounded-lg bg-card border border-[#DFE4E8] shadow-xs hover:border-brand-teal/35 hover:scale-[1.02] transition-all duration-300 min-w-[280px] md:min-w-[320px] select-none text-left shrink-0"
             >
               <div className="flex items-center gap-2.5 w-full">
                 {client.logoUrl ? (
-                  <div className="w-6 h-6 rounded-md bg-[#E6EEF0] border border-[#E2EAEE] flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="w-6 h-6 rounded-md bg-[#DFE4E8] border border-[#DFE4E8] flex items-center justify-center overflow-hidden shrink-0">
                     <img
                       src={client.logoUrl}
                       alt={`${client.name} Logo`}
@@ -70,7 +70,7 @@ const TrustedBy = () => {
                     />
                   </div>
                 ) : (
-                  <div className="w-6 h-6 rounded-md bg-[#E6EEF0] border border-[#E2EAEE] flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-md bg-[#DFE4E8] border border-[#DFE4E8] flex items-center justify-center shrink-0">
                     {client.icon}
                   </div>
                 )}
@@ -78,7 +78,7 @@ const TrustedBy = () => {
                   {client.name}
                 </span>
               </div>
-              <span className="text-xs text-[#5A6578] font-medium pl-8.5">
+              <span className="text-xs text-[#55626E] font-medium pl-8.5">
                 {client.doctors}
               </span>
             </a>

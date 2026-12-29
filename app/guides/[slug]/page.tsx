@@ -66,7 +66,7 @@ export default function Page({ params }: { params: { slug: string } }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <AnalyticsTracker title={`Guide: ${g.short}`} />
       <article className="mx-auto max-w-[760px] px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-[#5A6578]">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-[#55626E]">
           <Link href="/" className="-my-2 inline-block py-2 hover:text-[#0A1A2F]">Home</Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <Link href="/guides" className="-my-2 inline-block py-2 hover:text-[#0A1A2F]">Guides</Link>
@@ -74,10 +74,10 @@ export default function Page({ params }: { params: { slug: string } }) {
           <span className="text-[#0A1A2F]">{g.short}</span>
         </nav>
         <h1 className="mt-6 font-display text-[2.2rem] font-medium leading-[1.06] tracking-[-0.015em] text-[#0A1A2F] sm:text-[2.9rem]">{g.title}</h1>
-        <p className="mt-4 text-sm text-[#5A6578]">Facts checked on {fmt(g.checked)}. General information, not legal or financial advice.</p>
+        <p className="mt-4 text-sm text-[#55626E]">Facts checked on {fmt(g.checked)}. General information, not legal or financial advice.</p>
 
-        <div className="mt-8 rounded-lg border-l-4 border-[#0E7A70] bg-[#E6EEF0] p-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#0E7A70]">In short</p>
+        <div className="mt-8 rounded-lg border-l-4 border-[#0B6FCC] bg-[#DFE4E8] p-6">
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#0B6FCC]">In short</p>
           <p className="mt-2 text-lg leading-relaxed text-[#0A1A2F]">{g.answer}</p>
         </div>
 
@@ -89,21 +89,21 @@ export default function Page({ params }: { params: { slug: string } }) {
               <ul className="mt-4 space-y-2.5">
                 {s.list.map((t) => (
                   <li key={t} className="flex gap-3 leading-relaxed text-[#2B3850]">
-                    <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0E7A70]" />
+                    <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B6FCC]" />
                     <span className="text-[#2B3850]">{t}</span>
                   </li>
                 ))}
               </ul>
             )}
             {s.table && (
-              <div className="mt-5 overflow-x-auto rounded-lg border border-[#DCE4EA]">
+              <div className="mt-5 overflow-x-auto rounded-lg border border-[#DFE4E8]">
                 <table className="w-full min-w-[520px] text-left text-[0.95rem]">
-                  <thead className="bg-[#E6EEF0]">
+                  <thead className="bg-[#DFE4E8]">
                     <tr>{s.table.head.map((h) => <th key={h} className="px-4 py-3 font-semibold text-[#0A1A2F]">{h}</th>)}</tr>
                   </thead>
                   <tbody>
                     {s.table.rows.map((r) => (
-                      <tr key={r[0]} className="border-t border-[#DCE4EA] align-top">
+                      <tr key={r[0]} className="border-t border-[#DFE4E8] align-top">
                         {r.map((c, i) => <td key={i} className={`px-4 py-3 ${i === 0 ? "font-semibold text-[#0A1A2F]" : "text-[#2B3850]"}`}>{c}</td>)}
                       </tr>
                     ))}
@@ -115,11 +115,11 @@ export default function Page({ params }: { params: { slug: string } }) {
         ))}
 
         <section className="mt-12 rounded-lg bg-[#0A1A2F] p-6 text-white sm:p-8">
-          <h2 className="flex items-center gap-2 font-display text-xl font-medium text-white"><HelpCircle className="h-5 w-5 text-[#7FD1C7]" />Questions to ask any software vendor</h2>
+          <h2 className="flex items-center gap-2 font-display text-xl font-medium text-white"><HelpCircle className="h-5 w-5 text-[#3CE0A0]" />Questions to ask any software vendor</h2>
           <ol className="mt-4 space-y-3">
             {g.ask.map((q, i) => (
               <li key={q} className="flex gap-3 text-white/90">
-                <span className="font-display font-medium text-[#7FD1C7]">{i + 1}.</span>
+                <span className="font-display font-medium text-[#3CE0A0]">{i + 1}.</span>
                 <span className="text-white/90">{q}</span>
               </li>
             ))}
@@ -132,7 +132,7 @@ export default function Page({ params }: { params: { slug: string } }) {
           <ul className="mt-3 space-y-2">
             {g.sources.map((s) => (
               <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-1.5 text-[#0E7A70] hover:text-[#0A1A2F]">
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-1.5 text-[#0B6FCC] hover:text-[#0A1A2F]">
                   {s.title}<ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </li>
@@ -140,13 +140,13 @@ export default function Page({ params }: { params: { slug: string } }) {
           </ul>
         </section>
 
-        <section className="mt-12 border-t border-[#DCE4EA] pt-8">
+        <section className="mt-12 border-t border-[#DFE4E8] pt-8">
           <h2 className="font-display text-lg font-medium text-[#0A1A2F]">More guides</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link href={`/guides/${o.slug}`} data-spot className="group block rounded-lg border border-[#DCE4EA] p-5 hover:border-[#0E7A70]">
-                  <span className="text-sm text-[#0E7A70]">{o.short}</span>
+                <Link href={`/guides/${o.slug}`} data-spot className="group block rounded-lg border border-[#DFE4E8] p-5 hover:border-[#0B6FCC]">
+                  <span className="text-sm text-[#0B6FCC]">{o.short}</span>
                   <span className="mt-1 block font-display font-medium text-[#0A1A2F]">{o.title}</span>
                 </Link>
               </li>

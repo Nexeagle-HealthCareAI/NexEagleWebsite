@@ -51,7 +51,7 @@ const mono = "font-mono text-[0.8rem] uppercase tracking-[0.04em]";
 const h2 = "font-display text-[2.1rem] font-medium leading-[1.08] sm:text-[2.75rem]";
 
 const Tick = ({ light = false }: { light?: boolean }) => (
-  <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke={light ? "#7FD6CB" : "#0E7A70"} strokeWidth="2" className="mt-[3px] shrink-0"><path d="M3 8.5 L6.5 12 L13 4" /></svg>
+  <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke={light ? "#7FD6CB" : "#0B6FCC"} strokeWidth="2" className="mt-[3px] shrink-0"><path d="M3 8.5 L6.5 12 L13 4" /></svg>
 );
 
 const CARDS = [
@@ -112,12 +112,12 @@ export default async function DrivePage() {
       <section className="border-b border-[#D9D4CA]" aria-labelledby="page-title">
         <div className="mx-auto grid max-w-[1280px] items-start gap-x-14 gap-y-8 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_28rem] lg:px-10 lg:pt-14">
           <div className="flex min-w-0 flex-col gap-7">
-            <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-2 ${mono} text-[#5A6578]`}>
+            <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-2 ${mono} text-[#55626E]`}>
               <Link href="/" className="-my-2 inline-block py-2 hover:text-[#12203A]">Home</Link>
               <span aria-hidden="true">/</span>
               <span className="text-[#12203A]">1,000-doctor drive</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#0E7A70]">For doctors and clinics</span>
+              <span className="text-[#0B6FCC]">For doctors and clinics</span>
             </nav>
             <h1 id="page-title" className="max-w-[42rem] font-display text-[2.6rem] font-medium leading-[1.03] tracking-[-0.02em] text-[#12203A] sm:text-[3.4rem] xl:text-[4rem]">
               Join the first 1,000 doctors on NexEagle
@@ -133,7 +133,7 @@ export default async function DrivePage() {
             <div className="grid max-w-[47.5rem] gap-3.5 sm:grid-cols-3">
               {CARDS.map((c) => (
                 <div key={c.kicker} className={`flex flex-col gap-2.5 rounded-lg border p-5 ${c.dark ? "border-[#12203A] bg-[#12203A] text-[#F5F3EE]" : "border-[#D9D4CA] bg-white text-[#12203A]"}`}>
-                  <span className={`${mono} !text-[0.75rem] ${c.dark ? "text-[#7FD6CB]" : "text-[#0E7A70]"}`}>{c.kicker}</span>
+                  <span className={`${mono} !text-[0.75rem] ${c.dark ? "text-[#7FD6CB]" : "text-[#0B6FCC]"}`}>{c.kicker}</span>
                   <span className={`font-display text-[1.65rem] font-medium leading-[1.08] ${c.dark ? "!text-[#F5F3EE]" : "text-[#12203A]"}`}>{c.big}</span>
                   <span className={`text-[0.95rem] leading-relaxed ${c.dark ? "text-[#D5DBE5]" : "text-[#3D4A5F]"}`}>{c.line}</span>
                 </div>
@@ -150,12 +150,12 @@ export default async function DrivePage() {
 
       <section className="border-b border-[#D9D4CA] py-16 sm:py-20" aria-labelledby="steps-title">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-          <p className={`${mono} text-[#0E7A70]`}>How it works</p>
+          <p className={`${mono} text-[#0B6FCC]`}>How it works</p>
           <h2 id="steps-title" className={`mt-3 ${h2} text-[#12203A]`}>From your details to your clinic page</h2>
           <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s) => (
               <li key={s.t} className={`flex flex-col gap-2 border-t-2 pt-5 ${s.later ? "border-[#D9D4CA]" : "border-[#12203A]"}`}>
-                <span className={`font-mono text-sm ${s.later ? "text-[#5A6578]" : "text-[#0E7A70]"}`}>{s.tag}</span>
+                <span className={`font-mono text-sm ${s.later ? "text-[#55626E]" : "text-[#0B6FCC]"}`}>{s.tag}</span>
                 <h3 className="font-display text-[1.45rem] text-[#12203A]">{s.t}</h3>
                 <p className="text-[#3D4A5F]">{s.d}</p>
               </li>
@@ -180,12 +180,12 @@ export default async function DrivePage() {
           <figure className="m-0 flex min-w-0 flex-[1_1_560px] flex-col gap-4 rounded-[10px] bg-[#F5F3EE] p-5 text-[#12203A] sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <strong className="text-base">Leads this month</strong>
-              <span className="rounded-full border border-[#C9C2B4] px-2.5 py-0.5 font-mono text-xs text-[#5A6578]">Sample screen</span>
+              <span className="rounded-full border border-[#C9C2B4] px-2.5 py-0.5 font-mono text-xs text-[#55626E]">Sample screen</span>
             </div>
             <div className="grid grid-cols-3 gap-2.5">
               {[["Leads", String(total.leads)], ["Visited the clinic", String(total.visits)], ["Spent", rupees(total.spent)]].map(([k, v]) => (
                 <div key={k} className="flex flex-col gap-1 rounded-md border border-[#E5E0D6] bg-white p-3">
-                  <span className="text-[0.8rem] text-[#5A6578]">{k}</span>
+                  <span className="text-[0.8rem] text-[#55626E]">{k}</span>
                   <strong className="font-display text-[1.4rem] font-medium sm:text-[1.75rem]">{v}</strong>
                 </div>
               ))}
@@ -193,7 +193,7 @@ export default async function DrivePage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[30rem] border-collapse text-sm">
                 <thead>
-                  <tr className="text-left text-[0.8rem] text-[#5A6578]">
+                  <tr className="text-left text-[0.8rem] text-[#55626E]">
                     <th scope="col" className="border-b border-[#D9D4CA] px-1.5 py-2 font-medium">Where from</th>
                     {["Leads", "Visits", "Spent", "Per visit"].map((h) => <th key={h} scope="col" className="border-b border-[#D9D4CA] px-1.5 py-2 text-right font-medium">{h}</th>)}
                   </tr>
@@ -211,7 +211,7 @@ export default async function DrivePage() {
                 </tbody>
               </table>
             </div>
-            <figcaption className="text-[0.8rem] text-[#5A6578]">Made-up figures, to show the screen.</figcaption>
+            <figcaption className="text-[0.8rem] text-[#55626E]">Made-up figures, to show the screen.</figcaption>
           </figure>
         </div>
       </section>
@@ -219,14 +219,14 @@ export default async function DrivePage() {
       <section className="border-b border-[#D9D4CA] bg-[#ECE8DF] py-16 sm:py-20" aria-labelledby="see-title">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-12 px-5 sm:px-8 lg:px-10">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-3.5">
-            <p className={`${mono} text-[#0E7A70]`}>How patients find you</p>
+            <p className={`${mono} text-[#0B6FCC]`}>How patients find you</p>
             <h2 id="see-title" className={`${h2} text-[#12203A]`}>Your page on Doctor Dekho</h2>
             <p className="text-[1.05rem] leading-relaxed text-[#3D4A5F]">Patients search by what is wrong, in Hindi or English, and find your name, specialty, clinic, OPD days, timings and fee, with a button to request a visit.</p>
-            <Link href="/solutions/doctor-dekho" className="mt-1 inline-flex font-medium text-[#12203A] hover:text-[#0E7A70]">More about Doctor Dekho →</Link>
+            <Link href="/solutions/doctor-dekho" className="mt-1 inline-flex font-medium text-[#12203A] hover:text-[#0B6FCC]">More about Doctor Dekho →</Link>
           </div>
           <figure className="m-0 min-w-0 flex-[1_1_520px] overflow-hidden rounded-lg border border-[#D9D4CA] bg-white">
             <RealScreen s={SCREENS.doctorDekho} sizes="(min-width: 1024px) 640px, 100vw" />
-            <figcaption className="border-t border-[#D9D4CA] px-4 py-2.5 text-sm text-[#5A6578]">{SCREENS.doctorDekho.caption}</figcaption>
+            <figcaption className="border-t border-[#D9D4CA] px-4 py-2.5 text-sm text-[#55626E]">{SCREENS.doctorDekho.caption}</figcaption>
           </figure>
         </div>
       </section>

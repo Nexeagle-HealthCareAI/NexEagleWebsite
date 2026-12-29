@@ -37,7 +37,7 @@ const c: ProductConfig = {
   slug: "1lab",
   name: "1Lab",
   category: "Laboratory information system",
-  dot: "bg-[#0E7A70]",
+  dot: "bg-[#0B6FCC]",
   pose: { src: "/assets/vita/vita-present.webp", w: 753, h: 760, alt: "1Lab Vita presenting" },
   h1: "Lab software that tracks every sample to an approved result",
   sub: "Barcoded samples, results straight from your analysers, abnormal values flagged before anyone signs, and reports the patient can download. For standalone pathology labs and hospital labs.",

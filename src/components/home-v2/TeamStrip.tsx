@@ -20,7 +20,7 @@ export default function TeamStrip() {
           <p className="mt-4 text-lg leading-relaxed text-[#3D4A5F]">
             A surgeon on the founding team checks every clinical workflow. The software runs every day in hospitals in Kishanganj and Purnea, and what we learn there goes straight back into the product.
           </p>
-          <Link href="/team" className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#C6D2DB] px-6 font-medium text-[#0A1A2F] transition-colors hover:border-[#0A1A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]">
+          <Link href="/team" className="mt-8 inline-flex h-12 items-center rounded-[4px] border border-[#B9C3CC] px-6 font-medium text-[#0A1A2F] transition-colors hover:border-[#0A1A2F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6FCC]">
             Meet the whole team
           </Link>
         </div>
@@ -31,14 +31,14 @@ export default function TeamStrip() {
                 {p.img ? (
                   <Image src={p.img} alt={p.name} fill sizes="(min-width: 1024px) 200px, 45vw" className="object-cover object-top grayscale-[15%]" />
                 ) : (
-                  <span className="absolute inset-0 grid place-items-center font-display text-4xl font-semibold text-[#0E7A70]/70">
+                  <span className="absolute inset-0 grid place-items-center font-display text-4xl font-semibold text-[#0B6FCC]/70">
                     {p.name.split(" ").slice(-2).map((w) => w[0]).join("")}
                   </span>
                 )}
               </div>
               <p className="mt-3 font-display font-semibold leading-tight text-[#0A1A2F]">{p.name}</p>
-              <p className="mt-0.5 text-sm text-[#0E7A70]">{p.role}</p>
-              <p className="mt-1 text-sm leading-snug text-[#5A6578]">{p.cred}</p>
+              <p className="mt-0.5 text-sm text-[#0B6FCC]">{p.role}</p>
+              <p className="mt-1 text-sm leading-snug text-[#55626E]">{p.cred}</p>
             </li>
           ))}
         </ul>

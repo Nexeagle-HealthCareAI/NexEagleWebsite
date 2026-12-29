@@ -93,27 +93,27 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
     ],
   };
 
-  const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E7A70]";
-  const eyebrow = "text-[0.95rem] font-semibold text-[#0E7A70]";
+  const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B6FCC]";
+  const eyebrow = "text-[0.95rem] font-semibold text-[#0B6FCC]";
   const h2 = "font-display text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.02em] text-[#0A1A2F] sm:text-[2.7rem]";
   const wrap = "mx-auto max-w-[1240px] px-5 sm:px-8";
   return (
-    <main className="bg-[#F3F7F6]">
+    <main className="bg-[#F4F7FA]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <AnalyticsTracker title={c.analyticsTitle} />
 
       {/* Hero */}
-      <section className="bg-[linear-gradient(180deg,#EAF2F1_0%,#E7EDF8_100%)] pb-16 sm:pb-20" aria-labelledby="p-title">
+      <section className="bg-[linear-gradient(180deg,#EAF3FC_0%,#F4F7FA_100%)] pb-16 sm:pb-20" aria-labelledby="p-title">
         <div className={wrap}>
           <nav aria-label="Products" className="-mx-5 flex gap-2 overflow-x-auto px-5 pt-6 sm:mx-0 sm:px-0">
             <Link href="/products" className={`inline-flex h-10 shrink-0 items-center rounded-full px-4 text-sm font-medium text-[#3D4A5F] hover:text-[#0A1A2F] ${ring}`}>All products</Link>
             {PRODUCTS.map((p) => p.slug === c.slug
               ? <span key={p.slug} aria-current="page" className="inline-flex h-10 shrink-0 items-center rounded-full bg-[#0A1A2F] px-4 text-sm font-semibold text-white">{p.name}</span>
-              : <Link key={p.slug} href={`/solutions/${p.slug}`} className={`inline-flex h-10 shrink-0 items-center rounded-full bg-white px-4 text-sm font-medium text-[#0A1A2F] hover:bg-[#E6EEF0] ${ring}`}>{p.name}</Link>)}
+              : <Link key={p.slug} href={`/solutions/${p.slug}`} className={`inline-flex h-10 shrink-0 items-center rounded-full bg-white px-4 text-sm font-medium text-[#0A1A2F] hover:bg-[#DFE4E8] ${ring}`}>{p.name}</Link>)}
           </nav>
           <div className="grid gap-10 pt-10 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-12 lg:pt-14 [&>*]:min-w-0">
             <div>
-              <span className="inline-block rounded-full bg-white px-3.5 py-1.5 text-[0.85rem] font-semibold text-[#0E7A70]">{c.name} · {c.category}</span>
+              <span className="inline-block rounded-full bg-white px-3.5 py-1.5 text-[0.85rem] font-semibold text-[#0B6FCC]">{c.name} · {c.category}</span>
               <h1 id="p-title" className="mt-5 font-display text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.025em] text-[#0A1A2F] sm:text-[3.2rem] xl:text-[3.7rem]">
                 {c.h1}
               </h1>
@@ -130,9 +130,9 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
                 {c.points.map((p) => <li key={p} className="rounded-full bg-white px-3.5 py-2 text-sm font-medium text-[#0A1A2F]">{p}</li>)}
               </ul>
               {c.app && (
-                <p className="text-sm text-[#5A6578]">
+                <p className="text-sm text-[#55626E]">
                   Already using {c.name}?{" "}
-                  <a href={c.app} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-0.5 py-1 font-semibold text-[#0E7A70] hover:text-[#0A1A2F] ${ring}`}>
+                  <a href={c.app} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-0.5 py-1 font-semibold text-[#0B6FCC] hover:text-[#0A1A2F] ${ring}`}>
                     Open {c.name}<ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </p>
@@ -143,12 +143,12 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
             <figure className="m-0 mt-12 grid gap-5 lg:grid-cols-[1fr_3.2fr] lg:items-end" data-md="skip">
               <figcaption className="order-2 flex flex-col gap-4 lg:order-1">
                 <Image src={c.pose.src} alt={c.pose.alt} width={c.pose.w} height={c.pose.h} sizes="120px" className="hidden h-auto w-[112px] lg:block" />
-                <span className="text-sm leading-relaxed text-[#5A6578]">{c.screen ? `${c.screen.caption} ${screenNote(c.screen)}` : `${c.agentTitle} at work. An example screen, not a real patient.`}</span>
+                <span className="text-sm leading-relaxed text-[#55626E]">{c.screen ? `${c.screen.caption} ${screenNote(c.screen)}` : `${c.agentTitle} at work. An example screen, not a real patient.`}</span>
               </figcaption>
-              <div className="order-1 overflow-hidden rounded-[24px] border border-[#DCE4EA] bg-white shadow-[0_30px_60px_-34px_rgba(10,26,47,0.35)] lg:order-2">
-                <p className="flex items-center justify-between border-b border-[#E2EAEE] px-5 py-3 text-xs font-semibold text-[#5A6578]">
+              <div className="order-1 overflow-hidden rounded-[24px] border border-[#DFE4E8] bg-white shadow-[0_30px_60px_-34px_rgba(10,26,47,0.35)] lg:order-2">
+                <p className="flex items-center justify-between border-b border-[#DFE4E8] px-5 py-3 text-xs font-semibold text-[#55626E]">
                   <span className="text-[#0A1A2F]">{c.agentTitle}</span>
-                  <span className="rounded-full bg-[#EAF2F1] px-2.5 py-1 text-[#0E7A70]">{c.screen ? screenTag(c.screen) : "Example"}</span>
+                  <span className="rounded-full bg-[#EAF3FC] px-2.5 py-1 text-[#0B6FCC]">{c.screen ? screenTag(c.screen) : "Example"}</span>
                 </p>
                 {c.screen ? <RealScreen s={c.screen} priority /> : <div className="p-4 sm:p-6">{c.demo}</div>}
               </div>
@@ -158,7 +158,7 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
       </section>
 
       {c.tour && (
-        <section id="tour" className="scroll-mt-28 bg-[#E7EDF8] pb-16 sm:pb-20" aria-labelledby="tour-title">
+        <section id="tour" className="scroll-mt-28 bg-[#F4F7FA] pb-16 sm:pb-20" aria-labelledby="tour-title">
           <div className={wrap}>
             <p className={eyebrow}>Click through the real screen</p>
             <h2 id="tour-title" className={`${h2} mt-3`}>Tour {c.name} in six steps</h2>
@@ -173,7 +173,7 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
           <div className={wrap}>
             <div className="grid gap-8 rounded-[32px] bg-[#0E1F3D] p-7 sm:p-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
               <div>
-                <p className="text-[0.95rem] font-semibold !text-[#7CE3D0]">Price</p>
+                <p className="text-[0.95rem] font-semibold !text-[#3CE0A0]">Price</p>
                 <h2 id="price-title" className="mt-3 font-display text-[2.8rem] font-semibold leading-none !text-white sm:text-[3.4rem]">
                   {c.price.label} <span className="text-[1.2rem] font-medium !text-[#B9C7D6] sm:text-[1.4rem]">{c.price.gst === false ? c.price.per : `${c.price.per}, plus GST`}</span>
                 </h2>
@@ -196,7 +196,7 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
           <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {c.modules.map(({ Icon, title, body }) => (
               <li key={title} className="flex flex-col gap-3 rounded-[24px] bg-white p-6">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-[#EAF2F1]"><Icon aria-hidden className="h-5 w-5 text-[#0E7A70]" /></span>
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-[#EAF3FC]"><Icon aria-hidden className="h-5 w-5 text-[#0B6FCC]" /></span>
                 <h3 className="font-display text-[1.2rem] font-semibold leading-snug text-[#0A1A2F]">{title}</h3>
                 <p className="text-[0.95rem] leading-relaxed text-[#3D4A5F]">{body}</p>
               </li>
@@ -206,7 +206,7 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
       </section>
 
       {/* A patient's day */}
-      <section className="bg-[#E7EDF8] py-16 sm:py-20" aria-labelledby="steps-title">
+      <section className="bg-[#F4F7FA] py-16 sm:py-20" aria-labelledby="steps-title">
         <div className={wrap}>
           <p className={eyebrow}>A patient&apos;s day</p>
           <h2 id="steps-title" className={`${h2} mt-3`}>{c.stepsTitle}</h2>
@@ -215,7 +215,7 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
             {c.steps.map((st, k) => (
               <li key={st.title} className="grid gap-6 rounded-[28px] bg-white p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr]">
                 <div>
-                  <p className="flex items-center gap-2 text-sm font-semibold text-[#0E7A70]">
+                  <p className="flex items-center gap-2 text-sm font-semibold text-[#0B6FCC]">
                     <span className="grid h-7 w-7 place-items-center rounded-full bg-[#0A1A2F] text-xs text-white">{k + 1}</span>{st.agent}
                   </p>
                   <h3 className="mt-3 font-display text-[1.6rem] font-semibold leading-tight text-[#0A1A2F]">{st.title}</h3>
@@ -223,8 +223,8 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
                 </div>
                 <dl className="grid content-start gap-3 sm:grid-cols-3">
                   {[st.inn, st.vita, st.out].map((col, ci) => (
-                    <div key={col.title} className={`rounded-2xl p-4 ${ci === 1 ? "bg-[#0E1F3D]" : "bg-[#F3F7F6]"}`}>
-                      <dt className={`text-xs font-semibold uppercase tracking-[0.06em] ${ci === 1 ? "!text-[#7CE3D0]" : "text-[#5A6578]"}`}>{col.title}</dt>
+                    <div key={col.title} className={`rounded-2xl p-4 ${ci === 1 ? "bg-[#0E1F3D]" : "bg-[#F4F7FA]"}`}>
+                      <dt className={`text-xs font-semibold uppercase tracking-[0.06em] ${ci === 1 ? "!text-[#3CE0A0]" : "text-[#55626E]"}`}>{col.title}</dt>
                       <dd className="m-0 mt-2">
                         <ul className="flex flex-col gap-1.5">
                           {col.items.map((it) => <li key={it} className={`text-[0.9rem] leading-snug ${ci === 1 ? "!text-white" : "text-[#0A1A2F]"}`}>{it}</li>)}
@@ -250,7 +250,7 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
                 <Link href={w.href} className={`group flex h-full flex-col gap-2 rounded-[24px] bg-white p-6 transition-shadow hover:shadow-[0_20px_40px_-24px_rgba(10,26,47,0.35)] ${ring}`}>
                   <span className="font-display text-[1.4rem] font-semibold text-[#0A1A2F]">{w.name}</span>
                   <span className="text-[0.95rem] text-[#3D4A5F]">{w.line}</span>
-                  <span aria-hidden="true" className="mt-auto pt-2 text-[#0E7A70]">→</span>
+                  <span aria-hidden="true" className="mt-auto pt-2 text-[#0B6FCC]">→</span>
                 </Link>
               </li>
             ))}
@@ -259,7 +259,7 @@ export default async function ProductPage({ c }: { c: ProductConfig }) {
       </section>
 
       <CmsPageExtras s={cms} />
-      <div id="faq" className="bg-[#EAF2F1]">
+      <div id="faq" className="bg-[#EAF3FC]">
         <HomeFAQ items={faq} title={`${c.name} questions`} intro={`What teams usually ask before choosing ${c.name}.`} />
       </div>
       <ClosingCTA />
