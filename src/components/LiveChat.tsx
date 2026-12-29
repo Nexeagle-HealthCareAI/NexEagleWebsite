@@ -83,7 +83,7 @@ function timeLabel(iso: string) {
 // team chat is visible, and closing returns the visitor to Vita (the connection stays alive).
 // `onUnread`: told how many team replies arrived while the panel was closed, so the owner of the
 // launcher can show a badge.
-export default function LiveChat({ embedded = false, visible = false, onBack, onUnread }: { embedded?: boolean; visible?: boolean; onBack?: () => void; onUnread?: (count: number) => void } = {}) {
+export default function LiveChat({ embedded = false, visible = false, onBack, onUnread, prefill }: { embedded?: boolean; visible?: boolean; onBack?: () => void; onUnread?: (count: number) => void; prefill?: string } = {}) {
   const SUPPORT_EMAIL = useSiteContent().contact.email;
   const [isOpen, setIsOpen] = useState(embedded && visible);
   const [hasOpened, setHasOpened] = useState(embedded && visible);
@@ -108,6 +108,13 @@ export default function LiveChat({ embedded = false, visible = false, onBack, on
   const [sessionEnded, setSessionEnded] = useState(false);
   const [unread, setUnread] = useState(0);
   const [draft, setDraft] = useState("");
+  // Handed over from Vita: the visitor's question so far waits in the box, for them to send or change.
+  const prefilled = useRef("");
+  useEffect(() => {
+    if (!prefill || prefill === prefilled.current) return;
+    prefilled.current = prefill;
+    setDraft((d) => (d.trim() ? d : prefill));
+  }, [prefill]);
 
   const isOpenRef = useRef(isOpen);
   const lastTypingSentRef = useRef(0);
