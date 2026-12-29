@@ -50,7 +50,7 @@ const AUDIENCES: Audience[] = [
   { t: "Clinics", p: "1HMS · Doctor Dekho", color: "#0A1A2F", tag: "For doctors and clinics",
     line: "Spend the consultation with your patient, not the keyboard",
     facts: ["E-prescriptions in Hindi or English", "Patients find and book you on Doctor Dekho", "No fee to appear on Doctor Dekho"],
-    cta: { text: "See it for clinics", href: "/for/doctors" }, price: `1HMS from ${PRICES.hms.label} a year`,
+    cta: { text: "See it for clinics", href: "/for/doctors" }, price: `1HMS up to ${PRICES.hms.label} a year + GST`,
     img: "/assets/screens/1hms-consultation.webp", alt: "1HMS consultation screen with a demo patient", w: 916, h: 467 },
   { t: "Diagnostic centres", p: `1Rad · ${PRICES.rad.label} a year`, color: "#2A5580", tag: "1Rad · Cloud PACS and AI reporting",
     line: "AI drafts the report, your radiologist signs",
