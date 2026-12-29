@@ -5,10 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, Download, PenLine, Users } from "lucide-react";
 import { getSiteContent, homeNumbers } from "@/lib/siteContent";
-import { WHATSAPP_DEFAULT, WHATSAPP_URL } from "@/lib/nav";
+import { WHATSAPP_URL } from "@/lib/nav";
 import { PRICES } from "@/lib/pricing";
 import { AudienceTabs, RecordStepper, type Audience, type RecordStep } from "./HomeBClient";
-import { HeroVideo, type JourneyStep } from "./HeroVideo";
+import { HeroSlides, type HeroSlide } from "./HeroSlides";
 
 const wrap = "mx-auto max-w-[1240px] px-5 sm:px-8";
 const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3CE0A0]";
@@ -54,68 +54,55 @@ const STEPS: RecordStep[] = [
   { name: "Report", app: "1Rad", line: "Drafted by Vita, signed by the radiologist, sent to the doctor." },
 ];
 
-const JOURNEY: JourneyStep[] = [
-  { name: "WhatsApp", line: "The patient writes in Hindi on WhatsApp; Vita, the AI assistant, offers the doctor's free slots." },
-  { name: "Booked", line: "The patient picks 11:30 and the booking appears on the 1HMS OPD list with token A-14." },
-  { name: "Arrived", line: "Reception confirms arrival in one click and the token is printed." },
-  { name: "Prescription", line: "Vita drafts the note and plan; the doctor checks and signs, and orders go to the scan room, ward and pharmacy." },
-  { name: "Admitted", line: "A ward bed is assigned and every service joins one bill for the stay." },
-  { name: "Discharged", line: "Vita drafts the discharge summary, the doctor signs it, and the summary and paid bill reach the patient on WhatsApp." },
+// The hero's five slides (canvas design "Interactive hero slides", Dec 2026). Screens are real, with demo patients.
+const SLIDES: HeroSlide[] = [
+  { tab: "Patient journey", eyebrow: "Healthcare AI for India", pre: "Run your hospital with ", hl: "AI agents", post: " that book, bill and draft, while your doctors sign",
+    sub: "From a patient's first WhatsApp message to discharge, one record runs the whole visit.",
+    cta: { text: "See how it works", href: "/how-it-works" }, note: "English और हिंदी दोनों में · demo data, not a real patient", dur: 18000,
+    video: { src: "/assets/video/nexeagle-hero-banner.mp4", poster: "/assets/video/nexeagle-hero-banner-poster.webp" } },
+  { tab: "Hospital at work", eyebrow: "1HMS · hospital management", pre: "One record from reception to discharge, and ", hl: "every charge", post: " on the bill",
+    sub: "Front desk, OPD, wards, pharmacy, lab and billing work on the same patient record, so nothing is typed twice and nothing is missed on the bill.",
+    cta: { text: "Take the 1HMS tour", href: "/solutions/1hms#tour" }, note: `1HMS · ${PRICES.hms.label} a year + GST, up to 100 beds`, dur: 10000,
+    shot: { src: "/assets/screens/1hms-opd-full.webp", alt: "1HMS OPD queue with demo patients", w: 1288, h: 948, app: "1HMS · OPD queue", glow: "rgba(11,111,204,.55)",
+      cards: [
+        { icon: "queue", t: "OPD queue, live", s: "Bookings from WhatsApp and Doctor Dekho", x: "58%", y: "-7%", tone: "blue" },
+        { icon: "bed", t: "Ward 2 updated", s: "Admission and nursing notes on the record", x: "-3%", y: "34%", tone: "blue" },
+        { icon: "rupee", t: "Bill complete", s: "Lab, pharmacy and ward charges added", x: "56%", y: "62%", tone: "green" },
+        { icon: "pill", t: "Pharmacy ready", s: "Prescription arrived before the patient", x: "-2%", y: "86%", tone: "green" },
+      ] } },
+  { tab: "Diagnostic centres", eyebrow: "1Rad · cloud PACS", pre: "Reports out sooner, with ", hl: "your radiologist", post: " signing every one",
+    sub: "Every study opens in the browser. Vita marks areas to review and drafts the report; your radiologist edits and signs, at the centre or from home.",
+    cta: { text: "Tour 1Rad", href: "/solutions/1rad" }, note: `1Rad · ${PRICES.rad.label} a year + GST per centre`, dur: 9000,
+    shot: { src: "/assets/screens/1rad-viewer.webp", alt: "1Rad viewer with a public sample chest X-ray", w: 1316, h: 914, app: "1Rad · viewer", glow: "rgba(11,111,204,.55)",
+      cards: [
+        { icon: "spark", t: "Vita drafted the report", s: "Areas to review are marked", x: "8%", y: "-6%", tone: "blue" },
+        { icon: "check", t: "Signed by the radiologist", s: "Edited and signed from home", x: "52%", y: "62%", tone: "green" },
+        { icon: "send", t: "Sent on WhatsApp", s: "Report reaches the doctor and patient", x: "4%", y: "80%", tone: "blue" },
+      ] } },
+  { tab: "Doctors and clinics", eyebrow: "1HMS · AI scribe", pre: "Spend the consultation with ", hl: "your patient", post: ", not the keyboard",
+    sub: "Vita drafts the note and prescription while you talk. You check, edit and sign; orders reach the lab, pharmacy and scan room.",
+    cta: { text: "See it for clinics", href: "/for/doctors" }, note: "Patients book you on Doctor Dekho · no fee to appear", dur: 9000,
+    shot: { src: "/assets/screens/1hms-consultation.webp", alt: "1HMS consultation screen with a demo patient", w: 916, h: 467, app: "1HMS · consultation", glow: "rgba(11,111,204,.5)",
+      cards: [
+        { icon: "spark", t: "Note drafted by Vita", s: "Complaint, exam and plan", x: "58%", y: "-6%", tone: "blue" },
+        { icon: "check", t: "Prescription signed", s: "In Hindi or English", x: "-3%", y: "58%", tone: "green" },
+        { icon: "send", t: "E-prescription on WhatsApp", s: "Sent as soon as you sign", x: "50%", y: "84%", tone: "blue" },
+      ] } },
+  { tab: "Marketing teams", eyebrow: "NexMarket · hospital marketing", pre: "Every enquiry ", hl: "followed", post: " until the patient walks in",
+    sub: "WhatsApp, Google, Facebook, Instagram, field agents and camps on one board, answered in the patient's own language and booked into 1HMS.",
+    cta: { text: "See NexMarket", href: "/solutions/nexmarket" }, note: "Public posts and review replies wait for a person's approval", dur: 9000,
+    shot: { src: "/assets/screens/nexmarket-leads.webp", alt: "NexMarket leads inbox with demo leads from Instagram, Facebook, Google and the website", w: 1388, h: 868, app: "NexMarket · leads", glow: "rgba(60,224,160,.32)",
+      cards: [
+        { icon: "chat", t: "WhatsApp enquiry answered", s: "Vita replied in Hindi · labelled AI", x: "6%", y: "-6%", tone: "blue" },
+        { icon: "check", t: "Booked into 1HMS", s: "Tue 11:30 · token A-14", x: "56%", y: "40%", tone: "green" },
+        { icon: "star", t: "Review reply ready", s: "Waiting for your approval", x: "2%", y: "80%", tone: "amber" },
+      ] } },
 ];
 
 export async function HeroB() {
   const content = await getSiteContent();
   const stats = homeNumbers(content);
-  return (
-    <section className="relative isolate -mt-20 overflow-hidden bg-[#061224] pt-24 text-white" aria-labelledby="hero-title">
-      <Image src="/assets/modern_hospital_bg.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(6,18,36,0.94)_0%,rgba(6,18,36,0.82)_50%,rgba(6,18,36,0.45)_100%)]" />
-      <div className={`${wrap} py-12 lg:py-16`}>
-        <div className="max-w-[58rem]">
-          <p className="text-[0.95rem] font-semibold !text-[#C5DDF5]">Healthcare AI for India</p>
-          <h1 id="hero-title" className="mt-4 font-display text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.025em] !text-white sm:text-[3.4rem] lg:text-[3.9rem]">
-            Run your hospital with <span className="text-[#3CE0A0]">AI agents</span> that book, bill and draft, while your doctors sign
-          </h1>
-          <p className="mt-5 max-w-[36rem] text-[1.1rem] leading-relaxed !text-[#D9E4EE]">
-            One patient record from the first search on Doctor Dekho to the signed 1Rad report. Hindi or English, set up on site, data hosted in India.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" data-track="hero_demo" className={`inline-flex h-14 items-center rounded-full bg-[#3CE0A0] px-7 font-semibold !text-[#0A1A2F] hover:bg-white ${ring}`}>
-              Book a 30-minute demo
-            </Link>
-            <a href={WHATSAPP_DEFAULT} target="_blank" rel="noopener noreferrer" data-track="hero_whatsapp"
-              className={`inline-flex h-14 items-center rounded-full border border-white/40 bg-white/10 px-6 font-medium !text-white backdrop-blur hover:bg-white/20 ${ring}`}>
-              Ask on WhatsApp
-            </a>
-          </div>
-          <p className="mt-5 text-sm !text-[#B9C7D6]">English और हिंदी दोनों में</p>
-        </div>
-        <div className="mt-10 lg:mt-12">
-          <HeroVideo steps={JOURNEY} />
-        </div>
-      </div>
-      <div className={`${wrap} border-t border-white/15 py-6`}>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-          {stats.length > 0 && (
-            <dl className="flex flex-wrap gap-x-8 gap-y-2">
-              {stats.map((s) => (
-                <div key={s.label} className="flex items-baseline gap-2">
-                  <dd className="whitespace-nowrap font-display text-[1.35rem] font-semibold !text-white">{s.value}</dd>
-                  <dt className="order-last text-[0.9rem] !text-[#C5DDF5]">{s.label}</dt>
-                </div>
-              ))}
-            </dl>
-          )}
-          {content.customers.length > 0 && (
-            <p className="w-full text-[0.9rem] !text-[#C5DDF5] lg:pr-56">
-              <span className="sr-only">Running every day at </span>
-              {content.customers.map((c) => c.name).join(" · ")}
-            </p>
-          )}
-        </div>
-      </div>
-    </section>
-  );
+  return <HeroSlides slides={SLIDES} stats={stats} customers={content.customers.map((c) => c.name)} />;
 }
 
 export function AudienceB() {
