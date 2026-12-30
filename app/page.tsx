@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HomeFAQ from "@/components/home-v2/HomeFAQ";
 import { AudienceB, ClosingB, HeroB, RecordB, TrustB, VitaB } from "@/components/home-b/HomeB";
+import InsightsB from "@/components/home-b/InsightsB";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { SITE_URL, DOCTORDEKHO_URL } from "@/lib/site";
 import { ENTITY_SUMMARY } from "@/lib/homeContent";
@@ -133,6 +134,7 @@ export default async function HomePage() {
       <RecordB />
       <VitaB />
       <TrustB />
+      <InsightsB />
       <div className="bg-[#EAF3FC]"><HomeFAQ items={faqs} /></div>
       <ClosingB />
     </main>
