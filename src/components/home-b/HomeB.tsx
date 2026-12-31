@@ -16,10 +16,10 @@ const eyebrow = "text-[0.95rem] font-semibold text-[#0B6FCC]";
 const h2 = "font-display text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.02em] text-[#0A1A2F] sm:text-[2.9rem]";
 
 const AUDIENCES: Audience[] = [
-  { t: "Hospitals", p: `1HMS · ${PRICES.hms.label} a year`, color: "#0B6FCC", tag: "1HMS · Hospital software and EMR",
+  { t: "Hospitals", p: `1HMS · up to ${PRICES.hms.label} a year`, color: "#0B6FCC", tag: "1HMS · Hospital software and EMR",
     line: "Front desk, wards, pharmacy and billing on one patient record",
     facts: ["Patients booked online arrive already registered", "The AI scribe drafts notes for the doctor to sign", "Every service lands on the bill"],
-    cta: { text: "Tour 1HMS", href: "/solutions/1hms#tour" }, price: `${PRICES.hms.label} a year + GST, up to 100 beds`,
+    cta: { text: "Tour 1HMS", href: "/solutions/1hms#tour" }, price: `Up to ${PRICES.hms.label} a year + GST, up to 100 beds`,
     img: "/assets/screens/1hms-opd-queue.webp", alt: "1HMS OPD queue with five demo patients", w: 1288, h: 827 },
   { t: "Clinics", p: "1HMS · Doctor Dekho", color: "#0A1A2F", tag: "For doctors and clinics",
     line: "Spend the consultation with your patient, not the keyboard",
@@ -62,7 +62,7 @@ const SLIDES: HeroSlide[] = [
     video: { src: "/assets/video/nexeagle-hero-banner.mp4", poster: "/assets/video/nexeagle-hero-banner-poster.webp" } },
   { tab: "Hospital at work", eyebrow: "1HMS · hospital management", pre: "One record from reception to discharge, and ", hl: "every charge", post: " on the bill",
     sub: "Front desk, OPD, wards, pharmacy, lab and billing work on the same patient record, so nothing is typed twice and nothing is missed on the bill.",
-    cta: { text: "Take the 1HMS tour", href: "/solutions/1hms#tour" }, note: `1HMS · ${PRICES.hms.label} a year + GST, up to 100 beds`, dur: 10000,
+    cta: { text: "Take the 1HMS tour", href: "/solutions/1hms#tour" }, note: `1HMS · up to ${PRICES.hms.label} a year + GST, up to 100 beds`, dur: 10000,
     shot: { src: "/assets/screens/1hms-opd-full.webp", alt: "1HMS OPD queue with demo patients", w: 1288, h: 948, app: "1HMS · OPD queue", glow: "rgba(11,111,204,.55)",
       cards: [
         { icon: "queue", t: "OPD queue, live", s: "Bookings from WhatsApp and Doctor Dekho", x: "58%", y: "-7%", tone: "blue" },
