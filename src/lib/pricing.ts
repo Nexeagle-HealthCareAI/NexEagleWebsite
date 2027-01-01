@@ -7,6 +7,6 @@ export const PRICES = {
 
 export const PRICE_INCLUDES = ["On-site setup and data move", "Training for every role, in English or Hindi", "A named support contact after go-live", "Export of all your data whenever you ask, including if you leave"];
 
-export const PRICING_ANSWER = `1HMS costs ${PRICES.hms.label} ${PRICES.hms.per} and 1Rad costs ${PRICES.rad.label} ${PRICES.rad.per}, plus GST. Setup, data move and on-site training in English or Hindi are included. Hospitals above 100 beds get an enterprise quote, and doctors pay nothing to appear on Doctor Dekho.`;
+export const PRICING_ANSWER = `1HMS costs up to ${PRICES.hms.label} ${PRICES.hms.per}, plus GST, for hospitals and nursing homes of up to 100 beds. 1Rad costs ${PRICES.rad.label} ${PRICES.rad.per} for each diagnostic centre, plus GST. Setup, data move and on-site training in English or Hindi are included. Hospitals above 100 beds get an enterprise quote, and doctors pay nothing to appear on Doctor Dekho.`;
 
 export const EXPORT_ANSWER = "Yes. Your hospital owns its records and can export all of its data whenever it asks, including if it stops using NexEagle.";
